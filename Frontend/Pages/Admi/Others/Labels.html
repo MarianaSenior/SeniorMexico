@@ -1,0 +1,101 @@
+<html lang="en"><head>
+    <meta charset="utf-8">
+    <base href="/">
+    
+
+    <!-- Aquí se cargan los estilos -->
+    <link rel="stylesheet" href="css/bootstrap.min.css">
+    <link rel="stylesheet" href="css/app.css">
+    <link rel="icon" type="image/png" href="favicon.png">
+
+    <!--!--><!--!--><!--!--><title>Search Label</title><!--!--><!--!--><!--!-->
+</head>
+<body>
+    <app>
+        <!--!--><!--!--><!--!--><!--!--><!--!--><!--!--><div class="main-layout" b-cv8b3ffl90=""><div class="content px-4" b-cv8b3ffl90=""><!--!--><!--!--><!--!--><!--!-->
+
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css">
+
+<!--!--><style>
+    body {
+        background: #f3f6fa;
+        font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    }
+    .card-custom {
+        max-width: 1000px;
+        width: 100%;
+        margin: 50px auto;
+        border-radius: 16px;
+        box-shadow: 0px 6px 20px rgba(0,0,0,0.15);
+    }
+    th {
+        background-color: #0f9b0f;
+        color: white;
+        font-weight: 600;
+        padding: 12px;
+    }
+    td {
+        padding: 12px;
+        border-bottom: 1px solid #ddd;
+    }
+    .btn-primary-custom {
+        background: linear-gradient(90deg, #0f9b0f, #000428);
+        border: none;
+        font-weight: bold;
+        border-radius: 8px;
+        color: white;
+    }
+    .btn-primary-custom:hover {
+        background: linear-gradient(90deg, #000428, #0f9b0f);
+        color: white;
+    }
+    .btn-print-selected {
+        background: #198754;
+        border: none;
+        color: white;
+        border-radius: 8px;
+        font-weight: bold;
+    }
+    .btn-print-selected:hover {
+        background: #157347;
+    }
+</style>
+
+<div class="container"><div class="card card-custom bg-white shadow-lg"><div class="d-flex justify-content-between align-items-center px-4 py-3 text-white rounded-top-4" style="background: linear-gradient(90deg, #0f9b0f, #000000);"><!--!--><h4 class="m-0 fw-bold">Search Label</h4><!--!--><a href="/Home/Index" class="btn btn-outline-light btn-sm">Return</a></div><!--!-->
+
+        <div class="card-body p-4"><!--!--><form method="post" class="mb-4"><!--!--><!--!--><!--!--><div class="mb-3"><!--!--><label for="jobNumInput" class="form-label">Job Number</label>
+                    <!--!--><input id="jobNumInput" placeholder="Enter Job Number" name="searchModel.JobNum" class="form-control shadow-sm rounded-3 valid" _bl_7c6c0a0e-c7e0-4542-957c-7eedaa9861e5=""></div><!--!-->
+                <div class="d-grid"><button type="submit" class="btn btn-primary-custom btn-lg shadow-sm"><!--!--><span>Search</span></button></div></form></div></div></div></div></div><!--!-->
+
+
+
+    <script src="js/site.js"></script>
+    <script src="_framework/blazor.server.js"></script>
+    
+    <script>
+        // Mostrar errores detallados en consola y UI
+        window.addEventListener('error', function(e) {
+            console.error('Error:', e.message, e.filename, e.lineno);
+            var errorUI = document.getElementById('blazor-error-ui');
+            if (errorUI) {
+                errorUI.innerHTML = '<strong>Error:</strong> ' + e.message + ' en ' + e.filename + ':' + e.lineno +
+                    ' <a href="" class="reload">Reload</a> <a class="dismiss" onclick="this.parentElement.style.display=\'none\'">🗙</a>';
+                errorUI.style.display = 'block';
+            }
+        });
+        
+        // Capturar errores no manejados de promesas
+        window.addEventListener('unhandledrejection', function(e) {
+            console.error('Promise rejection:', e.reason);
+            var errorUI = document.getElementById('blazor-error-ui');
+            if (errorUI) {
+                errorUI.innerHTML = '<strong>Error:</strong> ' + (e.reason?.message || e.reason) +
+                    ' <a href="" class="reload">Reload</a> <a class="dismiss" onclick="this.parentElement.style.display=\'none\'">🗙</a>';
+                errorUI.style.display = 'block';
+            }
+        });
+    </script>
+
+
+</body></html>

@@ -1,0 +1,100 @@
+<html lang="en"><head>
+    <meta charset="utf-8">
+    <base href="/">
+    
+
+    <!-- Aquí se cargan los estilos -->
+    <link rel="stylesheet" href="css/bootstrap.min.css">
+    <link rel="stylesheet" href="css/app.css">
+    <link rel="icon" type="image/png" href="favicon.png">
+
+    <!--!--><!--!--><!--!--><title>Inventory Management</title><!--!--><!--!--><!--!-->
+</head>
+<body>
+    <app>
+        <!--!--><!--!--><!--!--><!--!--><!--!--><!--!--><div class="main-layout" b-cv8b3ffl90=""><div class="content px-4" b-cv8b3ffl90=""><!--!--><!--!--><!--!--><!--!-->
+
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css">
+
+<!--!--><style>
+    body { background: #f3f6fa; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; }
+    .table-danger { background-color: #f8d7da !important; }
+    .table-warning { background-color: #fff3cd !important; }
+</style>
+
+<div class="container my-5" style="max-width: 1200px;"><div class="d-flex justify-content-between align-items-center px-4 py-3 rounded-top-4 shadow-sm" style="background: linear-gradient(90deg, #198754, #0b5ed7); color:white;"><!--!--><h2 class="m-0 fw-bold"><i class="bi bi-archive me-2"></i>APP MRO</h2>
+        <span class="me-3"><!--!--><i class="bi bi-person-circle me-1"></i>
+            Administrador</span><!--!--><a href="/Home/Index" class="btn btn-outline-light btn-sm"><i class="bi bi-arrow-left-circle me-1"></i> Return
+            </a></div><!--!-->
+
+    
+    <div class="bg-white shadow-sm rounded-4 p-3" style="position: sticky; top: 0; z-index: 105;"><div class="d-flex flex-wrap gap-2 mb-3"><button class="btn btn-success flex-grow-1 flex-md-auto"><!--!--><i class="bi bi-plus-circle me-2"></i>Register Entry
+            </button><!--!-->
+            <button class="btn btn-warning flex-grow-1 flex-md-auto"><!--!--><i class="bi bi-dash-circle me-2"></i>Register Exit
+            </button><!--!-->
+            <button class="btn btn-primary flex-grow-1 flex-md-auto"><!--!--><i class="bi bi-plus-square me-2"></i>Add Material
+            </button><!--!-->
+            <button class="btn btn-info text-white flex-grow-1 flex-md-auto"><!--!--><i class="bi bi-pencil-square me-2"></i>Edit Material
+            </button><!--!-->
+            <!--!--><a href="/warehouse/materials/entries" class="btn btn-outline-success flex-grow-1 flex-md-auto"><i class="bi bi-list-check me-2"></i>Entry Records
+            </a>
+            <!--!--><a href="/warehouse/materials/exits" class="btn btn-outline-danger flex-grow-1 flex-md-auto"><i class="bi bi-list-check me-2"></i>Exit Records
+            </a>
+            <button class="btn btn-outline-primary flex-grow-1 flex-md-auto"><!--!--><i class="bi bi-file-earmark-excel me-2"></i>Export Excel
+            </button><!--!-->
+            <button class="btn btn-outline-secondary flex-grow-1 flex-md-auto"><!--!--><i class="bi bi-upload me-2"></i>Upload Excel
+            </button></div><!--!-->
+
+        
+        <div class="row g-2"><div class="col-md-3"><input type="text" class="form-control form-control-sm rounded-pill" placeholder="Filter by Code"></div><!--!-->
+            <div class="col-md-3"><input type="text" class="form-control form-control-sm rounded-pill" placeholder="Filter by Item"></div><!--!-->
+            <div class="col-md-3"><input type="text" class="form-control form-control-sm rounded-pill" placeholder="Filter by Building"></div><!--!-->
+            <div class="col-md-3"><input type="text" class="form-control form-control-sm rounded-pill" placeholder="Filter by U/M"></div></div></div><div class="table-responsive shadow-sm rounded-4 border border-light p-2 mt-3"><table class="table table-hover align-middle mb-0"><!--!--><thead class="table-dark text-uppercase fw-semibold"><tr><th>Code</th>
+                    <th>Item</th>
+                    <th>Stock Status</th>
+                    <th>Building</th>
+                    <th>Supplier</th>
+                    <th>UOM</th>
+                    <th>Min</th>
+                    <th>Max</th>
+                    <th>Unit Cost</th>
+                    <th>Ext Cost</th>
+                    <th>Ext Cost USD</th>
+                    <th>Exchange Rate</th>
+                    <th>Location</th>
+                    <th>Brand</th>
+                    <th>Business Unit</th>
+                    <th>Purchasing System</th>
+                    <th>User</th></tr></thead>
+     
+
+    <script src="js/site.js"></script>
+    <script src="_framework/blazor.server.js"></script>
+    
+    <script>
+        // Mostrar errores detallados en consola y UI
+        window.addEventListener('error', function(e) {
+            console.error('Error:', e.message, e.filename, e.lineno);
+            var errorUI = document.getElementById('blazor-error-ui');
+            if (errorUI) {
+                errorUI.innerHTML = '<strong>Error:</strong> ' + e.message + ' en ' + e.filename + ':' + e.lineno +
+                    ' <a href="" class="reload">Reload</a> <a class="dismiss" onclick="this.parentElement.style.display=\'none\'">🗙</a>';
+                errorUI.style.display = 'block';
+            }
+        });
+        
+        // Capturar errores no manejados de promesas
+        window.addEventListener('unhandledrejection', function(e) {
+            console.error('Promise rejection:', e.reason);
+            var errorUI = document.getElementById('blazor-error-ui');
+            if (errorUI) {
+                errorUI.innerHTML = '<strong>Error:</strong> ' + (e.reason?.message || e.reason) +
+                    ' <a href="" class="reload">Reload</a> <a class="dismiss" onclick="this.parentElement.style.display=\'none\'">🗙</a>';
+                errorUI.style.display = 'block';
+            }
+        });
+    </script>
+
+
+</body></html>
