@@ -1,0 +1,1236 @@
+<html lang="en"><head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HR Administrador</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet">
+
+    <style>
+        body {
+            display: flex;
+            flex-direction: column;
+            min-height: 100vh;
+        }
+        main {
+            flex: 1;
+        }
+        footer {
+            margin-top: auto;
+        }
+    </style>
+
+    
+</head>
+
+<body>
+    <header b-h41dwzzbbm="">
+        <nav b-h41dwzzbbm="" class="navbar navbar-expand-sm navbar-toggleable-sm navbar-light bg-white border-bottom box-shadow mb-3">
+            <div b-h41dwzzbbm="" class="container-fluid">
+                <button b-h41dwzzbbm="" class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target=".navbar-collapse" aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation">
+                    <span b-h41dwzzbbm="" class="navbar-toggler-icon"></span>
+                </button>
+            </div>
+        </nav>
+    </header>
+
+    <div b-h41dwzzbbm="" class="container flex-grow-1">
+        <main b-h41dwzzbbm="" role="main" class="pb-3">
+            
+
+<div class="container-fluid py-4">
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <div>
+            <h2 class="text-primary fw-bold mb-1">HR Administrador</h2>
+            <p class="text-muted mb-0">Alta de empleados a evaluar, reglas de periodo y workflow.</p>
+        </div>
+        <a href="/Frontend/Pages/Admi/HR/HREvaluaciones.html" class="btn btn-outline-secondary">
+            <i class="bi bi-arrow-left"></i> Regresar
+        </a>
+    </div>
+
+
+    <div class="row g-4">
+        <div class="col-12">
+            <div class="card border-0 shadow-sm">
+                <div class="card-body">
+                    <div class="row g-3 hr-admin-sections">
+                        <div class="col-lg-3">
+                            <div class="list-group" id="hrAdminSectionMenu">
+                                <button type="button" class="list-group-item list-group-item-action hr-menu-btn tone-subject active" data-target="subject">
+                                    <span class="hr-menu-order">1</span>
+                                    <span class="hr-menu-icon"><i class="bi bi-person-plus-fill"></i></span>
+                                    <span class="hr-menu-text">Alta de empleado</span>
+                                </button>
+                                <button type="button" class="list-group-item list-group-item-action hr-menu-btn tone-subjects" data-target="subjects">
+                                    <span class="hr-menu-order">2</span>
+                                    <span class="hr-menu-icon"><i class="bi bi-people-fill"></i></span>
+                                    <span class="hr-menu-text">Empleados registrados</span>
+                                </button>
+                                <button type="button" class="list-group-item list-group-item-action hr-menu-btn tone-categories" data-target="categories">
+                                    <span class="hr-menu-order">3</span>
+                                    <span class="hr-menu-icon"><i class="bi bi-tags-fill"></i></span>
+                                    <span class="hr-menu-text">Catálogo de categorías</span>
+                                </button>
+                                <button type="button" class="list-group-item list-group-item-action hr-menu-btn tone-rules" data-target="rules">
+                                    <span class="hr-menu-order">4</span>
+                                    <span class="hr-menu-icon"><i class="bi bi-calendar2-check-fill"></i></span>
+                                    <span class="hr-menu-text">Reglas de fechas</span>
+                                </button>
+                                <button type="button" class="list-group-item list-group-item-action hr-menu-btn tone-workflow" data-target="workflow">
+                                    <span class="hr-menu-order">5</span>
+                                    <span class="hr-menu-icon"><i class="bi bi-diagram-3-fill"></i></span>
+                                    <span class="hr-menu-text">Workflow de aprobacion</span>
+                                </button>
+                                <button type="button" class="list-group-item list-group-item-action hr-menu-btn tone-docs" data-target="docs">
+                                    <span class="hr-menu-order">6</span>
+                                    <span class="hr-menu-icon"><i class="bi bi-file-earmark-text-fill"></i></span>
+                                    <span class="hr-menu-text">Tipos de documentos</span>
+                                </button>
+                            </div>
+                        </div>
+                        <div class="col-lg-9">
+                            <div id="hrPanel-subject" class="hr-admin-panel">
+                                <h5 class="mb-3">Alta de empleado a evaluar</h5>
+                                <form method="post" autocomplete="off" action="/Hr/AddSubject">
+                                    
+
+                                    <div class="mb-3 position-relative">
+                                        <label class="form-label fw-semibold">Buscar en Epicor</label>
+                                        <input id="employeeSearch" type="text" class="form-control" placeholder="Numero o nombre">
+                                        <div id="employeeResults" class="list-group position-absolute w-100 shadow-sm" style="z-index: 10;"></div>
+                                    </div>
+
+                                    <div class="row g-3">
+                                        <div class="col-md-4">
+                                            <label class="form-label">Num. empleado</label>
+                                            <input id="EmpID" name="EmpID" class="form-control" value="" required="">
+                                        </div>
+                                        <div class="col-md-8">
+                                            <label class="form-label">Nombre</label>
+                                            <input id="EmployeeName" name="EmployeeName" class="form-control" value="" required="">
+                                        </div>
+                                        <div class="col-md-6">
+                                            <label class="form-label">Area</label>
+                                            <input id="Area" name="Area" class="form-control">
+                                        </div>
+                                        <div class="col-md-6">
+                                            <label class="form-label">Puesto</label>
+                                            <input name="Position" class="form-control">
+                                        </div>
+                                        <div class="col-md-6">
+                                            <label class="form-label">Fecha ingreso</label>
+                                            <input name="HireDate" type="date" class="form-control">
+                                        </div>
+                                        <div class="col-md-6">
+                                            <label class="form-label">Inicio contrato</label>
+                                            <input name="ContractStartDate" type="date" class="form-control" value="2026-12-17">
+                                        </div>
+                                        <div class="col-md-6">
+                                            <label class="form-label">Categoría actual</label>
+                                            <select name="CurrentCategory" class="form-select">
+                                                <option value="" selected="selected">-- Selecciona --</option>
+                                                    <option value="Clerk de materiales">Clerk de materiales</option>
+                                                    <option value="Operador General A">Operador General A</option>
+                                                    <option value="Operador general A2">Operador general A2</option>
+                                                    <option value="Operador General-A">Operador General-A</option>
+                                                    <option value="Operador General-B">Operador General-B</option>
+                                                    <option value="Operador General-C">Operador General-C</option>
+                                                    <option value="Operador General-D">Operador General-D</option>
+                                                    <option value="prueba">prueba</option>
+                                                    <option value="Soldador Industrial Categoría B">Soldador Industrial Categoría B</option>
+                                                    <option value="Test1">Test1</option>
+                                            </select>
+                                        </div>
+                                        <div class="col-md-6">
+                                            <label class="form-label">Nueva categoría</label>
+                                            <select name="NewCategory" class="form-select">
+                                                <option value="" selected="selected">-- Selecciona --</option>
+                                                    <option value="Clerk de materiales">Clerk de materiales</option>
+                                                    <option value="Operador General A">Operador General A</option>
+                                                    <option value="Operador general A2">Operador general A2</option>
+                                                    <option value="Operador General-A">Operador General-A</option>
+                                                    <option value="Operador General-B">Operador General-B</option>
+                                                    <option value="Operador General-C">Operador General-C</option>
+                                                    <option value="Operador General-D">Operador General-D</option>
+                                                    <option value="prueba">prueba</option>
+                                                    <option value="Soldador Industrial Categoría B">Soldador Industrial Categoría B</option>
+                                                    <option value="Test1">Test1</option>
+                                            </select>
+                                        </div>
+                                        <div class="col-md-6">
+                                            <label class="form-label">Tipo evaluacion</label>
+                                            <select name="EvaluationType" class="form-select">
+                                                <option value="Primera" selected="selected">Primera</option>
+                                                <option value="Reval">Reval</option>
+                                            </select>
+                                        </div>
+                                    </div>
+
+                                    <button class="btn btn-success mt-3 w-100" type="submit">
+                                        <i class="bi bi-save"></i> Guardar empleado
+                                    </button>
+                                <input name="__RequestVerificationToken" type="hidden" value="CfDJ8FxKLwEcLytBr27yERBCuWJA9NNoZHon7x0cIywlHhqKwAvAGPQ4vSEKmO1dpQPvpS8WS5HRZe1UTDi7iAeZ97ZU5KN3HYawiZozZy8acv_tPDvCXTuQKsSQoEkdYr0Xh2WfMpXmcbLtBYy9OFVhYVuEGy2pWpRqjMQYIYjOrIDqPapo5ZIhDyfFzasE-WRywQ"></form>
+                            </div>
+
+                            <div id="hrPanel-subjects" class="hr-admin-panel d-none">
+                                <h5 class="mb-3">Empleados registrados</h5>
+                                <div class="table-responsive">
+                                    <table class="table table-hover align-middle mb-0">
+                                        <thead class="table-light">
+                                            <tr>
+                                                <th>Empleado</th>
+                                                <th>Num.</th>
+                                                <th>Area</th>
+                                                <th>Puesto</th>
+                                                <th>Categoría actual</th>
+                                                <th>Nueva categoría</th>
+                                                <th>Tipo</th>
+                                                <th>Fecha evaluacion</th>
+                                                <th>Estado</th>
+                                                <th></th>
+                                            </tr>
+                                        </thead>
+                                        <tbody>
+                                                <tr>
+                                                    <td>Israel A Espinosa</td>
+                                                    <td>38628</td>
+                                                    <td>Warehouse</td>
+                                                    <td>operador</td>
+                                                    <td>Operador General A</td>
+                                                    <td>Clerk de materiales</td>
+                                                    <td>Primera</td>
+                                                    <td>2026-12-30</td>
+                                                    <td>Activo</td>
+                                                    <td class="text-end">
+                                                        <form method="post" action="/Hr/ToggleSubject">
+                                                            
+                                                            <input type="hidden" name="id" value="10">
+                                                            <button class="btn btn-sm btn-outline-danger" type="submit">
+                                                                Desactivar
+                                                            </button>
+                                                        <input name="__RequestVerificationToken" type="hidden" value="CfDJ8FxKLwEcLytBr27yERBCuWJA9NNoZHon7x0cIywlHhqKwAvAGPQ4vSEKmO1dpQPvpS8WS5HRZe1UTDi7iAeZ97ZU5KN3HYawiZozZy8acv_tPDvCXTuQKsSQoEkdYr0Xh2WfMpXmcbLtBYy9OFVhYVuEGy2pWpRqjMQYIYjOrIDqPapo5ZIhDyfFzasE-WRywQ"></form>
+                                                    </td>
+                                                </tr>
+                                                <tr>
+                                                    <td>Kenia Jasmin Delgado Ramirez</td>
+                                                    <td>45246</td>
+                                                    <td>INSULATION 787</td>
+                                                    <td>operador general</td>
+                                                    <td>Clerk de materiales</td>
+                                                    <td>Soldador Industrial Categoría B</td>
+                                                    <td>Primera</td>
+                                                    <td>2026-01-01</td>
+                                                    <td>Activo</td>
+                                                    <td class="text-end">
+                                                        <form method="post" action="/Hr/ToggleSubject">
+                                                            
+                                                            <input type="hidden" name="id" value="9">
+                                                            <button class="btn btn-sm btn-outline-danger" type="submit">
+                                                                Desactivar
+                                                            </button>
+                                                        <input name="__RequestVerificationToken" type="hidden" value="CfDJ8FxKLwEcLytBr27yERBCuWJA9NNoZHon7x0cIywlHhqKwAvAGPQ4vSEKmO1dpQPvpS8WS5HRZe1UTDi7iAeZ97ZU5KN3HYawiZozZy8acv_tPDvCXTuQKsSQoEkdYr0Xh2WfMpXmcbLtBYy9OFVhYVuEGy2pWpRqjMQYIYjOrIDqPapo5ZIhDyfFzasE-WRywQ"></form>
+                                                    </td>
+                                                </tr>
+                                                <tr>
+                                                    <td>Cristo Jimenez</td>
+                                                    <td>38100</td>
+                                                    <td>Manufacturing AERO</td>
+                                                    <td>-</td>
+                                                    <td>Clerk de materiales</td>
+                                                    <td>Soldador Industrial Categoría B</td>
+                                                    <td>Primera</td>
+                                                    <td>2026-07-02</td>
+                                                    <td>Activo</td>
+                                                    <td class="text-end">
+                                                        <form method="post" action="/Hr/ToggleSubject">
+                                                            
+                                                            <input type="hidden" name="id" value="8">
+                                                            <button class="btn btn-sm btn-outline-danger" type="submit">
+                                                                Desactivar
+                                                            </button>
+                                                        <input name="__RequestVerificationToken" type="hidden" value="CfDJ8FxKLwEcLytBr27yERBCuWJA9NNoZHon7x0cIywlHhqKwAvAGPQ4vSEKmO1dpQPvpS8WS5HRZe1UTDi7iAeZ97ZU5KN3HYawiZozZy8acv_tPDvCXTuQKsSQoEkdYr0Xh2WfMpXmcbLtBYy9OFVhYVuEGy2pWpRqjMQYIYjOrIDqPapo5ZIhDyfFzasE-WRywQ"></form>
+                                                    </td>
+                                                </tr>
+                                                <tr>
+                                                    <td>Valery Mendoza Camarillo</td>
+                                                    <td>44505</td>
+                                                    <td>AW-A220-CUCUMBERS</td>
+                                                    <td>-</td>
+                                                    <td>Clerk de materiales</td>
+                                                    <td>Soldador Industrial Categoría B</td>
+                                                    <td>Primera</td>
+                                                    <td>2025-10-13</td>
+                                                    <td>Activo</td>
+                                                    <td class="text-end">
+                                                        <form method="post" action="/Hr/ToggleSubject">
+                                                            
+                                                            <input type="hidden" name="id" value="7">
+                                                            <button class="btn btn-sm btn-outline-danger" type="submit">
+                                                                Desactivar
+                                                            </button>
+                                                        <input name="__RequestVerificationToken" type="hidden" value="CfDJ8FxKLwEcLytBr27yERBCuWJA9NNoZHon7x0cIywlHhqKwAvAGPQ4vSEKmO1dpQPvpS8WS5HRZe1UTDi7iAeZ97ZU5KN3HYawiZozZy8acv_tPDvCXTuQKsSQoEkdYr0Xh2WfMpXmcbLtBYy9OFVhYVuEGy2pWpRqjMQYIYjOrIDqPapo5ZIhDyfFzasE-WRywQ"></form>
+                                                    </td>
+                                                </tr>
+                                                <tr>
+                                                    <td>Luis Gallegos</td>
+                                                    <td>1623</td>
+                                                    <td>Solar 2</td>
+                                                    <td>-</td>
+                                                    <td>Soldador Industrial Categoría B</td>
+                                                    <td>Test1</td>
+                                                    <td>Primera</td>
+                                                    <td>2024-08-09</td>
+                                                    <td>Activo</td>
+                                                    <td class="text-end">
+                                                        <form method="post" action="/Hr/ToggleSubject">
+                                                            
+                                                            <input type="hidden" name="id" value="6">
+                                                            <button class="btn btn-sm btn-outline-danger" type="submit">
+                                                                Desactivar
+                                                            </button>
+                                                        <input name="__RequestVerificationToken" type="hidden" value="CfDJ8FxKLwEcLytBr27yERBCuWJA9NNoZHon7x0cIywlHhqKwAvAGPQ4vSEKmO1dpQPvpS8WS5HRZe1UTDi7iAeZ97ZU5KN3HYawiZozZy8acv_tPDvCXTuQKsSQoEkdYr0Xh2WfMpXmcbLtBYy9OFVhYVuEGy2pWpRqjMQYIYjOrIDqPapo5ZIhDyfFzasE-WRywQ"></form>
+                                                    </td>
+                                                </tr>
+                                                <tr>
+                                                    <td>Valery Mendoza Camarillo</td>
+                                                    <td>44505</td>
+                                                    <td>AW-A220-CUCUMBERS</td>
+                                                    <td>-</td>
+                                                    <td>Test1</td>
+                                                    <td>Test1</td>
+                                                    <td>Primera</td>
+                                                    <td>2026-08-18</td>
+                                                    <td>Activo</td>
+                                                    <td class="text-end">
+                                                        <form method="post" action="/Hr/ToggleSubject">
+                                                            
+                                                            <input type="hidden" name="id" value="5">
+                                                            <button class="btn btn-sm btn-outline-danger" type="submit">
+                                                                Desactivar
+                                                            </button>
+                                                        <input name="__RequestVerificationToken" type="hidden" value="CfDJ8FxKLwEcLytBr27yERBCuWJA9NNoZHon7x0cIywlHhqKwAvAGPQ4vSEKmO1dpQPvpS8WS5HRZe1UTDi7iAeZ97ZU5KN3HYawiZozZy8acv_tPDvCXTuQKsSQoEkdYr0Xh2WfMpXmcbLtBYy9OFVhYVuEGy2pWpRqjMQYIYjOrIDqPapo5ZIhDyfFzasE-WRywQ"></form>
+                                                    </td>
+                                                </tr>
+                                                <tr>
+                                                    <td>Cesar Camacho</td>
+                                                    <td>38399</td>
+                                                    <td>AERO WELD-A320NEO</td>
+                                                    <td>-</td>
+                                                    <td>-</td>
+                                                    <td>-</td>
+                                                    <td>Reval</td>
+                                                    <td>2027-05-22</td>
+                                                    <td>Activo</td>
+                                                    <td class="text-end">
+                                                        <form method="post" action="/Hr/ToggleSubject">
+                                                            
+                                                            <input type="hidden" name="id" value="4">
+                                                            <button class="btn btn-sm btn-outline-danger" type="submit">
+                                                                Desactivar
+                                                            </button>
+                                                        <input name="__RequestVerificationToken" type="hidden" value="CfDJ8FxKLwEcLytBr27yERBCuWJA9NNoZHon7x0cIywlHhqKwAvAGPQ4vSEKmO1dpQPvpS8WS5HRZe1UTDi7iAeZ97ZU5KN3HYawiZozZy8acv_tPDvCXTuQKsSQoEkdYr0Xh2WfMpXmcbLtBYy9OFVhYVuEGy2pWpRqjMQYIYjOrIDqPapo5ZIhDyfFzasE-WRywQ"></form>
+                                                    </td>
+                                                </tr>
+                                                <tr>
+                                                    <td>Cesar Camacho</td>
+                                                    <td>38399</td>
+                                                    <td>AERO WELD-A320NEO</td>
+                                                    <td>-</td>
+                                                    <td>Test1</td>
+                                                    <td>Test1</td>
+                                                    <td>Primera</td>
+                                                    <td>2026-08-20</td>
+                                                    <td>Activo</td>
+                                                    <td class="text-end">
+                                                        <form method="post" action="/Hr/ToggleSubject">
+                                                            
+                                                            <input type="hidden" name="id" value="3">
+                                                            <button class="btn btn-sm btn-outline-danger" type="submit">
+                                                                Desactivar
+                                                            </button>
+                                                        <input name="__RequestVerificationToken" type="hidden" value="CfDJ8FxKLwEcLytBr27yERBCuWJA9NNoZHon7x0cIywlHhqKwAvAGPQ4vSEKmO1dpQPvpS8WS5HRZe1UTDi7iAeZ97ZU5KN3HYawiZozZy8acv_tPDvCXTuQKsSQoEkdYr0Xh2WfMpXmcbLtBYy9OFVhYVuEGy2pWpRqjMQYIYjOrIDqPapo5ZIhDyfFzasE-WRywQ"></form>
+                                                    </td>
+                                                </tr>
+                                                <tr>
+                                                    <td>Alexandro Becerra</td>
+                                                    <td>42321</td>
+                                                    <td>Quality</td>
+                                                    <td>-</td>
+                                                    <td>Test1</td>
+                                                    <td>Test1</td>
+                                                    <td>Primera</td>
+                                                    <td>2026-08-20</td>
+                                                    <td>Activo</td>
+                                                    <td class="text-end">
+                                                        <form method="post" action="/Hr/ToggleSubject">
+                                                            
+                                                            <input type="hidden" name="id" value="2">
+                                                            <button class="btn btn-sm btn-outline-danger" type="submit">
+                                                                Desactivar
+                                                            </button>
+                                                        <input name="__RequestVerificationToken" type="hidden" value="CfDJ8FxKLwEcLytBr27yERBCuWJA9NNoZHon7x0cIywlHhqKwAvAGPQ4vSEKmO1dpQPvpS8WS5HRZe1UTDi7iAeZ97ZU5KN3HYawiZozZy8acv_tPDvCXTuQKsSQoEkdYr0Xh2WfMpXmcbLtBYy9OFVhYVuEGy2pWpRqjMQYIYjOrIDqPapo5ZIhDyfFzasE-WRywQ"></form>
+                                                    </td>
+                                                </tr>
+                                                <tr>
+                                                    <td>Cesar Morales</td>
+                                                    <td>26895</td>
+                                                    <td>-</td>
+                                                    <td>-</td>
+                                                    <td>-</td>
+                                                    <td>-</td>
+                                                    <td>Primera</td>
+                                                    <td>2026-08-18</td>
+                                                    <td>Activo</td>
+                                                    <td class="text-end">
+                                                        <form method="post" action="/Hr/ToggleSubject">
+                                                            
+                                                            <input type="hidden" name="id" value="1">
+                                                            <button class="btn btn-sm btn-outline-danger" type="submit">
+                                                                Desactivar
+                                                            </button>
+                                                        <input name="__RequestVerificationToken" type="hidden" value="CfDJ8FxKLwEcLytBr27yERBCuWJA9NNoZHon7x0cIywlHhqKwAvAGPQ4vSEKmO1dpQPvpS8WS5HRZe1UTDi7iAeZ97ZU5KN3HYawiZozZy8acv_tPDvCXTuQKsSQoEkdYr0Xh2WfMpXmcbLtBYy9OFVhYVuEGy2pWpRqjMQYIYjOrIDqPapo5ZIhDyfFzasE-WRywQ"></form>
+                                                    </td>
+                                                </tr>
+                                        </tbody>
+                                    </table>
+                                </div>
+                            </div>
+
+                            <div id="hrPanel-categories" class="hr-admin-panel d-none">
+                                <h5 class="mb-3">Catálogo de categorías</h5>
+                                <form method="post" class="row g-2 align-items-end" action="/Hr/AddCategory">
+                        
+                        <div class="col-md-10">
+                            <label class="form-label">Categoría</label>
+                            <input name="Name" class="form-control" value="" placeholder="Ej. C1" required="">
+                        </div>
+                        <div class="col-md-2">
+                            <button class="btn btn-primary w-100" type="submit" title="Agregar categoría">
+                                <i class="bi bi-plus-lg"></i>
+                            </button>
+                        </div>
+                    <input name="__RequestVerificationToken" type="hidden" value="CfDJ8FxKLwEcLytBr27yERBCuWJA9NNoZHon7x0cIywlHhqKwAvAGPQ4vSEKmO1dpQPvpS8WS5HRZe1UTDi7iAeZ97ZU5KN3HYawiZozZy8acv_tPDvCXTuQKsSQoEkdYr0Xh2WfMpXmcbLtBYy9OFVhYVuEGy2pWpRqjMQYIYjOrIDqPapo5ZIhDyfFzasE-WRywQ"></form>
+
+                    <div class="table-responsive mt-3">
+                        <table class="table table-sm table-striped align-middle mb-0">
+                            <thead>
+                                <tr>
+                                    <th>Categoría</th>
+                                    <th>Estado</th>
+                                    <th class="text-end"></th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                    <tr>
+                                        <td>Clerk de materiales</td>
+                                        <td>Activa</td>
+                                        <td class="text-end">
+                                            <form method="post" action="/Hr/ToggleCategory">
+                                                
+                                                <input type="hidden" name="id" value="2">
+                                                <button class="btn btn-sm btn-outline-danger" type="submit">
+                                                    Desactivar
+                                                </button>
+                                            <input name="__RequestVerificationToken" type="hidden" value="CfDJ8FxKLwEcLytBr27yERBCuWJA9NNoZHon7x0cIywlHhqKwAvAGPQ4vSEKmO1dpQPvpS8WS5HRZe1UTDi7iAeZ97ZU5KN3HYawiZozZy8acv_tPDvCXTuQKsSQoEkdYr0Xh2WfMpXmcbLtBYy9OFVhYVuEGy2pWpRqjMQYIYjOrIDqPapo5ZIhDyfFzasE-WRywQ"></form>
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td>Operador General A</td>
+                                        <td>Activa</td>
+                                        <td class="text-end">
+                                            <form method="post" action="/Hr/ToggleCategory">
+                                                
+                                                <input type="hidden" name="id" value="5">
+                                                <button class="btn btn-sm btn-outline-danger" type="submit">
+                                                    Desactivar
+                                                </button>
+                                            <input name="__RequestVerificationToken" type="hidden" value="CfDJ8FxKLwEcLytBr27yERBCuWJA9NNoZHon7x0cIywlHhqKwAvAGPQ4vSEKmO1dpQPvpS8WS5HRZe1UTDi7iAeZ97ZU5KN3HYawiZozZy8acv_tPDvCXTuQKsSQoEkdYr0Xh2WfMpXmcbLtBYy9OFVhYVuEGy2pWpRqjMQYIYjOrIDqPapo5ZIhDyfFzasE-WRywQ"></form>
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td>Operador general A2</td>
+                                        <td>Activa</td>
+                                        <td class="text-end">
+                                            <form method="post" action="/Hr/ToggleCategory">
+                                                
+                                                <input type="hidden" name="id" value="7">
+                                                <button class="btn btn-sm btn-outline-danger" type="submit">
+                                                    Desactivar
+                                                </button>
+                                            <input name="__RequestVerificationToken" type="hidden" value="CfDJ8FxKLwEcLytBr27yERBCuWJA9NNoZHon7x0cIywlHhqKwAvAGPQ4vSEKmO1dpQPvpS8WS5HRZe1UTDi7iAeZ97ZU5KN3HYawiZozZy8acv_tPDvCXTuQKsSQoEkdYr0Xh2WfMpXmcbLtBYy9OFVhYVuEGy2pWpRqjMQYIYjOrIDqPapo5ZIhDyfFzasE-WRywQ"></form>
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td>Operador General-A</td>
+                                        <td>Activa</td>
+                                        <td class="text-end">
+                                            <form method="post" action="/Hr/ToggleCategory">
+                                                
+                                                <input type="hidden" name="id" value="8">
+                                                <button class="btn btn-sm btn-outline-danger" type="submit">
+                                                    Desactivar
+                                                </button>
+                                            <input name="__RequestVerificationToken" type="hidden" value="CfDJ8FxKLwEcLytBr27yERBCuWJA9NNoZHon7x0cIywlHhqKwAvAGPQ4vSEKmO1dpQPvpS8WS5HRZe1UTDi7iAeZ97ZU5KN3HYawiZozZy8acv_tPDvCXTuQKsSQoEkdYr0Xh2WfMpXmcbLtBYy9OFVhYVuEGy2pWpRqjMQYIYjOrIDqPapo5ZIhDyfFzasE-WRywQ"></form>
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td>Operador General-B</td>
+                                        <td>Activa</td>
+                                        <td class="text-end">
+                                            <form method="post" action="/Hr/ToggleCategory">
+                                                
+                                                <input type="hidden" name="id" value="9">
+                                                <button class="btn btn-sm btn-outline-danger" type="submit">
+                                                    Desactivar
+                                                </button>
+                                            <input name="__RequestVerificationToken" type="hidden" value="CfDJ8FxKLwEcLytBr27yERBCuWJA9NNoZHon7x0cIywlHhqKwAvAGPQ4vSEKmO1dpQPvpS8WS5HRZe1UTDi7iAeZ97ZU5KN3HYawiZozZy8acv_tPDvCXTuQKsSQoEkdYr0Xh2WfMpXmcbLtBYy9OFVhYVuEGy2pWpRqjMQYIYjOrIDqPapo5ZIhDyfFzasE-WRywQ"></form>
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td>Operador General-C</td>
+                                        <td>Activa</td>
+                                        <td class="text-end">
+                                            <form method="post" action="/Hr/ToggleCategory">
+                                                
+                                                <input type="hidden" name="id" value="10">
+                                                <button class="btn btn-sm btn-outline-danger" type="submit">
+                                                    Desactivar
+                                                </button>
+                                            <input name="__RequestVerificationToken" type="hidden" value="CfDJ8FxKLwEcLytBr27yERBCuWJA9NNoZHon7x0cIywlHhqKwAvAGPQ4vSEKmO1dpQPvpS8WS5HRZe1UTDi7iAeZ97ZU5KN3HYawiZozZy8acv_tPDvCXTuQKsSQoEkdYr0Xh2WfMpXmcbLtBYy9OFVhYVuEGy2pWpRqjMQYIYjOrIDqPapo5ZIhDyfFzasE-WRywQ"></form>
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td>Operador General-D</td>
+                                        <td>Activa</td>
+                                        <td class="text-end">
+                                            <form method="post" action="/Hr/ToggleCategory">
+                                                
+                                                <input type="hidden" name="id" value="11">
+                                                <button class="btn btn-sm btn-outline-danger" type="submit">
+                                                    Desactivar
+                                                </button>
+                                            <input name="__RequestVerificationToken" type="hidden" value="CfDJ8FxKLwEcLytBr27yERBCuWJA9NNoZHon7x0cIywlHhqKwAvAGPQ4vSEKmO1dpQPvpS8WS5HRZe1UTDi7iAeZ97ZU5KN3HYawiZozZy8acv_tPDvCXTuQKsSQoEkdYr0Xh2WfMpXmcbLtBYy9OFVhYVuEGy2pWpRqjMQYIYjOrIDqPapo5ZIhDyfFzasE-WRywQ"></form>
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td>prueba</td>
+                                        <td>Activa</td>
+                                        <td class="text-end">
+                                            <form method="post" action="/Hr/ToggleCategory">
+                                                
+                                                <input type="hidden" name="id" value="6">
+                                                <button class="btn btn-sm btn-outline-danger" type="submit">
+                                                    Desactivar
+                                                </button>
+                                            <input name="__RequestVerificationToken" type="hidden" value="CfDJ8FxKLwEcLytBr27yERBCuWJA9NNoZHon7x0cIywlHhqKwAvAGPQ4vSEKmO1dpQPvpS8WS5HRZe1UTDi7iAeZ97ZU5KN3HYawiZozZy8acv_tPDvCXTuQKsSQoEkdYr0Xh2WfMpXmcbLtBYy9OFVhYVuEGy2pWpRqjMQYIYjOrIDqPapo5ZIhDyfFzasE-WRywQ"></form>
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td>Soldador Industrial Categoría B</td>
+                                        <td>Activa</td>
+                                        <td class="text-end">
+                                            <form method="post" action="/Hr/ToggleCategory">
+                                                
+                                                <input type="hidden" name="id" value="4">
+                                                <button class="btn btn-sm btn-outline-danger" type="submit">
+                                                    Desactivar
+                                                </button>
+                                            <input name="__RequestVerificationToken" type="hidden" value="CfDJ8FxKLwEcLytBr27yERBCuWJA9NNoZHon7x0cIywlHhqKwAvAGPQ4vSEKmO1dpQPvpS8WS5HRZe1UTDi7iAeZ97ZU5KN3HYawiZozZy8acv_tPDvCXTuQKsSQoEkdYr0Xh2WfMpXmcbLtBYy9OFVhYVuEGy2pWpRqjMQYIYjOrIDqPapo5ZIhDyfFzasE-WRywQ"></form>
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td>Test1</td>
+                                        <td>Activa</td>
+                                        <td class="text-end">
+                                            <form method="post" action="/Hr/ToggleCategory">
+                                                
+                                                <input type="hidden" name="id" value="1">
+                                                <button class="btn btn-sm btn-outline-danger" type="submit">
+                                                    Desactivar
+                                                </button>
+                                            <input name="__RequestVerificationToken" type="hidden" value="CfDJ8FxKLwEcLytBr27yERBCuWJA9NNoZHon7x0cIywlHhqKwAvAGPQ4vSEKmO1dpQPvpS8WS5HRZe1UTDi7iAeZ97ZU5KN3HYawiZozZy8acv_tPDvCXTuQKsSQoEkdYr0Xh2WfMpXmcbLtBYy9OFVhYVuEGy2pWpRqjMQYIYjOrIDqPapo5ZIhDyfFzasE-WRywQ"></form>
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td>ta</td>
+                                        <td>Inactiva</td>
+                                        <td class="text-end">
+                                            <form method="post" action="/Hr/ToggleCategory">
+                                                
+                                                <input type="hidden" name="id" value="3">
+                                                <button class="btn btn-sm btn-outline-success" type="submit">
+                                                    Activar
+                                                </button>
+                                            <input name="__RequestVerificationToken" type="hidden" value="CfDJ8FxKLwEcLytBr27yERBCuWJA9NNoZHon7x0cIywlHhqKwAvAGPQ4vSEKmO1dpQPvpS8WS5HRZe1UTDi7iAeZ97ZU5KN3HYawiZozZy8acv_tPDvCXTuQKsSQoEkdYr0Xh2WfMpXmcbLtBYy9OFVhYVuEGy2pWpRqjMQYIYjOrIDqPapo5ZIhDyfFzasE-WRywQ"></form>
+                                        </td>
+                                    </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                            </div>
+
+                            <div id="hrPanel-rules" class="hr-admin-panel d-none">
+                                <h5 class="mb-3">Reglas de fechas</h5>
+                                <form method="post" class="row g-2 align-items-end" action="/Hr/AddRule">
+                        
+                        <div class="col-md-2">
+                            <label class="form-label">Tipo</label>
+                            <select name="EvaluationType" class="form-select">
+                                <option value="Primera" selected="selected">Primera</option>
+                                <option value="Reval">Reval</option>
+                            </select>
+                        </div>
+                        <div class="col-md-2">
+                            <label class="form-label">Periodo</label>
+                            <input name="PeriodName" class="form-control" value="90 días" placeholder="90 dias">
+                        </div>
+                        <div class="col-md-2">
+                            <label class="form-label">Dias</label>
+                            <input name="OffsetDays" type="number" min="0" class="form-control" value="90" required="">
+                        </div>
+                        <div class="col-md-3">
+                            <label class="form-label">Puesto</label>
+                            <input name="Position" class="form-control">
+                        </div>
+                        <div class="col-md-2">
+                            <label class="form-label">Cat. actual</label>
+                            <select name="CurrentCategory" class="form-select">
+                                <option value="" selected="selected">Todas</option>
+                                    <option value="Clerk de materiales">Clerk de materiales</option>
+                                    <option value="Operador General A">Operador General A</option>
+                                    <option value="Operador general A2">Operador general A2</option>
+                                    <option value="Operador General-A">Operador General-A</option>
+                                    <option value="Operador General-B">Operador General-B</option>
+                                    <option value="Operador General-C">Operador General-C</option>
+                                    <option value="Operador General-D">Operador General-D</option>
+                                    <option value="prueba">prueba</option>
+                                    <option value="Soldador Industrial Categoría B">Soldador Industrial Categoría B</option>
+                                    <option value="Test1">Test1</option>
+                            </select>
+                        </div>
+                        <div class="col-md-2">
+                            <label class="form-label">Cat. nueva</label>
+                            <select name="NewCategory" class="form-select">
+                                <option value="" selected="selected">Todas</option>
+                                    <option value="Clerk de materiales">Clerk de materiales</option>
+                                    <option value="Operador General A">Operador General A</option>
+                                    <option value="Operador general A2">Operador general A2</option>
+                                    <option value="Operador General-A">Operador General-A</option>
+                                    <option value="Operador General-B">Operador General-B</option>
+                                    <option value="Operador General-C">Operador General-C</option>
+                                    <option value="Operador General-D">Operador General-D</option>
+                                    <option value="prueba">prueba</option>
+                                    <option value="Soldador Industrial Categoría B">Soldador Industrial Categoría B</option>
+                                    <option value="Test1">Test1</option>
+                            </select>
+                        </div>
+                        <div class="col-md-1">
+                            <button class="btn btn-primary w-100" type="submit" title="Agregar regla">
+                                <i class="bi bi-plus-lg"></i>
+                            </button>
+                        </div>
+                    <input name="__RequestVerificationToken" type="hidden" value="CfDJ8FxKLwEcLytBr27yERBCuWJA9NNoZHon7x0cIywlHhqKwAvAGPQ4vSEKmO1dpQPvpS8WS5HRZe1UTDi7iAeZ97ZU5KN3HYawiZozZy8acv_tPDvCXTuQKsSQoEkdYr0Xh2WfMpXmcbLtBYy9OFVhYVuEGy2pWpRqjMQYIYjOrIDqPapo5ZIhDyfFzasE-WRywQ"></form>
+
+                    <div class="table-responsive mt-3">
+                        <table class="table table-sm table-striped align-middle">
+                            <thead>
+                                <tr>
+                                    <th>Tipo</th>
+                                    <th>Periodo</th>
+                                    <th>Dias</th>
+                                    <th>Puesto</th>
+                                    <th>Cat. actual</th>
+                                    <th>Cat. nueva</th>
+                                    <th>Estado</th>
+                                    <th class="text-end"></th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                    <tr>
+                                        <td>Primera</td>
+                                        <td>90 dias</td>
+                                        <td>90</td>
+                                        <td>Todos</td>
+                                        <td>Todas</td>
+                                        <td>Todas</td>
+                                        <td>Activo</td>
+                                        <td class="text-end">
+                                            <form method="post" onsubmit="return confirm('¿Eliminar esta regla de fecha?');" action="/Hr/DeleteRule">
+                                                
+                                                <input type="hidden" name="id" value="1">
+                                                <button class="btn btn-sm btn-outline-danger" type="submit">Borrar</button>
+                                            <input name="__RequestVerificationToken" type="hidden" value="CfDJ8FxKLwEcLytBr27yERBCuWJA9NNoZHon7x0cIywlHhqKwAvAGPQ4vSEKmO1dpQPvpS8WS5HRZe1UTDi7iAeZ97ZU5KN3HYawiZozZy8acv_tPDvCXTuQKsSQoEkdYr0Xh2WfMpXmcbLtBYy9OFVhYVuEGy2pWpRqjMQYIYjOrIDqPapo5ZIhDyfFzasE-WRywQ"></form>
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td>Primera</td>
+                                        <td>90 días</td>
+                                        <td>90</td>
+                                        <td>operador</td>
+                                        <td>Operador General A</td>
+                                        <td>Clerk de materiales</td>
+                                        <td>Activo</td>
+                                        <td class="text-end">
+                                            <form method="post" onsubmit="return confirm('¿Eliminar esta regla de fecha?');" action="/Hr/DeleteRule">
+                                                
+                                                <input type="hidden" name="id" value="10">
+                                                <button class="btn btn-sm btn-outline-danger" type="submit">Borrar</button>
+                                            <input name="__RequestVerificationToken" type="hidden" value="CfDJ8FxKLwEcLytBr27yERBCuWJA9NNoZHon7x0cIywlHhqKwAvAGPQ4vSEKmO1dpQPvpS8WS5HRZe1UTDi7iAeZ97ZU5KN3HYawiZozZy8acv_tPDvCXTuQKsSQoEkdYr0Xh2WfMpXmcbLtBYy9OFVhYVuEGy2pWpRqjMQYIYjOrIDqPapo5ZIhDyfFzasE-WRywQ"></form>
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td>Primera</td>
+                                        <td>4 meses</td>
+                                        <td>120</td>
+                                        <td>Operador general</td>
+                                        <td>Operador General A</td>
+                                        <td>Soldador Industrial Categoría B</td>
+                                        <td>Activo</td>
+                                        <td class="text-end">
+                                            <form method="post" onsubmit="return confirm('¿Eliminar esta regla de fecha?');" action="/Hr/DeleteRule">
+                                                
+                                                <input type="hidden" name="id" value="9">
+                                                <button class="btn btn-sm btn-outline-danger" type="submit">Borrar</button>
+                                            <input name="__RequestVerificationToken" type="hidden" value="CfDJ8FxKLwEcLytBr27yERBCuWJA9NNoZHon7x0cIywlHhqKwAvAGPQ4vSEKmO1dpQPvpS8WS5HRZe1UTDi7iAeZ97ZU5KN3HYawiZozZy8acv_tPDvCXTuQKsSQoEkdYr0Xh2WfMpXmcbLtBYy9OFVhYVuEGy2pWpRqjMQYIYjOrIDqPapo5ZIhDyfFzasE-WRywQ"></form>
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td>Primera</td>
+                                        <td>90 días</td>
+                                        <td>90</td>
+                                        <td>prueba1</td>
+                                        <td>Todas</td>
+                                        <td>Todas</td>
+                                        <td>Activo</td>
+                                        <td class="text-end">
+                                            <form method="post" onsubmit="return confirm('¿Eliminar esta regla de fecha?');" action="/Hr/DeleteRule">
+                                                
+                                                <input type="hidden" name="id" value="7">
+                                                <button class="btn btn-sm btn-outline-danger" type="submit">Borrar</button>
+                                            <input name="__RequestVerificationToken" type="hidden" value="CfDJ8FxKLwEcLytBr27yERBCuWJA9NNoZHon7x0cIywlHhqKwAvAGPQ4vSEKmO1dpQPvpS8WS5HRZe1UTDi7iAeZ97ZU5KN3HYawiZozZy8acv_tPDvCXTuQKsSQoEkdYr0Xh2WfMpXmcbLtBYy9OFVhYVuEGy2pWpRqjMQYIYjOrIDqPapo5ZIhDyfFzasE-WRywQ"></form>
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td>Primera</td>
+                                        <td>6 meses</td>
+                                        <td>180</td>
+                                        <td>soldador</td>
+                                        <td>Soldador Industrial Categoría B</td>
+                                        <td>Test1</td>
+                                        <td>Activo</td>
+                                        <td class="text-end">
+                                            <form method="post" onsubmit="return confirm('¿Eliminar esta regla de fecha?');" action="/Hr/DeleteRule">
+                                                
+                                                <input type="hidden" name="id" value="4">
+                                                <button class="btn btn-sm btn-outline-danger" type="submit">Borrar</button>
+                                            <input name="__RequestVerificationToken" type="hidden" value="CfDJ8FxKLwEcLytBr27yERBCuWJA9NNoZHon7x0cIywlHhqKwAvAGPQ4vSEKmO1dpQPvpS8WS5HRZe1UTDi7iAeZ97ZU5KN3HYawiZozZy8acv_tPDvCXTuQKsSQoEkdYr0Xh2WfMpXmcbLtBYy9OFVhYVuEGy2pWpRqjMQYIYjOrIDqPapo5ZIhDyfFzasE-WRywQ"></form>
+                                        </td>
+                                    </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                            </div>
+
+                            <div id="hrPanel-workflow" class="hr-admin-panel d-none">
+                                <h5 class="mb-3">Workflow de aprobacion</h5>
+                                <form method="post" class="row g-3" action="/Hr/AddWorkflowStep">
+                        
+                        <div class="col-12 col-lg-2">
+                            <label class="form-label">Orden</label>
+                            <input name="StepOrder" type="number" min="1" class="form-control" value="0" required="">
+                        </div>
+                        <div class="col-12 col-lg-2">
+                            <label class="form-label">Etapa</label>
+                            <input name="StageName" class="form-control" value="" placeholder="Supervisor" required="">
+                        </div>
+                        <div class="col-12 col-lg-4">
+                            <label class="form-label">Aprobador</label>
+                            <input id="approverSearch" type="text" class="form-control form-control-sm mb-1" placeholder="Buscar aprobador por nombre">
+                            <select id="workflowApproverSelect" name="ApproverUserId" class="form-select" required="">
+                                <option value="">-- Selecciona --</option>
+                                    <option value="519">
+                                        80 (80808)
+                                    </option>
+                                    <option value="15">
+                                        Adolfo Gustavo Felicio Marquez (90006)
+                                    </option>
+                                    <option value="557">
+                                        Adonai (42532)
+                                    </option>
+                                    <option value="14">
+                                        Business Unit Leader (90005)
+                                    </option>
+                                    <option value="558">
+                                        Cesar Ordoñez (47309)
+                                    </option>
+                                    <option value="520">
+                                        Dulce (25252)
+                                    </option>
+                                    <option value="551">
+                                        Erika Chavez (36156)
+                                    </option>
+                                    <option value="12">
+                                        Everardo Ismael Burciaga Marrero (39061)
+                                    </option>
+                                    <option value="16">
+                                        Gerente de Operaciones (90007)
+                                    </option>
+                                    <option value="4">
+                                        Ingeniero (90004)
+                                    </option>
+                                    <option value="518">
+                                        Janitzi (27056)
+                                    </option>
+                                    <option value="11">
+                                        Jorge Eliud Badillo Diaz (25112)
+                                    </option>
+                                    <option value="490">
+                                        Juan Carbajal (2304)
+                                    </option>
+                                    <option value="250">
+                                        Julieta de los Angeles (12276)
+                                    </option>
+                                    <option value="550">
+                                        Liliana Lazcano (5464)
+                                    </option>
+                                    <option value="489">
+                                        Luisa Ramos (17105)
+                                    </option>
+                                    <option value="487">
+                                        Materialista (90009)
+                                    </option>
+                                    <option value="13">
+                                        Norberto Carlos de los Angeles Hernandez (42925)
+                                    </option>
+                                    <option value="469">
+                                        PEÑA/RAMIREZ/KARLA MARIEL (11593)
+                                    </option>
+                                    <option value="18">
+                                        Ruby Celeste Cerda Gallegos (44961)
+                                    </option>
+                                    <option value="543">
+                                        Sayra (101101)
+                                    </option>
+                                    <option value="10">
+                                        Sergio Asael Puente Ramos (21038)
+                                    </option>
+                                    <option value="17">
+                                        Site Director (90008)
+                                    </option>
+                                    <option value="555">
+                                        Wendy (47570)
+                                    </option>
+                            </select>
+                        </div>
+                        <div class="col-12 col-lg-4">
+                            <label class="form-label">Usuario (opcional)</label>
+                            <input id="workflowTargetSearch" type="text" class="form-control form-control-sm mb-1" placeholder="Buscar usuario por nombre">
+                            <select id="workflowTargetSelect" name="AppliesToEmpID" class="form-select">
+                                <option value="" selected="selected">Global (todos)</option>
+                                    <option value="42321">
+                                        Alexandro Becerra (42321)
+                                    </option>
+                                    <option value="38399">
+                                        Cesar Camacho (38399)
+                                    </option>
+                                    <option value="38399">
+                                        Cesar Camacho (38399)
+                                    </option>
+                                    <option value="26895">
+                                        Cesar Morales (26895)
+                                    </option>
+                                    <option value="38100">
+                                        Cristo Jimenez (38100)
+                                    </option>
+                                    <option value="38628">
+                                        Israel A Espinosa (38628)
+                                    </option>
+                                    <option value="45246">
+                                        Kenia Jasmin Delgado Ramirez (45246)
+                                    </option>
+                                    <option value="1623">
+                                        Luis Gallegos (1623)
+                                    </option>
+                                    <option value="44505">
+                                        Valery Mendoza Camarillo (44505)
+                                    </option>
+                                    <option value="44505">
+                                        Valery Mendoza Camarillo (44505)
+                                    </option>
+                            </select>
+                            <small class="text-muted">Si eliges usuario, esta etapa se aplica solo a ese empleado.</small>
+                        </div>
+                        <div class="col-6 col-lg-2">
+                            <label class="form-label">SLA <i class="bi bi-info-circle text-primary" data-bs-toggle="tooltip" title="Días objetivo para atender la etapa sin atraso."></i></label>
+                            <input name="SlaDays" type="number" min="1" class="form-control" value="3">
+                        </div>
+                        <div class="col-6 col-lg-2">
+                            <label class="form-label">Alerta <i class="bi bi-info-circle text-primary" data-bs-toggle="tooltip" title="A partir de estos días la etapa aparece en alerta."></i></label>
+                            <input name="AlertDays" type="number" min="1" class="form-control" value="5">
+                        </div>
+                        <div class="col-6 col-lg-2">
+                            <label class="form-label">Crit. <i class="bi bi-info-circle text-primary" data-bs-toggle="tooltip" title="A partir de estos días la etapa se considera crítica."></i></label>
+                            <input name="CriticalDays" type="number" min="1" class="form-control" value="7">
+                        </div>
+                        <div class="col-6 col-lg-2 d-grid align-items-end">
+                            <button class="btn btn-primary text-nowrap" type="submit">
+                                <i class="bi bi-plus-lg"></i> Agregar etapa
+                            </button>
+                        </div>
+                    <input name="__RequestVerificationToken" type="hidden" value="CfDJ8FxKLwEcLytBr27yERBCuWJA9NNoZHon7x0cIywlHhqKwAvAGPQ4vSEKmO1dpQPvpS8WS5HRZe1UTDi7iAeZ97ZU5KN3HYawiZozZy8acv_tPDvCXTuQKsSQoEkdYr0Xh2WfMpXmcbLtBYy9OFVhYVuEGy2pWpRqjMQYIYjOrIDqPapo5ZIhDyfFzasE-WRywQ"></form>
+
+                    <div class="table-responsive mt-3">
+                        <table class="table table-sm table-striped align-middle">
+                            <thead>
+                                <tr>
+                                    <th>Orden</th>
+                                    <th>Aplica a</th>
+                                    <th>Etapa</th>
+                                    <th>Aprobador</th>
+                                    <th>SLA</th>
+                                    <th>Alerta</th>
+                                    <th>Critico</th>
+                                    <th>Estado</th>
+                                    <th class="text-end"></th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                    <tr>
+                                        <td>1</td>
+                                        <td>Israel A Espinosa (38628)</td>
+                                        <td>Juanita</td>
+                                        <td>Sayra</td>
+                                        <td>3</td>
+                                        <td>5</td>
+                                        <td>7</td>
+                                        <td>Activo</td>
+                                        <td class="text-end">
+                                            <form method="post" onsubmit="return confirm('¿Eliminar esta etapa del workflow?');" action="/Hr/DeleteWorkflowStep">
+                                                
+                                                <input type="hidden" name="id" value="16">
+                                                <button class="btn btn-sm btn-outline-danger" type="submit">Borrar</button>
+                                            <input name="__RequestVerificationToken" type="hidden" value="CfDJ8FxKLwEcLytBr27yERBCuWJA9NNoZHon7x0cIywlHhqKwAvAGPQ4vSEKmO1dpQPvpS8WS5HRZe1UTDi7iAeZ97ZU5KN3HYawiZozZy8acv_tPDvCXTuQKsSQoEkdYr0Xh2WfMpXmcbLtBYy9OFVhYVuEGy2pWpRqjMQYIYjOrIDqPapo5ZIhDyfFzasE-WRywQ"></form>
+                                        </td>
+                                    </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                            </div>
+
+                            <div id="hrPanel-docs" class="hr-admin-panel d-none">
+                                <h5 class="mb-3">Tipos de documentos de evaluación</h5>
+                                <form method="post" class="row g-2 align-items-end" action="/Hr/AddDocumentType">
+                        
+                        <div class="col-md-4">
+                            <label class="form-label">Documento</label>
+                            <input name="Name" class="form-control" value="" required="">
+                        </div>
+                        <div class="col-md-3">
+                            <label class="form-label">Tipo evaluación</label>
+                            <select name="EvaluationType" class="form-select">
+                                <option value="">Todos</option>
+                                <option value="Primera" selected="selected">Primera</option>
+                                <option value="Reval">Reval</option>
+                            </select>
+                        </div>
+                        <div class="col-md-2">
+                            <label class="form-label">Orden</label>
+                            <input name="SortOrder" type="number" min="1" class="form-control" value="1">
+                        </div>
+                        <div class="col-md-2">
+                            <label class="form-label">Obligatorio</label>
+                            <select name="IsRequired" class="form-select">
+                                <option value="true" selected="selected">Sí</option>
+                                <option value="false">No</option>
+                            </select>
+                        </div>
+                        <div class="col-md-1">
+                            <button class="btn btn-primary w-100" type="submit" title="Agregar documento">
+                                <i class="bi bi-plus-lg"></i>
+                            </button>
+                        </div>
+                        <div class="col-12">
+                            <label class="form-label">Descripción</label>
+                            <input name="Description" class="form-control" placeholder="Opcional">
+                        </div>
+                    <input name="__RequestVerificationToken" type="hidden" value="CfDJ8FxKLwEcLytBr27yERBCuWJA9NNoZHon7x0cIywlHhqKwAvAGPQ4vSEKmO1dpQPvpS8WS5HRZe1UTDi7iAeZ97ZU5KN3HYawiZozZy8acv_tPDvCXTuQKsSQoEkdYr0Xh2WfMpXmcbLtBYy9OFVhYVuEGy2pWpRqjMQYIYjOrIDqPapo5ZIhDyfFzasE-WRywQ"></form>
+
+                    <div class="table-responsive mt-3">
+                        <table class="table table-sm table-striped align-middle mb-0">
+                            <thead>
+                                <tr>
+                                    <th>Documento</th>
+                                    <th>Tipo eval.</th>
+                                    <th>Orden</th>
+                                    <th>Obligatorio</th>
+                                    <th>Estado</th>
+                                    <th class="text-end"></th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                    <tr>
+                                        <td>
+                                            <div class="fw-semibold">kardex</div>
+                                            <small class="text-muted">-</small>
+                                        </td>
+                                        <td>Todos</td>
+                                        <td>1</td>
+                                        <td>Sí</td>
+                                        <td>Activo</td>
+                                        <td class="text-end">
+                                            <form method="post" action="/Hr/ToggleDocumentType">
+                                                
+                                                <input type="hidden" name="id" value="2">
+                                                <button class="btn btn-sm btn-outline-danger" type="submit">
+                                                    Desactivar
+                                                </button>
+                                            <input name="__RequestVerificationToken" type="hidden" value="CfDJ8FxKLwEcLytBr27yERBCuWJA9NNoZHon7x0cIywlHhqKwAvAGPQ4vSEKmO1dpQPvpS8WS5HRZe1UTDi7iAeZ97ZU5KN3HYawiZozZy8acv_tPDvCXTuQKsSQoEkdYr0Xh2WfMpXmcbLtBYy9OFVhYVuEGy2pWpRqjMQYIYjOrIDqPapo5ZIhDyfFzasE-WRywQ"></form>
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td>
+                                            <div class="fw-semibold">test</div>
+                                            <small class="text-muted">dddddd</small>
+                                        </td>
+                                        <td>Primera</td>
+                                        <td>1</td>
+                                        <td>Sí</td>
+                                        <td>Activo</td>
+                                        <td class="text-end">
+                                            <form method="post" action="/Hr/ToggleDocumentType">
+                                                
+                                                <input type="hidden" name="id" value="1">
+                                                <button class="btn btn-sm btn-outline-danger" type="submit">
+                                                    Desactivar
+                                                </button>
+                                            <input name="__RequestVerificationToken" type="hidden" value="CfDJ8FxKLwEcLytBr27yERBCuWJA9NNoZHon7x0cIywlHhqKwAvAGPQ4vSEKmO1dpQPvpS8WS5HRZe1UTDi7iAeZ97ZU5KN3HYawiZozZy8acv_tPDvCXTuQKsSQoEkdYr0Xh2WfMpXmcbLtBYy9OFVhYVuEGy2pWpRqjMQYIYjOrIDqPapo5ZIhDyfFzasE-WRywQ"></form>
+                                        </td>
+                                    </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<style>
+    #hrAdminSectionMenu .list-group-item {
+        border: 1px solid rgba(0, 0, 0, 0.125);
+        font-weight: 600;
+    }
+
+    #hrAdminSectionMenu .hr-menu-btn {
+        display: flex;
+        align-items: center;
+        gap: 0.65rem;
+        border-left-width: 4px;
+        border-radius: 0.5rem;
+        transition: background-color 0.15s ease, border-color 0.15s ease, transform 0.15s ease;
+    }
+
+    #hrAdminSectionMenu .hr-menu-btn:hover {
+        transform: translateY(-1px);
+    }
+
+    #hrAdminSectionMenu .hr-menu-order {
+        min-width: 1.35rem;
+        height: 1.35rem;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        border-radius: 999px;
+        font-size: 0.75rem;
+        font-weight: 700;
+        background-color: rgba(13, 110, 253, 0.1);
+        color: #0d6efd;
+    }
+
+    #hrAdminSectionMenu .hr-menu-icon {
+        font-size: 1rem;
+        line-height: 1;
+    }
+
+    #hrAdminSectionMenu .hr-menu-text {
+        font-size: 0.94rem;
+    }
+
+    #hrAdminSectionMenu .tone-subject { border-left-color: #198754; }
+    #hrAdminSectionMenu .tone-subjects { border-left-color: #0d6efd; }
+    #hrAdminSectionMenu .tone-categories { border-left-color: #6f42c1; }
+    #hrAdminSectionMenu .tone-rules { border-left-color: #fd7e14; }
+    #hrAdminSectionMenu .tone-workflow { border-left-color: #0dcaf0; }
+    #hrAdminSectionMenu .tone-docs { border-left-color: #dc3545; }
+
+    #hrAdminSectionMenu .list-group-item + .list-group-item {
+        margin-top: 0.5rem;
+    }
+
+    #hrAdminSectionMenu .list-group-item.active {
+        background-color: #eef4ff;
+        color: #0d47a1;
+        border-color: #9ec2ff;
+    }
+
+    .hr-admin-panel {
+        border: 1px solid rgba(0, 0, 0, 0.125);
+        border-radius: 0.5rem;
+        padding: 1rem;
+        box-shadow: 0 0.125rem 0.25rem rgba(0, 0, 0, 0.06);
+        background-color: #fff;
+    }
+
+    @media (max-width: 991.98px) {
+        .hr-admin-panel {
+            margin-top: 0.5rem;
+        }
+    }
+</style>
+
+
+        </main>
+    </div>
+
+    <footer b-h41dwzzbbm="" class="footer bg-dark text-white text-center py-3">
+        © 2025 - Sistema Integral de Gestión
+    </footer>
+
+    <script src="/_framework/blazor.server.js"></script>
+    
+    <script>
+        const searchInput = document.getElementById("employeeSearch");
+        const results = document.getElementById("employeeResults");
+        const empId = document.getElementById("EmpID");
+        const employeeName = document.getElementById("EmployeeName");
+        const areaInput = document.getElementById("Area");
+        const approverSearch = document.getElementById("approverSearch");
+        const approverSelect = document.getElementById("workflowApproverSelect");
+        const targetSearch = document.getElementById("workflowTargetSearch");
+        const targetSelect = document.getElementById("workflowTargetSelect");
+        const sectionButtons = document.querySelectorAll("#hrAdminSectionMenu [data-target]");
+        const sectionPanels = document.querySelectorAll(".hr-admin-panel");
+        let searchTimer;
+
+        function showHrAdminPanel(target) {
+            sectionButtons.forEach((button) => {
+                button.classList.toggle("active", button.dataset.target === target);
+            });
+
+            sectionPanels.forEach((panel) => {
+                panel.classList.toggle("d-none", panel.id !== `hrPanel-${target}`);
+            });
+        }
+
+        function filterSelectOptions(select, term, includeEmpty) {
+            const normalizedTerm = (term || "").trim().toLowerCase();
+
+            Array.from(select.options).forEach((option, index) => {
+                if (includeEmpty && index === 0) {
+                    option.hidden = false;
+                    return;
+                }
+
+                option.hidden = normalizedTerm.length > 0 && !option.text.toLowerCase().includes(normalizedTerm);
+            });
+        }
+
+        function clearResults() {
+            results.innerHTML = "";
+        }
+
+        searchInput.addEventListener("input", () => {
+            clearTimeout(searchTimer);
+            const term = searchInput.value.trim();
+            if (term.length < 2) {
+                clearResults();
+                return;
+            }
+
+            searchTimer = setTimeout(async () => {
+                const response = await fetch(`/Hr/SearchEmployees?term=${encodeURIComponent(term)}`);
+                if (!response.ok) {
+                    clearResults();
+                    return;
+                }
+
+                const employees = await response.json();
+                results.innerHTML = employees.map(e => `
+                    <button type="button" class="list-group-item list-group-item-action" data-empid="${e.empID}" data-name="${e.employeeName}" data-area="${e.area ?? ""}">
+                        <strong>${e.empID}</strong> - ${e.employeeName}
+                    </button>
+                `).join("");
+            }, 250);
+        });
+
+        results.addEventListener("click", (event) => {
+            const button = event.target.closest("button[data-empid]");
+            if (!button) return;
+
+            empId.value = button.dataset.empid;
+            employeeName.value = button.dataset.name;
+            if (areaInput) {
+                areaInput.value = button.dataset.area || "";
+            }
+            searchInput.value = `${button.dataset.empid} - ${button.dataset.name}`;
+            clearResults();
+        });
+
+        document.addEventListener("click", (event) => {
+            if (!results.contains(event.target) && event.target !== searchInput) {
+                clearResults();
+            }
+        });
+
+        approverSearch?.addEventListener("input", () => {
+            filterSelectOptions(approverSelect, approverSearch.value, true);
+        });
+
+        targetSearch?.addEventListener("input", () => {
+            filterSelectOptions(targetSelect, targetSearch.value, true);
+        });
+
+        sectionButtons.forEach((button) => {
+            button.addEventListener("click", () => showHrAdminPanel(button.dataset.target));
+        });
+
+        showHrAdminPanel("subject");
+
+        if (window.bootstrap) {
+            document.querySelectorAll('[data-bs-toggle="tooltip"]').forEach((element) => {
+                new bootstrap.Tooltip(element);
+            });
+        }
+    </script>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+
+
+    <script>
+        var sessionExpiresStr = null;
+        if (sessionExpiresStr) {
+            var sessionExpires = new Date(sessionExpiresStr);
+
+            function checkSession() {
+                var now = new Date();
+                var diff = (sessionExpires - now) / 1000;
+
+                if (diff <= 300 && diff > 0) {
+                    alert("Tu sesión expirará en menos de 5 minutos. Haz clic para continuar.");
+                }
+                if (diff <= 0) {
+                    alert("La sesión ha expirado. Serás redirigido al login.");
+                    window.location.href = "/Account/Login";
+                }
+            }
+
+            setInterval(checkSession, 60 * 1000);
+        }
+    </script>
+
+
+</body></html>
