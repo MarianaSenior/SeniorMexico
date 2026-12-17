@@ -1,0 +1,912 @@
+@using SeniorApp.Models
+@model List<Inventory>
+
+@{
+    ViewData["Title"] = "Inventory Management";
+    var suppliers = ViewBag.Suppliers as List<string> ?? new List<string>();
+    var buildings = ViewBag.Buildings as List<string> ?? new List<string>();
+}
+
+<div class="container my-5" style="max-width: 1200px; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;">
+
+    <!-- Header -->
+    <div class="d-flex justify-content-between align-items-center px-4 py-3 rounded-top-4 shadow-sm" style="background: linear-gradient(90deg, #198754, #0b5ed7); color:white;">
+        <h2 class="m-0 fw-bold"><i class="bi bi-archive me-2"></i>APP MRO</h2>
+        <!-- <a href="/Home/Index" class="btn btn-light btn-sm fw-bold shadow-sm">Regresar</a> -->
+    </div>
+
+    <!-- Sticky Action Buttons + Filters -->
+    <div class="bg-white shadow-sm rounded-4 p-3" 
+        style="position: sticky; top: 0; z-index: 105;">
+
+        <!-- Action Buttons -->
+        <div class="d-flex flex-wrap gap-2 mb-3">
+            <button class="btn btn-success flex-grow-1 flex-md-auto" data-bs-toggle="modal" data-bs-target="#entryModal">
+                <i class="bi bi-plus-circle me-2"></i>Register Entry
+            </button>
+            <button class="btn btn-warning flex-grow-1 flex-md-auto" data-bs-toggle="modal" data-bs-target="#exitModal">
+                <i class="bi bi-dash-circle me-2"></i>Register Exit
+            </button>
+            <button class="btn btn-primary flex-grow-1 flex-md-auto" data-bs-toggle="modal" data-bs-target="#addMaterialModal">
+                <i class="bi bi-plus-square me-2"></i>Add Material
+            </button>
+            <button class="btn btn-info text-white flex-grow-1 flex-md-auto" data-bs-toggle="modal" data-bs-target="#editMaterialModal">
+                <i class="bi bi-pencil-square me-2"></i>Edit Material
+            </button>
+            <a asp-action="EntryRecords" class="btn btn-outline-success flex-grow-1 flex-md-auto">
+                <i class="bi bi-list-check me-2"></i>Entry Records
+            </a>
+            <a asp-action="ExitRecords" class="btn btn-outline-danger flex-grow-1 flex-md-auto">
+                <i class="bi bi-list-check me-2"></i>Exit Records
+            </a>
+            <button id="exportExcelBtn" type="button" class="btn btn-outline-primary flex-grow-1 flex-md-auto">
+                <i class="bi bi-file-earmark-excel me-2"></i>Export Excel
+            </button>
+            <button class="btn btn-outline-secondary flex-grow-1 flex-md-auto" data-bs-toggle="modal" data-bs-target="#uploadExcelModal">
+                <i class="bi bi-upload me-2"></i>Upload Excel
+            </button>
+        </div>
+
+        <!-- Filters -->
+        <div class="row g-2">
+            <div class="col-md-3">
+                <input type="text" id="filterCode" class="form-control form-control-sm rounded-pill" placeholder="Filter by Code" onkeyup="filterInventoryTable()">
+            </div>
+            <div class="col-md-3">
+                <input type="text" id="filterItem" class="form-control form-control-sm rounded-pill" placeholder="Filter by Item" onkeyup="filterInventoryTable()">
+            </div>
+            <div class="col-md-3">
+                <input type="text" id="filterBuilding" class="form-control form-control-sm rounded-pill" placeholder="Filter by Building" onkeyup="filterInventoryTable()">
+            </div>
+            <div class="col-md-3">
+                <input type="text" id="filterUOM" class="form-control form-control-sm rounded-pill" placeholder="Filter by U/M" onkeyup="filterInventoryTable()">
+            </div>
+        </div>
+
+    </div>
+
+    <!-- Inventory Table -->
+    <div class="table-responsive shadow-sm rounded-4 border border-light p-2">
+        <table class="table table-hover align-middle mb-0">
+            <thead class="table-dark text-uppercase fw-semibold position-sticky">
+                <tr>
+                    <th>Code</th>
+                    <th>Item</th>
+                    <th>Stock Status</th>
+                    <th>Building</th>
+                    <th>Supplier</th>
+                    <th>UOM</th>
+                    <th>Min</th>
+                    <th>Max</th>
+                    <th>Unit Cost</th>
+                    <th>Ext Cost</th>
+                    <th>Ext Cost USD</th>
+                    <th>Exchange Rate</th>
+                    <th>Location</th>
+                    <th>Brand</th>
+                    <th>Business Unit</th>
+                    <th>Purchasing System</th>
+                    <th>User</th>
+                </tr>
+            </thead>
+            <tbody id="inventoryTable">
+                @foreach(var item in Model)
+                {
+                    string alertClass = "";
+                    if (item.MIN != null && item.StockStatus <= item.MIN)
+                        alertClass = "table-danger";
+                    else if (item.MAX != null && item.StockStatus > item.MAX)
+                        alertClass = "table-warning";
+
+                    <tr class="@alertClass">
+                        <td>@item.Code</td>
+                        <td>@item.Item</td>
+                        <td>@item.StockStatus</td>
+                        <td>@item.Building</td>
+                        <td>@item.Supplier</td>
+                        <td>@item.UOM</td>
+                        <td>@item.MIN</td>
+                        <td>@item.MAX</td>
+                        <td>@item.UnitCost.ToString("C")</td>
+                        <td>@item.ExtCost.ToString("C")</td>
+                        <td>@item.ExtCostUSD.ToString("C")</td>
+                        <td>@item.ExchangeRate</td>
+                        <td>@item.Location</td>
+                        <td>@item.Brand</td>
+                        <td>@item.BusinessUnit</td>
+                        <td>@item.PurchasingSystem</td>
+                        <td>@item.UserName</td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+
+<!-- =======================================
+      Modals: Entry, Exit, Add, Edit, Upload
+======================================= -->
+@* Entry Modal *@
+<div class="modal fade" id="entryModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header bg-success text-white">
+                <h5 class="modal-title"><i class="bi bi-box-arrow-in-down me-2"></i> Register Entry</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+            </div>
+            <div class="modal-body">
+                <form id="entryForm" onsubmit="return false;">
+                    <div class="mb-3">
+                        <label class="form-label fw-semibold">Code</label>
+                        <select id="entryCode" name="Code" class="form-control" required onchange="updateEntryFields()">
+                            <option value="">--Select Code--</option>
+                            @foreach(var item in Model)
+                            {
+                                <option value="@item.Code" data-unitcost="@item.UnitCost" data-supplier="@item.Supplier">@item.Code</option>
+                            }
+                        </select>
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label fw-semibold">Quantity</label>
+                        <input id="entryQuantity" name="Quantity" type="number" class="form-control" min="1" required oninput="updateEntryFields()" />
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label fw-semibold">Supplier</label>
+                        <input id="entrySupplier" name="Supplier" class="form-control" readonly />
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label fw-semibold">Unit Cost</label>
+                        <input id="entryUnitCost" name="UnitCost" type="number" class="form-control" step="0.01" readonly />
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label fw-semibold">Total Cost</label>
+                        <input id="entryTotalCost" class="form-control" type="number" step="0.01" readonly />
+                    </div>
+                    <button type="submit" class="btn btn-success w-100 fw-semibold">Register Entry</button>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+
+@* Exit Modal *@
+<div class="modal fade" id="exitModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header bg-warning text-dark">
+                <h5 class="modal-title"><i class="bi bi-box-arrow-up-right me-2"></i> Register Exit</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+            </div>
+            <div class="modal-body">
+                <form id="exitForm" onsubmit="return false;">
+                    <div class="mb-3">
+                        <label class="form-label fw-semibold">Code</label>
+                        <select id="exitCode" name="Code" class="form-control" required onchange="updateExitFields()">
+                            <option value="">--Select Code--</option>
+                            @foreach(var item in Model)
+                            {
+                                <option value="@item.Code"
+                                        data-unitcost="@item.UnitCost"
+                                        data-supplier="@item.Supplier"
+                                        data-businessunit="@item.BusinessUnit"
+                                        data-uom="@item.UOM">
+                                    @item.Code
+                                </option>
+                            }
+                        </select>
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="form-label fw-semibold">Quantity</label>
+                        <input id="exitQuantity" name="Quantity" type="number" class="form-control" min="1" required oninput="updateExitFields()" />
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="form-label fw-semibold">BusinessUnit</label>
+                        <select id="exitBusinessUnit" name="BusinessUnit" class="form-control" required>
+                            <option value="">--Select Business Unit--</option>
+                            @foreach(var b in ViewBag.BusinessUnits)
+                            {
+                                <option value="@b">@b</option>
+                            }
+                        </select>
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="form-label fw-semibold">Employee Number</label>
+                        <input id="exitEmployeeNumber" name="EmployeeNumber" type="number" class="form-control" min="1" required />
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="form-label fw-semibold">Supplier</label>
+                        <input id="exitSupplier" name="Supplier" type="text" class="form-control" readonly />
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="form-label fw-semibold">Unit Cost</label>
+                        <input id="exitUnitCost" name="UnitCost" type="number" class="form-control" step="0.01" readonly />
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="form-label fw-semibold">Total Cost</label>
+                        <input id="exitTotalCost" class="form-control" type="number" step="0.01" readonly />
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="form-label fw-semibold">UOM</label>
+                        <input id="exitUOM" name="UOM" class="form-control" readonly />
+                    </div>
+
+                    <button type="submit" class="btn btn-warning w-100 fw-semibold">Register Exit</button>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+
+
+@* Add Material Modal *@
+<div class="modal fade" id="addMaterialModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-lg">
+        <div class="modal-content">
+            <div class="modal-header bg-primary text-white">
+                <h5 class="modal-title"><i class="bi bi-plus-circle me-2"></i> Add New Material</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+            </div>
+            <div class="modal-body">
+                <form id="addMaterialForm" onsubmit="return false;">
+                    <div class="row g-3">
+                        <div class="col-md-6">
+                            <label class="form-label fw-semibold">Code</label>
+                            <input name="Code" class="form-control" required minlength="3" />
+                        </div>
+                        <div class="col-md-6">
+                            <label class="form-label fw-semibold">Description</label>
+                            <input name="Description" class="form-control" required minlength="3" />
+                        </div>
+                        <div class="col-md-6">
+                            <label class="form-label fw-semibold">Supplier</label>
+                            <input name="Supplier" class="form-control" placeholder="Enter supplier name" />
+                        </div>
+                        <div class="col-md-6">
+                            <label class="form-label fw-semibold">Business Unit</label>
+                            <select name="BusinessUnit" class="form-control">
+                                <option value="">-- Select Business Unit --</option>
+                                @foreach(var bu in ViewBag.BusinessUnits)
+                                {
+                                    <option value="@bu">@bu</option>
+                                }
+                            </select>
+                        </div>
+                        <div class="col-md-4">
+                            <label class="form-label fw-semibold">Unit of Measure</label>
+                            <input name="UnitOfMeasure" class="form-control" placeholder="e.g. pcs, kg, box" />
+                        </div>
+                        <div class="col-md-4">
+                            <label class="form-label fw-semibold">Price</label>
+                            <input name="Price" class="form-control" type="number" step="0.01" min="0" required />
+                        </div>
+                        <div class="col-md-4">
+                            <label class="form-label fw-semibold">Quantity</label>
+                            <input name="Quantity" class="form-control" type="number" min="0" value="0" required />
+                        </div>
+                        <div class="col-md-4">
+                            <label class="form-label fw-semibold">Max Quantity</label>
+                            <input name="MaxQuantity" class="form-control" type="number" min="0" />
+                        </div>
+                        <div class="col-md-4">
+                            <label class="form-label fw-semibold">Min Quantity</label>
+                            <input name="MinQuantity" class="form-control" type="number" min="0" />
+                        </div>
+                        <div class="col-md-4">
+                            <label class="form-label fw-semibold">Location</label>
+                            <input name="Location" class="form-control" placeholder="e.g. L03, Shelf A" />
+                        </div>
+                        <div class="col-md-4">
+                            <label class="form-label fw-semibold">Brand</label>
+                            <input name="Brand" class="form-control" placeholder="Enter brand" />
+                        </div>
+                        <div class="col-md-4">
+                            <label class="form-label fw-semibold">Purchasing System</label>
+                            <input name="PurchasingSystem" class="form-control" placeholder="Enter system" />
+                        </div>
+                        <div class="col-md-4">
+                            <label class="form-label fw-semibold">User Name</label>
+                            <input name="UserName" class="form-control" placeholder="Enter user name" />
+                        </div>
+                        <div class="col-md-4">
+                            <label class="form-label fw-semibold">Exchange Rate</label>
+                            <select name="ExchangeRate" class="form-control" required>
+                                <option value="">-- Select Exchange Rate --</option>
+                                <option value="MXN">MXN</option>
+                                <option value="USD">USD</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="mt-3">
+                        <button type="submit" class="btn btn-primary w-100 fw-semibold">Add Material</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+
+
+@* Edit Material Modal *@
+<div class="modal fade" id="editMaterialModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header bg-info text-white">
+                <h5 class="modal-title"><i class="bi bi-pencil-square me-2"></i> Edit Material</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+            </div>
+            <div class="modal-body">
+                <form id="editMaterialForm" onsubmit="return false;">
+                    
+                    <div class="mb-3">
+                        <label class="form-label fw-semibold">Code</label>
+                        <select id="editMaterialCode" name="Code" class="form-control" required onchange="loadMaterialData()">
+                            <option value="">--Select Code--</option>
+                            @foreach(var item in Model)
+                            {
+                                <option value="@item.Code">@item.Code</option>
+                            }
+                        </select>
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="form-label fw-semibold">Description</label>
+                        <input id="editDescription" name="Item" class="form-control" required minlength="3" />
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="form-label fw-semibold">Price</label>
+                        <input id="editPrice" name="Price" class="form-control" type="number" step="0.01" min="0" />
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="form-label fw-semibold">Stock Status</label>
+                        <input id="editStockStatus" name="StockStatus" class="form-control" type="number" min="0" />
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="form-label fw-semibold">Max Quantity</label>
+                        <input id="editMaxQuantity" name="MaxQuantity" class="form-control" type="number" min="0" />
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="form-label fw-semibold">Min Quantity</label>
+                        <input id="editMinQuantity" name="MinQuantity" class="form-control" type="number" min="0" />
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="form-label fw-semibold">Supplier</label>
+                        <input id="editSupplier" name="Supplier" class="form-control" />
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="form-label fw-semibold">UOM</label>
+                        <input id="editUOM" name="UOM" class="form-control" />
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="form-label fw-semibold">Location</label>
+                        <input id="editLocation" name="Location" class="form-control" />
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="form-label fw-semibold">Exchange Rate</label>
+                        <select id="editExchangeRate" name="ExchangeRate" class="form-control" required>
+                            <option value="">-- Select Exchange Rate --</option>
+                            <option value="MXN">MXN</option>
+                            <option value="USD">USD</option>
+                        </select>
+                    </div>
+
+                    <button type="submit" class="btn btn-info text-white w-100 fw-semibold">Save Changes</button>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+
+@* Upload Excel Modal *@
+<div class="modal fade" id="uploadExcelModal" tabindex="-1" aria-labelledby="uploadExcelModalLabel" aria-hidden="true">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header bg-secondary text-white">
+                <h5 class="modal-title" id="uploadExcelModalLabel">
+                    <i class="bi bi-upload me-2"></i> Upload Excel
+                </h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+            </div>
+            <div class="modal-body">
+                <form id="uploadExcelForm" enctype="multipart/form-data">
+                    <div class="mb-3">
+                        <label class="form-label fw-semibold">Select Excel File</label>
+                        <input type="file" name="excelFile" accept=".xlsx" class="form-control" required />
+                    </div>
+                    <button type="submit" id="uploadExcelBtn" class="btn btn-secondary w-100 fw-semibold">Upload</button>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- ===========================
+      Scripts
+    ========================== -->
+
+<script>
+    // Serializar materiales de servidor a JS (asegurarse que no sea nulo)
+    var materials = @Html.Raw(System.Text.Json.JsonSerializer.Serialize(Model ?? new List<SeniorApp.Models.Inventory>()));
+
+    function getItemProperty(item, pascal, camel) {
+        return item[pascal] ?? item[camel] ?? item[pascal.toLowerCase()] ?? item[camel.toLowerCase()];
+    }
+
+    function updateEntryFields() {
+        const codeEl = document.getElementById("entryCode");
+        const code = codeEl?.value;
+        const qty = parseFloat(document.getElementById("entryQuantity").value) || 0;
+
+        // Preferir dataset si está presente en option
+        const selected = codeEl?.selectedOptions[0];
+        if (selected && selected.dataset && selected.dataset.unitcost) {
+            const uc = parseFloat(selected.dataset.unitcost) || 0;
+            document.getElementById("entryUnitCost").value = uc.toFixed(2);
+            document.getElementById("entrySupplier").value = selected.dataset.supplier || "";
+            document.getElementById("entryTotalCost").value = (qty * uc).toFixed(2);
+            return;
+        }
+
+        const material = Array.isArray(materials) ? materials.find(m => (m.Code || m.code) === code) : null;
+        if(material){
+            const uc = material.UnitCost ?? material.unitCost ?? 0;
+            document.getElementById("entryUnitCost").value = Number(uc).toFixed(2);
+            document.getElementById("entrySupplier").value = material.Supplier || material.supplier || "";
+            document.getElementById("entryTotalCost").value = (qty * uc).toFixed(2);
+        } else {
+            document.getElementById("entryUnitCost").value = "";
+            document.getElementById("entrySupplier").value = "";
+            document.getElementById("entryTotalCost").value = "";
+        }
+    }
+
+    function updateExitFields() {
+        const codeEl = document.getElementById("exitCode");
+        if(!codeEl) return;
+        const selectedOption = codeEl.selectedOptions[0];
+        const qty = parseFloat(document.getElementById("exitQuantity").value) || 0;
+        if (!selectedOption) return;
+
+        const unitCost = parseFloat(selectedOption.dataset.unitcost) || 0;
+        const supplier = selectedOption.dataset.supplier || "";
+        const businessUnit = selectedOption.dataset.businessunit || selectedOption.dataset.businessUnit || selectedOption.dataset.building || "";
+        const uom = selectedOption.dataset.uom || "";
+
+        document.getElementById("exitUnitCost").value = unitCost.toFixed(2);
+        document.getElementById("exitTotalCost").value = (qty * unitCost).toFixed(2);
+        document.getElementById("exitSupplier").value = supplier;
+        document.getElementById("exitBusinessUnit").value = businessUnit;
+        document.getElementById("exitUOM").value = uom;
+    }
+
+    function loadMaterialData() {
+        const code = document.getElementById("editMaterialCode").value;
+        const material = Array.isArray(materials) ? materials.find(m => (m.Code || m.code) === code) : null;
+
+        if (!material && code) {
+            // fallback: pedir al servidor
+            fetch(`/Materials/GetMaterialByCode/${encodeURIComponent(code)}`)
+                .then(r => {
+                    if (!r.ok) throw new Error('Material not found');
+                    return r.json();
+                })
+                .then(m => fillEditFields(m))
+                .catch(err => {
+                    console.warn('GetMaterialByCode failed:', err);
+                    fillEditFields(null);
+                });
+            return;
+        }
+
+        fillEditFields(material);
+    }
+
+    function fillEditFields(material) {
+        if (!material) {
+            document.getElementById("editDescription").value = "";
+            document.getElementById("editPrice").value = "0.00";
+            document.getElementById("editStockStatus").value = 0;
+            document.getElementById("editMaxQuantity").value = 0;
+            document.getElementById("editMinQuantity").value = 0;
+            document.getElementById("editSupplier").value = "";
+            document.getElementById("editUOM").value = "";
+            document.getElementById("editLocation").value = "";
+            document.getElementById("editExchangeRate").value = material.ExchangeRate ?? material.exchangeRate ?? "";
+            return;
+        }
+
+        document.getElementById("editDescription").value = material.Item ?? material.item ?? material.Description ?? material.description ?? "";
+        const uc = material.UnitCost ?? material.unitCost ?? material.Price ?? material.price ?? 0;
+        document.getElementById("editPrice").value = uc != null ? Number(uc).toFixed(2) : "0.00";
+        document.getElementById("editStockStatus").value = material.StockStatus ?? material.stockStatus ?? 0;
+        document.getElementById("editMaxQuantity").value = material.MAX ?? material.max ?? material.MaxQuantity ?? material.maxQuantity ?? 0;
+        document.getElementById("editMinQuantity").value = material.MIN ?? material.min ?? material.MinQuantity ?? material.minQuantity ?? 0;
+        document.getElementById("editSupplier").value = material.Supplier ?? material.supplier ?? material.SupplierName ?? "";
+        document.getElementById("editUOM").value = material.UOM ?? material.uom ?? material.UnitOfMeasure ?? material.unitOfMeasure ?? "";
+        document.getElementById("editLocation").value = material.Location ?? material.location ?? "";
+    }
+
+    // =====================
+    // FUNCION UNIFICADA PARA SUBMIT
+    // =====================
+    async function submitForm(event, url, formId, modalId) {
+        event.preventDefault();
+        const form = document.getElementById(formId);
+        if(!form) return console.error("Form not found:", formId);
+
+        const data = {};
+
+        Array.from(form.elements).forEach(el => {
+            if(!el.name) return;
+
+            let value = el.value;
+
+            // Convertir a números si el input lo requiere
+            const numericFields = ["Quantity","UnitCost","Price","StockStatus","MAX","MIN","MaxQuantity","MinQuantity"];
+            if(numericFields.includes(el.name)){
+                value = parseFloat(value) || 0;
+            }
+
+            data[el.name] = value;
+        });
+
+        try {
+            const res = await fetch(url, {
+                method: 'POST',
+                headers: {'Content-Type': 'application/json'},
+                body: JSON.stringify(data)
+            });
+
+            // Read body once as text then try to parse JSON
+            const text = await res.text();
+            let json = null;
+            try {
+                json = text ? JSON.parse(text) : null;
+            } catch (e) {
+            }
+
+            if (res.ok) {
+                form.reset();
+                if (modalId) {
+                    const modalEl = document.getElementById(modalId);
+                    const modalInstance = bootstrap.Modal.getInstance(modalEl);
+                    if (modalInstance) modalInstance.hide();
+                }
+
+                alert((json && json.message) || text || "Action completed successfully.");
+                await refreshInventoryTable();
+            } else {
+                const msg = (json && json.message) || text || `Server returned ${res.status}: ${res.statusText}`;
+                alert(msg);
+            }
+
+        } catch(err){
+            console.error("Error connecting to server:", err);
+            const msg = err && err.message ? err.message : String(err);
+            alert("Network or server error: " + msg + ". Check browser console for details and ensure the server is running.");
+        }
+    }
+
+    // Registrar listeners y handlers cuando DOM esté listo
+    document.addEventListener('DOMContentLoaded', function(){
+        document.getElementById("entryForm")?.addEventListener('submit', e => submitForm(e,'/Materials/Entrance','entryForm','entryModal'));
+        document.getElementById("exitForm")?.addEventListener('submit', e => submitForm(e,'/Materials/Exit','exitForm','exitModal'));
+        document.getElementById("addMaterialForm")?.addEventListener('submit', e => submitForm(e,'/Materials/AddMaterial','addMaterialForm','addMaterialModal'));
+        document.getElementById("editMaterialForm")?.addEventListener('submit', e => submitForm(e,'/Materials/EditMaterial','editMaterialForm','editMaterialModal'));
+
+        // Prevent duplicate Code when adding material (client-side)
+        const addCodeInput = document.getElementById('addMaterialCode');
+        const addSubmitBtn = document.querySelector('#addMaterialForm button[type="submit"]');
+        const addCodeError = document.createElement('div');
+        addCodeError.className = 'text-danger small mt-1';
+        addCodeError.style.display = 'none';
+        if (addCodeInput) {
+            addCodeInput.parentNode.appendChild(addCodeError);
+            function validateAddCode() {
+                const val = (addCodeInput.value || '').trim().toUpperCase();
+                if (!val) {
+                    addCodeError.style.display = 'none';
+                    if (addSubmitBtn) addSubmitBtn.disabled = false;
+                    return true;
+                }
+                const exists = Array.isArray(materials) && materials.some(m => {
+                    const code = (m.Code || m.code || '').toString().toUpperCase();
+                    return code === val;
+                });
+                if (exists) {
+                    addCodeError.textContent = "A material with this Code already exists.";
+                    addCodeError.style.display = 'block';
+                    if (addSubmitBtn) addSubmitBtn.disabled = true;
+                    return false;
+                }
+                addCodeError.style.display = 'none';
+                if (addSubmitBtn) addSubmitBtn.disabled = false;
+                return true;
+            }
+            addCodeInput.addEventListener('input', validateAddCode);
+            // also validate before submit as an extra guard
+            document.getElementById('addMaterialForm')?.addEventListener('submit', function(e){
+                if (!validateAddCode()) {
+                    e.preventDefault();
+                    alert('Cannot add material: duplicate Code. Please choose a different Code.');
+                }
+            });
+        }
+
+        document.getElementById("uploadExcelForm")?.addEventListener('submit', async function(e){
+            e.preventDefault();
+            const formData = new FormData(this);
+            const uploadBtn = document.getElementById('uploadExcelBtn');
+            if (uploadBtn) { uploadBtn.disabled = true; uploadBtn.textContent = 'Uploading...'; }
+            try {
+                const res = await fetch('/Materials/UploadExcel', {
+                    method: 'POST',
+                    body: formData
+                });
+
+                const text = await res.text();
+                if(res.ok){
+                    const modalInstance = bootstrap.Modal.getInstance(document.getElementById('uploadExcelModal'));
+                    if(modalInstance) modalInstance.hide();
+                    alert(text || "Excel uploaded successfully!");
+                    await refreshInventoryTable();
+                } else {
+                    alert("Server error: " + (text || res.statusText));
+                }
+            } catch(err){
+                console.error("Error uploading Excel:", err);
+                alert("Error connecting to server: " + (err && err.message ? err.message : String(err)));
+            } finally {
+                if (uploadBtn) { uploadBtn.disabled = false; uploadBtn.textContent = 'Upload'; }
+            }
+        });
+
+        // Export to Excel button handler - fetch blob and trigger download
+        document.getElementById('exportExcelBtn')?.addEventListener('click', async function(){
+            const btn = this;
+            btn.disabled = true;
+            btn.textContent = 'Exporting...';
+            try {
+                const res = await fetch('/Materials/ExportarExcel');
+                if (!res.ok) {
+                    const txt = await res.text();
+                    alert('Export failed: ' + (txt || res.statusText));
+                    return;
+                }
+
+                const blob = await res.blob();
+                // infer filename from headers or fallback
+                const cd = res.headers.get('content-disposition') || '';
+                let filename = 'Inventory.xlsx'
+
+                const url = window.URL.createObjectURL(blob);
+                const a = document.createElement('a');
+                a.href = url;
+                a.download = filename;
+                document.body.appendChild(a);
+                a.click();
+                a.remove();
+                window.URL.revokeObjectURL(url);
+            } catch (err) {
+                console.error('Export error:', err);
+                alert('Error exporting Excel: ' + (err && err.message ? err.message : String(err)));
+            } finally {
+                btn.disabled = false; btn.innerHTML = '<i class="bi bi-file-earmark-excel me-2"></i>Export Excel';
+            }
+        });
+    });
+
+    async function refreshInventoryTable() {
+        try {
+            const res = await fetch('/Materials/GetAllInventory');
+            const data = await res.json();
+
+            // Actualizar la variable global de materiales para que los modales usen los datos más recientes
+            materials = Array.isArray(data) ? data : [];
+
+            const tbody = document.getElementById('inventoryTable');
+            if (!tbody) return console.error("Inventory table body not found");
+
+            tbody.innerHTML = ''; // limpiamos filas viejas
+
+            // Reconstruir los <select> que dependen del listado de códigos para que reflejen los cambios
+            const entrySelect = document.getElementById('entryCode');
+            const exitSelect = document.getElementById('exitCode');
+            const editSelect = document.getElementById('editMaterialCode');
+            if (entrySelect) entrySelect.innerHTML = '<option value="">--Select Code--</option>';
+            if (exitSelect) exitSelect.innerHTML = '<option value="">--Select Code--</option>';
+            if (editSelect) editSelect.innerHTML = '<option value="">--Select Code--</option>';
+
+            data.forEach(rawItem => {
+                // Tolerancia de nombres (camelCase / PascalCase)
+                const item = {
+                    Code: rawItem.Code ?? rawItem.code,
+                    Item: rawItem.Item ?? rawItem.item,
+                    StockStatus: rawItem.StockStatus ?? rawItem.stockStatus ?? 0,
+                    Building: rawItem.Building ?? rawItem.building ?? '',
+                    Supplier: rawItem.Supplier ?? rawItem.supplier ?? '',
+                    UOM: rawItem.UOM ?? rawItem.uom ?? '',
+                    MAX: rawItem.MAX ?? rawItem.max,
+                    MIN: rawItem.MIN ?? rawItem.min,
+                    UnitCost: rawItem.UnitCost ?? rawItem.unitCost,
+                    ExtCost: rawItem.ExtCost ?? rawItem.extCost,
+                    ExtCostUSD: rawItem.ExtCostUSD ?? rawItem.extCostUSD,
+                    Location: rawItem.Location ?? rawItem.location ?? '',
+                    Brand: rawItem.Brand ?? rawItem.brand ?? '',
+                    BusinessUnit: rawItem.BusinessUnit ?? rawItem.businessUnit ?? '',
+                    PurchasingSystem: rawItem.PurchasingSystem ?? rawItem.purchasingSystem ?? '',
+                    UserName: rawItem.UserName ?? rawItem.userName ?? '',
+                    ExchangeRate: rawItem.ExchangeRate ?? rawItem.exchangeRate ?? ''
+                };
+
+                const tr = document.createElement('tr');
+                if (item.StockStatus <= (item.MIN ?? 0)) tr.classList.add('table-danger');
+                else if (item.MAX != null && item.StockStatus > item.MAX) tr.classList.add('table-warning');
+
+                // Insertar columnas en orden correcto
+                tr.innerHTML = `
+                    <td>${item.Code ?? ''}</td>
+                    <td>${item.Item ?? ''}</td>
+                    <td>${item.StockStatus ?? 0}</td>
+                    <td>${item.Building ?? ''}</td>
+                    <td>${item.Supplier ?? ''}</td>
+                    <td>${item.UOM ?? ''}</td>
+                    <td>${item.MIN ?? ''}</td>
+                    <td>${item.MAX ?? ''}</td>
+                    <td>${item.UnitCost != null ? Number(item.UnitCost).toLocaleString('en-US', { style: 'currency', currency: 'USD' }) : '$0.00'}</td>
+                    <td>${item.ExtCost != null ? Number(item.ExtCost).toLocaleString('en-US', { style: 'currency', currency: 'USD' }) : '$0.00'}</td>
+                    <td>${item.ExtCostUSD != null ? Number(item.ExtCostUSD).toLocaleString('en-US', { style: 'currency', currency: 'USD' }) : '$0.00'}</td>
+                    <td>${item.ExchangeRate ?? ''}</td>
+                    <td>${item.Location ?? ''}</td>
+                    <td>${item.Brand ?? ''}</td>
+                    <td>${item.BusinessUnit ?? ''}</td>
+                    <td>${item.PurchasingSystem ?? ''}</td>
+                    <td>${item.UserName ?? ''}</td>
+                `;
+
+                tbody.appendChild(tr);
+                // añadir opciones a selects si existen
+                try {
+                    if (entrySelect) {
+                        const opt = document.createElement('option');
+                        opt.value = item.Code ?? '';
+                        opt.text = item.Code ?? '';
+                        opt.dataset.unitcost = item.UnitCost ?? '';
+                        opt.dataset.supplier = item.Supplier ?? '';
+                        entrySelect.appendChild(opt);
+                    }
+                    if (exitSelect) {
+                        const opt2 = document.createElement('option');
+                        opt2.value = item.Code ?? '';
+                        opt2.text = item.Code ?? '';
+                        opt2.dataset.unitcost = item.UnitCost ?? '';
+                        opt2.dataset.supplier = item.Supplier ?? '';
+                        // store business unit explicitly so the exit modal uses it
+                        opt2.dataset.businessunit = item.BusinessUnit ?? '';
+                        opt2.dataset.uom = item.UOM ?? '';
+                        exitSelect.appendChild(opt2);
+                    }
+                    if (editSelect) {
+                        const opt3 = document.createElement('option');
+                        opt3.value = item.Code ?? '';
+                        opt3.text = item.Code ?? '';
+                        editSelect.appendChild(opt3);
+                    }
+                } catch (e) {
+                    console.warn('Error updating selects:', e);
+                }
+            });
+        } catch (err) {
+            console.error("Error refreshing inventory table:", err);
+            alert("Error loading inventory");
+        }
+    }
+
+    function updateInventoryTable(data) {
+        const tbody = document.querySelector("#inventoryTable");
+        if(!tbody) return;
+        tbody.innerHTML = "";
+
+        data.forEach(item => {
+            // Determinar clase de alerta según stock
+            let stock = item.StockStatus ?? item.stockStatus ?? 0;
+            let min = item.MIN ?? item.min ?? 0;
+            let max = item.MAX ?? item.max ?? null;
+            let alertClass = "";
+            if (stock <= min) alertClass = "table-danger";
+            else if (max != null && stock > max) alertClass = "table-warning";
+
+            const extCost = item.ExtCost ?? item.extCost ?? 0;
+            const extCostUSD = item.ExtCostUSD ?? item.extCostUSD ?? 0;
+
+            const tr = document.createElement("tr");
+            tr.className = alertClass;
+
+            tr.innerHTML = `
+                <td>${item.Code ?? item.code ?? ''}</td>
+                <td>${item.Item ?? item.item ?? ''}</td>
+                <td>${stock}</td>
+                <td>${item.Building ?? item.building ?? ''}</td>
+                <td>${item.Supplier ?? item.supplier ?? ''}</td>
+                <td>${item.UOM ?? item.uom ?? ''}</td>
+                <td>${item.MAX ?? item.max ?? ''}</td>
+                <td>${item.MIN ?? item.min ?? ''}</td>
+                <td>${item.UnitCost != null ? Number(item.UnitCost).toLocaleString('en-US', { style:'currency', currency:'USD' }) : '$0.00'}</td>
+                <td>${extCost.toLocaleString('en-US', { style:'currency', currency:'USD' })}</td>
+                <td>${extCostUSD.toLocaleString('en-US', { style:'currency', currency:'USD' })}</td>
+                <td>${item.Location ?? item.location ?? ''}</td>
+                <td>${item.Brand ?? item.brand ?? ''}</td>
+                <td>${item.BusinessUnit ?? item.businessUnit ?? ''}</td>
+                <td>${item.PurchasingSystem ?? item.purchasingSystem ?? ''}</td>
+                <td>${item.UserName ?? item.userName ?? ''}</td>
+                <td>${item.ExchangeRate ?? item.exchangeRate ?? ''}</td>
+            `;
+
+            tbody.appendChild(tr);
+        });
+    }
+
+    function filterInventoryTable(){
+        const codeFilter = document.getElementById("filterCode").value.toUpperCase();
+        const itemFilter = document.getElementById("filterItem").value.toUpperCase();
+        const buildingFilter = document.getElementById("filterBuilding").value.toUpperCase();
+        const uomFilter = document.getElementById("filterUOM").value.toUpperCase();
+
+        const table = document.querySelector("#inventoryTable");
+        if(!table) return;
+        Array.from(table.getElementsByTagName("tr")).forEach(tr => {
+            const td = tr.getElementsByTagName("td");
+            const show =
+                (td[0]?.textContent.toUpperCase()||"").includes(codeFilter) &&
+                (td[1]?.textContent.toUpperCase()||"").includes(itemFilter) &&
+                (td[3]?.textContent.toUpperCase()||"").includes(buildingFilter) &&
+                (td[5]?.textContent.toUpperCase()||"").includes(uomFilter);
+            tr.style.display = show?"":"none";
+        });
+    }
+
+    $(document).ready(function () {
+            $('#tablaMateriales').DataTable({
+                ajax: {
+                    url: '/Materials/GetAllInventory',
+                    dataSrc: '' // Indica que el JSON viene como arreglo raíz
+                },
+                columns: [
+                    { data: 'code', title: 'Code' },
+                    { data: 'item', title: 'Item' },
+                    { data: 'stockStatus', title: 'Stock Status' },
+                    { data: 'building', title: 'Building' },
+                    { data: 'supplier', title: 'Supplier' },
+                    { data: 'uom', title: 'UOM' },
+                    { data: 'min', title: 'MIN' },
+                    { data: 'max', title: 'MAX' },
+                    { data: 'unitCost', title: 'Unit Cost' },
+                    { data: 'location', title: 'Location' },
+                    { data: 'brand', title: 'Brand' },
+                    { data: 'businessUnit', title: 'Business Unit' },
+                    { data: 'purchasingSystem', title: 'Purchasing System' },
+                    { data: 'userName', title: 'User Name' },
+                    { data: 'exchangeRate', title: 'Exchange Rate' },
+                    { data: 'extCost', title: 'Ext. Cost' },
+                    { data: 'extCostUSD', title: 'Ext. Cost USD' }
+                ],
+                responsive: true,
+                pageLength: 25,
+                order: [[0, 'asc']]
+            });
+        });
+</script>
+
