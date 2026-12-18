@@ -1,0 +1,9 @@
+
+PRUEBA DE SINCRONIZACIÓN - SENIORMEXICO
+
+Este archivo se creó para comprobar que los cambios
+se suben correctamente a GitHub y se pueden descargar
+desde otra computadora.
+
+Fecha: 17/12/2026
+Estado: Prueba de actualización.
