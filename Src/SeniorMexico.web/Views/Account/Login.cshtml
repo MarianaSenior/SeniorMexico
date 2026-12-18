@@ -1,0 +1,27 @@
+@{
+    ViewData["Title"] = "Iniciar sesión";
+}
+
+<div class="mx-auto" style="max-width: 430px;">
+    <div class="card border-0 shadow">
+        <div class="card-header bg-primary text-white">
+            <h1 class="h4 mb-0">Iniciar sesión</h1>
+        </div>
+        <div class="card-body">
+            <div class="alert alert-info" role="status">
+                La autenticación se conectará cuando estén disponibles los datos y la configuración de identidad de la empresa.
+            </div>
+            <form>
+                <div class="mb-3">
+                    <label for="employeeNumber" class="form-label">Número de empleado</label>
+                    <input id="employeeNumber" class="form-control" disabled />
+                </div>
+                <div class="mb-3">
+                    <label for="password" class="form-label">Contraseña</label>
+                    <input id="password" type="password" class="form-control" disabled />
+                </div>
+                <button class="btn btn-primary w-100" disabled>Iniciar sesión</button>
+            </form>
+        </div>
+    </div>
+</div>

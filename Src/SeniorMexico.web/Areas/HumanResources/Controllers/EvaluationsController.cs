@@ -9,5 +9,6 @@ public sealed class EvaluationsController : Controller
 
     public IActionResult Review() => View();
 
-    public IActionResult Admin() => View();
+    public IActionResult Admin() =>
+        View("~/Areas/HumanResources/Views/HRAdmiVista.cshtml");
 }
