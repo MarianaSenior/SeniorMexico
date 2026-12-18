@@ -1,0 +1,30 @@
+@{
+    ViewData["Title"] = "Administración de Recursos Humanos";
+}
+
+<div class="d-flex flex-wrap justify-content-between align-items-center gap-3 mb-4">
+    <div>
+        <h1 class="h2 text-primary fw-bold mb-1">Administración de Recursos Humanos</h1>
+        <p class="text-secondary mb-0">Configuración de empleados, reglas, documentos y flujo de aprobación.</p>
+    </div>
+    <a asp-area="HumanResources" asp-controller="Evaluations" asp-action="Index"
+       class="btn btn-outline-secondary">
+        <i class="bi bi-arrow-left"></i> Regresar
+    </a>
+</div>
+
+<div class="alert alert-info" role="status">
+    Esta pantalla está preparada para MVC, pero sus operaciones aún no están conectadas a una base de datos.
+    No se pueden agregar ni modificar registros todavía.
+</div>
+
+<div class="card border-0 shadow-sm">
+    <div class="card-body">
+        <h2 class="h5">Funciones pendientes de conexión</h2>
+        <ul class="mb-0">
+            <li>Alta y consulta de empleados a evaluar.</li>
+            <li>Catálogo de categorías y reglas de fechas.</li>
+            <li>Configuración del flujo de aprobación y tipos de documentos.</li>
+        </ul>
+    </div>
+</div>

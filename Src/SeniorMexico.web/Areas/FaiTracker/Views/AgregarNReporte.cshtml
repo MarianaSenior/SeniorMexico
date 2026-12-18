@@ -1,0 +1,656 @@
+<html lang="en"><head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FAI Tracker</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet">
+
+    <style>
+        body {
+            display: flex;
+            flex-direction: column;
+            min-height: 100vh;
+        }
+        main {
+            flex: 1;
+        }
+        footer {
+            margin-top: auto;
+        }
+    </style>
+
+    
+</head>
+
+<body>
+    <header b-h41dwzzbbm="">
+        <nav b-h41dwzzbbm="" class="navbar navbar-expand-sm navbar-toggleable-sm navbar-light bg-white border-bottom box-shadow mb-3">
+            <div b-h41dwzzbbm="" class="container-fluid">
+                <button b-h41dwzzbbm="" class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target=".navbar-collapse" aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation">
+                    <span b-h41dwzzbbm="" class="navbar-toggler-icon"></span>
+                </button>
+            </div>
+        </nav>
+    </header>
+
+    <div b-h41dwzzbbm="" class="container flex-grow-1">
+        <main b-h41dwzzbbm="" role="main" class="pb-3">
+            
+
+
+<!-- Encabezado con título y botones -->
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <h2>FAI Tracker</h2>
+    <div>
+            <a href="/frontend/Pages/Admi/AdminLogin.html" class="btn btn-outline-secondary me-2">Regresar</a>
+
+        <a class="btn btn-success me-2" href="/frontend/Pages/Admi/FAI/VerReportes.html">
+            Ver reportes
+        </a>
+
+        <a class="btn btn-primary" href="/frontend/Pages/Admi/FAI/VerResumen.html">
+            Ver resumen
+        </a>
+    </div>
+</div>
+
+
+
+
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+    console.log("FAI Tracker Script Loaded ✅");
+
+    // ----------------------------
+    // 1️⃣ Desaparecer alertas después de 5 segundos
+    // ----------------------------
+    setTimeout(function () {
+        ['success-alert', 'error-alert'].forEach(id => {
+            const alert = document.getElementById(id);
+            if (alert) {
+                alert.style.transition = "opacity 0.5s";
+                alert.style.opacity = 0;
+                setTimeout(() => alert.remove(), 500);
+            }
+        });
+    }, 5000);
+
+    // ----------------------------
+    // 2️⃣ Campos generales obligatorios
+    // ----------------------------
+    const generalFields = [
+        document.getElementById("Project_PN"),
+        document.getElementById("Project_Program"),
+        document.getElementById("Project_Customer")
+    ];
+
+    // ----------------------------
+    // 3️⃣ Lista de fases
+    // ----------------------------
+    const fases = [
+        "Mfg", "Prototype", "FAProductionRun", "SAMFAI",
+        "ShipmentPlan", "CustomerFAI", "OEMFAI", "LRIP", "FRP"
+    ];
+
+    fases.forEach(fase => {
+        const planStart = document.getElementById(fase + "_PlanStart");
+        const planDuration = document.getElementById(fase + "_PlanDuration");
+        const actualStart = document.getElementById(fase + "_ActualStart");
+
+        const dueDate = document.getElementById(fase + "_DueDate");
+        const completionDate = document.getElementById(fase + "_CompletionDate");
+        const actualDuration = document.getElementById(fase + "_ActualDuration");
+        const percentComplete = document.getElementById(fase + "_PercentComplete");
+
+        if (!planStart || !planDuration || !actualStart) {
+            console.warn(`FAI Tracker Script: Inputs not found for phase ${fase}`);
+            return;
+        }
+
+        // ----------------------------
+        // 4️⃣ Función principal de cálculo
+        // ----------------------------
+        function calcular() {
+            // Validar que planDuration sea positivo
+            let planVal = parseInt(planDuration.value);
+            if (isNaN(planVal) || planVal < 1) {
+                planVal = "";
+                planDuration.value = "";
+            }
+
+            // Calcular DueDate only (CompletionDate selected by user)
+            if (planStart.value && planVal) {
+                const start = new Date(planStart.value);
+                const due = new Date(start);
+                due.setDate(due.getDate() + planVal);
+                dueDate.value = due.toISOString().split('T')[0];
+            } else {
+                dueDate.value = "";
+            }
+
+            // Calcular ActualDuration only when ActualStart and CompletionDate are provided by user
+            if (actualStart.value && completionDate && completionDate.value) {
+                const actual = new Date(actualStart.value);
+                const comp = new Date(completionDate.value);
+                const diffDays = Math.round((comp - actual) / (1000 * 60 * 60 * 24));
+                const actualVal = diffDays >= 0 ? diffDays : 0;
+                actualDuration.value = actualVal;
+            } else {
+                actualDuration.value = "";
+            }
+
+            // Do NOT auto-calc percentComplete anymore; user selects percent via dropdown
+        }
+
+        // Ejecutar al cargar con valores existentes
+        calcular();
+
+        // Escuchar cambios en inputs relevantes
+        [planStart, planDuration, actualStart, completionDate].forEach(input => {
+            if (input) input.addEventListener("input", calcular);
+        });
+
+        // Evitar valores negativos o cero manualmente
+        planDuration.addEventListener("input", function () {
+            if (planDuration.value < 1) planDuration.value = "";
+        });
+
+        // Forzar cálculo de DueDate al cargar si ya hay valores
+        if (planStart && planStart.value && planDuration && planDuration.value) {
+            calcular();
+        }
+    });
+
+    // ----------------------------
+    // 5️⃣ Validar formulario al enviar
+    // ----------------------------
+    const form = document.querySelector("form");
+    form.addEventListener("submit", function (e) {
+        let valid = true;
+        let firstEmpty = null;
+
+        // Revisar campos generales primero (asegurarse que existan)
+        generalFields.forEach(input => {
+            if (input && !input.value && valid) {
+                firstEmpty = input;
+                valid = false;
+            }
+        });
+
+        // Revisar campos de fases - solo validar inputs existentes
+        fases.forEach(fase => {
+            const planStart = document.getElementById(fase + "_PlanStart");
+            const planDuration = document.getElementById(fase + "_PlanDuration");
+            const actualStart = document.getElementById(fase + "_ActualStart");
+
+            [planStart, planDuration, actualStart].forEach(input => {
+                if (input && !input.value && valid) {
+                    firstEmpty = input;
+                    valid = false;
+                }
+            });
+        });
+
+        if (!valid) {
+            e.preventDefault();
+            alert("Por favor, complete todos los campos.");
+            if (firstEmpty) firstEmpty.focus();
+        }
+    });
+
+    // ----------------------------
+    // 6️⃣ Limpiar todo automáticamente después de guardar
+    // ----------------------------
+    const successAlert = document.getElementById('success-alert');
+    if (successAlert) {
+        setTimeout(() => {
+            // Limpiar campos generales
+            generalFields.forEach(input => input.value = "");
+
+            // Limpiar todas las fases
+            fases.forEach(fase => {
+                const fields = [
+                    document.getElementById(fase + "_PlanStart"),
+                    document.getElementById(fase + "_PlanDuration"),
+                    document.getElementById(fase + "_DueDate"),
+                    document.getElementById(fase + "_ActualStart"),
+                    document.getElementById(fase + "_CompletionDate"),
+                    document.getElementById(fase + "_ActualDuration"),
+                    document.getElementById(fase + "_PercentComplete")
+                ];
+                fields.forEach(f => {
+                    if (f) f.value = "";
+                });
+            });
+        }, 50); // pequeño delay para que el DOM termine de renderizar
+    }
+});
+</script>
+
+<form action="/FATracker" method="post">    <!-- IMPORTANTE: Hidden para Project.ProjectID (diferencia create vs update) -->
+<input data-val="true" data-val-required="The ProjectID field is required." id="Project_ProjectID" name="Project.ProjectID" type="hidden" value="0">    <!-- Datos generales -->
+    <div class="general-info mb-4 d-flex gap-3 flex-wrap">
+        <div class="field-group flex-grow-1">
+            <label>PN</label>
+            <input class="form-control" data-val="true" data-val-required="PN es obligatorio" id="Project_PN" name="Project.PN" placeholder="Enter PN" type="text" value="">
+        </div>
+        <div class="field-group flex-grow-1">
+            <label>Program</label>
+            <input class="form-control" data-val="true" data-val-required="Program es obligatorio" id="Project_Program" name="Project.Program" placeholder="Enter Program" type="text" value="">
+        </div>
+        <div class="field-group flex-grow-1">
+            <label>Customer</label>
+            <input class="form-control" data-val="true" data-val-required="Customer es obligatorio" id="Project_Customer" name="Project.Customer" placeholder="Enter Customer" type="text" value="">
+        </div>
+    </div>
+    <!-- Tablero 3x3 -->
+    <div class="dashboard-grid d-grid gap-3" style="grid-template-columns: repeat(3, 1fr);">
+
+        <!-- 1. Mfg & Quality Planning -->
+        <div class="card card-hover">
+            <div class="card-header">Mfg &amp; Quality Planning</div>
+            <div class="card-body">
+                <input data-val="true" data-val-required="The ProjectID field is required." id="Mfg_ProjectID" name="Mfg.ProjectID" type="hidden" value="0">
+                <label for="Mfg_PlanStart">PlanStart</label>
+                <input class="form-control" data-val="true" data-val-required="PlanStart es obligatorio" id="Mfg_PlanStart" name="Mfg.PlanStart" type="date" value="">
+
+                <label for="Mfg_PlanDuration">PlanDuration</label>
+                <input class="form-control" data-val="true" data-val-range="PlanDuration debe ser mayor a 0" data-val-range-max="2147483647" data-val-range-min="1" data-val-required="PlanDuration es obligatorio" id="Mfg_PlanDuration" name="Mfg.PlanDuration" type="number" value="">
+
+                <label for="Mfg_DueDate">DueDate</label>
+                <input class="form-control" id="Mfg_DueDate" name="Mfg.DueDate" readonly="readonly" type="date" value="">
+
+                <label for="Mfg_ActualStart">ActualStart</label>
+                <input class="form-control" id="Mfg_ActualStart" name="Mfg.ActualStart" type="date" value="">
+
+                <label for="Mfg_CompletionDate">CompletionDate</label>
+                <input class="form-control" id="Mfg_CompletionDate" name="Mfg.CompletionDate" type="date" value="">
+
+                <label for="Mfg_ActualDuration">ActualDuration</label>
+                <input class="form-control" id="Mfg_ActualDuration" name="Mfg.ActualDuration" readonly="readonly" type="number" value="">
+
+                <label for="Mfg_PercentComplete">PercentComplete</label>
+                <select class="form-control" data-val="true" data-val-number="The field PercentComplete must be a number." data-val-range="PercentComplete debe estar entre 0 y 100" data-val-range-max="100" data-val-range-min="0" id="Mfg_PercentComplete" name="Mfg.PercentComplete"><option value="0.00">0</option>
+<option value="5.00">5</option>
+<option value="10.00">10</option>
+<option value="20.00">20</option>
+<option value="25.00">25</option>
+<option value="50.00">50</option>
+<option value="75.00">75</option>
+<option value="100.00">100</option>
+</select>
+            </div>
+        </div>
+
+        <!-- 2. Prototype -->
+        <div class="card card-hover">
+            <div class="card-header">Prototype</div>
+            <div class="card-body">
+                <input data-val="true" data-val-required="The ProjectID field is required." id="Prototype_ProjectID" name="Prototype.ProjectID" type="hidden" value="0">
+                <label for="Prototype_PlanStart">PlanStart</label>
+                <input class="form-control" data-val="true" data-val-required="PlanStart es obligatorio" id="Prototype_PlanStart" name="Prototype.PlanStart" type="date" value="">
+
+                <label for="Prototype_PlanDuration">PlanDuration</label>
+                <input class="form-control" data-val="true" data-val-range="PlanDuration debe ser mayor a 0" data-val-range-max="2147483647" data-val-range-min="1" data-val-required="PlanDuration es obligatorio" id="Prototype_PlanDuration" name="Prototype.PlanDuration" type="number" value="">
+
+                <label for="Prototype_DueDate">DueDate</label>
+                <input class="form-control" id="Prototype_DueDate" name="Prototype.DueDate" readonly="readonly" type="date" value="">
+
+                <label for="Prototype_ActualStart">ActualStart</label>
+                <input class="form-control" id="Prototype_ActualStart" name="Prototype.ActualStart" type="date" value="">
+
+                <label for="Prototype_CompletionDate">CompletionDate</label>
+                <input class="form-control" id="Prototype_CompletionDate" name="Prototype.CompletionDate" type="date" value="">
+
+                <label for="Prototype_ActualDuration">ActualDuration</label>
+                <input class="form-control" id="Prototype_ActualDuration" name="Prototype.ActualDuration" readonly="readonly" type="number" value="">
+
+                <label for="Prototype_PercentComplete">PercentComplete</label>
+                <select class="form-control" data-val="true" data-val-number="The field PercentComplete must be a number." data-val-range="PercentComplete debe estar entre 0 y 100" data-val-range-max="100" data-val-range-min="0" id="Prototype_PercentComplete" name="Prototype.PercentComplete"><option value="0.00">0</option>
+<option value="5.00">5</option>
+<option value="10.00">10</option>
+<option value="20.00">20</option>
+<option value="25.00">25</option>
+<option value="50.00">50</option>
+<option value="75.00">75</option>
+<option value="100.00">100</option>
+</select>
+            </div>
+        </div>
+
+        <!-- 3. FA Production Run -->
+        <div class="card card-hover">
+            <div class="card-header">FA Production Run</div>
+            <div class="card-body">
+                <input data-val="true" data-val-required="The ProjectID field is required." id="FAProductionRun_ProjectID" name="FAProductionRun.ProjectID" type="hidden" value="0">
+                <label for="FAProductionRun_PlanStart">PlanStart</label>
+                <input class="form-control" data-val="true" data-val-required="PlanStart es obligatorio" id="FAProductionRun_PlanStart" name="FAProductionRun.PlanStart" type="date" value="">
+
+                <label for="FAProductionRun_PlanDuration">PlanDuration</label>
+                <input class="form-control" data-val="true" data-val-range="PlanDuration debe ser mayor a 0" data-val-range-max="2147483647" data-val-range-min="1" data-val-required="PlanDuration es obligatorio" id="FAProductionRun_PlanDuration" name="FAProductionRun.PlanDuration" type="number" value="">
+
+                <label for="FAProductionRun_DueDate">DueDate</label>
+                <input class="form-control" id="FAProductionRun_DueDate" name="FAProductionRun.DueDate" readonly="readonly" type="date" value="">
+
+                <label for="FAProductionRun_ActualStart">ActualStart</label>
+                <input class="form-control" id="FAProductionRun_ActualStart" name="FAProductionRun.ActualStart" type="date" value="">
+
+                <label for="FAProductionRun_CompletionDate">CompletionDate</label>
+                <input class="form-control" id="FAProductionRun_CompletionDate" name="FAProductionRun.CompletionDate" type="date" value="">
+
+                <label for="FAProductionRun_ActualDuration">ActualDuration</label>
+                <input class="form-control" id="FAProductionRun_ActualDuration" name="FAProductionRun.ActualDuration" readonly="readonly" type="number" value="">
+
+                <label for="FAProductionRun_PercentComplete">PercentComplete</label>
+                <select class="form-control" data-val="true" data-val-number="The field PercentComplete must be a number." data-val-range="PercentComplete debe estar entre 0 y 100" data-val-range-max="100" data-val-range-min="0" id="FAProductionRun_PercentComplete" name="FAProductionRun.PercentComplete"><option value="0.00">0</option>
+<option value="5.00">5</option>
+<option value="10.00">10</option>
+<option value="20.00">20</option>
+<option value="25.00">25</option>
+<option value="50.00">50</option>
+<option value="75.00">75</option>
+<option value="100.00">100</option>
+</select>
+            </div>
+        </div>
+
+        <!-- 4. SAM FAI -->
+        <div class="card card-hover">
+            <div class="card-header">SAM FAI</div>
+            <div class="card-body">
+                <input data-val="true" data-val-required="The ProjectID field is required." id="SAMFAI_ProjectID" name="SAMFAI.ProjectID" type="hidden" value="0">
+                <label for="SAMFAI_PlanStart">PlanStart</label>
+                <input class="form-control" data-val="true" data-val-required="PlanStart es obligatorio" id="SAMFAI_PlanStart" name="SAMFAI.PlanStart" type="date" value="">
+
+                <label for="SAMFAI_PlanDuration">PlanDuration</label>
+                <input class="form-control" data-val="true" data-val-range="PlanDuration debe ser mayor a 0" data-val-range-max="2147483647" data-val-range-min="1" data-val-required="PlanDuration es obligatorio" id="SAMFAI_PlanDuration" name="SAMFAI.PlanDuration" type="number" value="">
+
+                <label for="SAMFAI_DueDate">DueDate</label>
+                <input class="form-control" id="SAMFAI_DueDate" name="SAMFAI.DueDate" readonly="readonly" type="date" value="">
+
+                <label for="SAMFAI_ActualStart">ActualStart</label>
+                <input class="form-control" id="SAMFAI_ActualStart" name="SAMFAI.ActualStart" type="date" value="">
+
+                <label for="SAMFAI_CompletionDate">CompletionDate</label>
+                <input class="form-control" id="SAMFAI_CompletionDate" name="SAMFAI.CompletionDate" type="date" value="">
+
+                <label for="SAMFAI_ActualDuration">ActualDuration</label>
+                <input class="form-control" id="SAMFAI_ActualDuration" name="SAMFAI.ActualDuration" readonly="readonly" type="number" value="">
+
+                <label for="SAMFAI_PercentComplete">PercentComplete</label>
+                <select class="form-control" data-val="true" data-val-number="The field PercentComplete must be a number." data-val-range="PercentComplete debe estar entre 0 y 100" data-val-range-max="100" data-val-range-min="0" id="SAMFAI_PercentComplete" name="SAMFAI.PercentComplete"><option value="0.00">0</option>
+<option value="5.00">5</option>
+<option value="10.00">10</option>
+<option value="20.00">20</option>
+<option value="25.00">25</option>
+<option value="50.00">50</option>
+<option value="75.00">75</option>
+<option value="100.00">100</option>
+</select>
+            </div>
+        </div>
+
+        <!-- 5. Shipment Plan -->
+        <div class="card card-hover">
+            <div class="card-header">Shipment Plan</div>
+            <div class="card-body">
+                <input data-val="true" data-val-required="The ProjectID field is required." id="ShipmentPlan_ProjectID" name="ShipmentPlan.ProjectID" type="hidden" value="0">
+                <label for="ShipmentPlan_PlanStart">PlanStart</label>
+                <input class="form-control" id="ShipmentPlan_PlanStart" name="ShipmentPlan.PlanStart" type="date" value="">
+
+                <label for="ShipmentPlan_ActualStart">ActualStart</label>
+                <input class="form-control" id="ShipmentPlan_ActualStart" name="ShipmentPlan.ActualStart" type="date" value="">
+
+                <label for="ShipmentPlan_PercentComplete">PercentComplete</label>
+                <select class="form-control" data-val="true" data-val-number="The field PercentComplete must be a number." data-val-range="PercentComplete debe estar entre 0 y 100" data-val-range-max="100" data-val-range-min="0" id="ShipmentPlan_PercentComplete" name="ShipmentPlan.PercentComplete"><option value="0.00">0</option>
+<option value="5.00">5</option>
+<option value="10.00">10</option>
+<option value="20.00">20</option>
+<option value="25.00">25</option>
+<option value="50.00">50</option>
+<option value="75.00">75</option>
+<option value="100.00">100</option>
+</select>
+            </div>
+        </div>
+
+        <!-- 6. Customer FAI -->
+        <div class="card card-hover">
+            <div class="card-header">Customer FAI</div>
+            <div class="card-body">
+                <input data-val="true" data-val-required="The ProjectID field is required." id="CustomerFAI_ProjectID" name="CustomerFAI.ProjectID" type="hidden" value="0">
+                <label for="CustomerFAI_PlanStart">PlanStart</label>
+                <input class="form-control" data-val="true" data-val-required="PlanStart es obligatorio" id="CustomerFAI_PlanStart" name="CustomerFAI.PlanStart" type="date" value="">
+
+                <label for="CustomerFAI_PlanDuration">PlanDuration</label>
+                <input class="form-control" data-val="true" data-val-range="PlanDuration debe ser mayor a 0" data-val-range-max="2147483647" data-val-range-min="1" data-val-required="PlanDuration es obligatorio" id="CustomerFAI_PlanDuration" name="CustomerFAI.PlanDuration" type="number" value="">
+
+                <label for="CustomerFAI_DueDate">DueDate</label>
+                <input class="form-control" id="CustomerFAI_DueDate" name="CustomerFAI.DueDate" readonly="readonly" type="date" value="">
+
+                <label for="CustomerFAI_ActualStart">ActualStart</label>
+                <input class="form-control" id="CustomerFAI_ActualStart" name="CustomerFAI.ActualStart" type="date" value="">
+
+                <label for="CustomerFAI_CompletionDate">CompletionDate</label>
+                <input class="form-control" id="CustomerFAI_CompletionDate" name="CustomerFAI.CompletionDate" type="date" value="">
+
+                <label for="CustomerFAI_ActualDuration">ActualDuration</label>
+                <input class="form-control" id="CustomerFAI_ActualDuration" name="CustomerFAI.ActualDuration" readonly="readonly" type="number" value="">
+
+                <label for="CustomerFAI_PercentComplete">PercentComplete</label>
+                <select class="form-control" data-val="true" data-val-number="The field PercentComplete must be a number." data-val-range="PercentComplete debe estar entre 0 y 100" data-val-range-max="100" data-val-range-min="0" id="CustomerFAI_PercentComplete" name="CustomerFAI.PercentComplete"><option value="0.00">0</option>
+<option value="5.00">5</option>
+<option value="10.00">10</option>
+<option value="20.00">20</option>
+<option value="25.00">25</option>
+<option value="50.00">50</option>
+<option value="75.00">75</option>
+<option value="100.00">100</option>
+</select>
+            </div>
+        </div>
+
+        <!-- 7. OEM FAI -->
+        <div class="card card-hover">
+            <div class="card-header">OEM FAI</div>
+            <div class="card-body">
+                <input data-val="true" data-val-required="The ProjectID field is required." id="OEMFAI_ProjectID" name="OEMFAI.ProjectID" type="hidden" value="0">
+                <label for="OEMFAI_PlanStart">PlanStart</label>
+                <input class="form-control" data-val="true" data-val-required="PlanStart es obligatorio" id="OEMFAI_PlanStart" name="OEMFAI.PlanStart" type="date" value="">
+
+                <label for="OEMFAI_PlanDuration">PlanDuration</label>
+                <input class="form-control" data-val="true" data-val-range="PlanDuration debe ser mayor a 0" data-val-range-max="2147483647" data-val-range-min="1" data-val-required="PlanDuration es obligatorio" id="OEMFAI_PlanDuration" name="OEMFAI.PlanDuration" type="number" value="">
+
+                <label for="OEMFAI_DueDate">DueDate</label>
+                <input class="form-control" id="OEMFAI_DueDate" name="OEMFAI.DueDate" readonly="readonly" type="date" value="">
+
+                <label for="OEMFAI_ActualStart">ActualStart</label>
+                <input class="form-control" id="OEMFAI_ActualStart" name="OEMFAI.ActualStart" type="date" value="">
+
+                <label for="OEMFAI_CompletionDate">CompletionDate</label>
+                <input class="form-control" id="OEMFAI_CompletionDate" name="OEMFAI.CompletionDate" type="date" value="">
+
+                <label for="OEMFAI_ActualDuration">ActualDuration</label>
+                <input class="form-control" id="OEMFAI_ActualDuration" name="OEMFAI.ActualDuration" readonly="readonly" type="number" value="">
+
+                <label for="OEMFAI_PercentComplete">PercentComplete</label>
+                <select class="form-control" data-val="true" data-val-number="The field PercentComplete must be a number." data-val-range="PercentComplete debe estar entre 0 y 100" data-val-range-max="100" data-val-range-min="0" id="OEMFAI_PercentComplete" name="OEMFAI.PercentComplete"><option value="0.00">0</option>
+<option value="5.00">5</option>
+<option value="10.00">10</option>
+<option value="20.00">20</option>
+<option value="25.00">25</option>
+<option value="50.00">50</option>
+<option value="75.00">75</option>
+<option value="100.00">100</option>
+</select>
+            </div>
+        </div>
+
+        <!-- 8. LRIP -->
+        <div class="card card-hover">
+            <div class="card-header">LRIP</div>
+            <div class="card-body">
+                <input data-val="true" data-val-required="The ProjectID field is required." id="LRIP_ProjectID" name="LRIP.ProjectID" type="hidden" value="0">
+                <label for="LRIP_PlanStart">PlanStart</label>
+                <input class="form-control" data-val="true" data-val-required="PlanStart es obligatorio" id="LRIP_PlanStart" name="LRIP.PlanStart" type="date" value="">
+
+                <label for="LRIP_PlanDuration">PlanDuration</label>
+                <input class="form-control" data-val="true" data-val-range="PlanDuration debe ser mayor a 0" data-val-range-max="2147483647" data-val-range-min="1" data-val-required="PlanDuration es obligatorio" id="LRIP_PlanDuration" name="LRIP.PlanDuration" type="number" value="">
+
+                <label for="LRIP_DueDate">DueDate</label>
+                <input class="form-control" id="LRIP_DueDate" name="LRIP.DueDate" readonly="readonly" type="date" value="">
+
+                <label for="LRIP_ActualStart">ActualStart</label>
+                <input class="form-control" id="LRIP_ActualStart" name="LRIP.ActualStart" type="date" value="">
+
+                <label for="LRIP_CompletionDate">CompletionDate</label>
+                <input class="form-control" id="LRIP_CompletionDate" name="LRIP.CompletionDate" type="date" value="">
+
+                <label for="LRIP_ActualDuration">ActualDuration</label>
+                <input class="form-control" id="LRIP_ActualDuration" name="LRIP.ActualDuration" readonly="readonly" type="number" value="">
+
+                <label for="LRIP_PercentComplete">PercentComplete</label>
+                <select class="form-control" data-val="true" data-val-number="The field PercentComplete must be a number." data-val-range="PercentComplete debe estar entre 0 y 100" data-val-range-max="100" data-val-range-min="0" id="LRIP_PercentComplete" name="LRIP.PercentComplete"><option value="0.00">0</option>
+<option value="5.00">5</option>
+<option value="10.00">10</option>
+<option value="20.00">20</option>
+<option value="25.00">25</option>
+<option value="50.00">50</option>
+<option value="75.00">75</option>
+<option value="100.00">100</option>
+</select>
+            </div>
+        </div>
+
+        <!-- 9. FRP -->
+        <div class="card card-hover">
+            <div class="card-header">FRP</div>
+            <div class="card-body">
+                <input data-val="true" data-val-required="The ProjectID field is required." id="FRP_ProjectID" name="FRP.ProjectID" type="hidden" value="0">
+                <label for="FRP_PlanStart">PlanStart</label>
+                <input class="form-control" data-val="true" data-val-required="PlanStart es obligatorio" id="FRP_PlanStart" name="FRP.PlanStart" type="date" value="">
+
+                <label for="FRP_PlanDuration">PlanDuration</label>
+                <input class="form-control" data-val="true" data-val-range="PlanDuration debe ser mayor a 0" data-val-range-max="2147483647" data-val-range-min="1" data-val-required="PlanDuration es obligatorio" id="FRP_PlanDuration" name="FRP.PlanDuration" type="number" value="">
+
+                <label for="FRP_DueDate">DueDate</label>
+                <input class="form-control" id="FRP_DueDate" name="FRP.DueDate" readonly="readonly" type="date" value="">
+
+                <label for="FRP_ActualStart">ActualStart</label>
+                <input class="form-control" id="FRP_ActualStart" name="FRP.ActualStart" type="date" value="">
+
+                <label for="FRP_CompletionDate">CompletionDate</label>
+                <input class="form-control" id="FRP_CompletionDate" name="FRP.CompletionDate" type="date" value="">
+
+                <label for="FRP_ActualDuration">ActualDuration</label>
+                <input class="form-control" id="FRP_ActualDuration" name="FRP.ActualDuration" readonly="readonly" type="number" value="">
+
+                <label for="FRP_PercentComplete">PercentComplete</label>
+                <select class="form-control" data-val="true" data-val-number="The field PercentComplete must be a number." data-val-range="PercentComplete debe estar entre 0 y 100" data-val-range-max="100" data-val-range-min="0" id="FRP_PercentComplete" name="FRP.PercentComplete"><option value="0.00">0</option>
+<option value="5.00">5</option>
+<option value="10.00">10</option>
+<option value="20.00">20</option>
+<option value="25.00">25</option>
+<option value="50.00">50</option>
+<option value="75.00">75</option>
+<option value="100.00">100</option>
+</select>
+            </div>
+        </div>
+
+    </div>
+    <button type="submit" class="btn btn-primary mt-3">Guardar</button>
+<input name="__RequestVerificationToken" type="hidden" value="CfDJ8FxKLwEcLytBr27yERBCuWIQr1EP2fbUEP3WQpPZiIG7HNcwv4UB9Uk__9gThYLUouQ-fbtyN8b1LfVhf9a-zo_wQQISmouoNlb_rKrJkrnHWTZSqkPe8sQNtG1qwTj-J6k02C0QGIeHeuKfBABIe4lRYU3YVBv6BU2SlmPasw-Z5kfC0KEoccpFNW32JijURA"></form>
+<style>
+    .card-hover {
+        border-radius: 0.5rem;
+        box-shadow: 0 4px 8px rgba(0,0,0,0.05);
+        transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    /* Efecto de aumentar tarjeta al hover o al enfocar un input dentro */
+    .card-hover:hover,
+    .card-hover:focus-within {
+        transform: scale(1.03);
+        box-shadow: 0 12px 24px rgba(0,0,0,0.15);
+        z-index: 5;
+    }
+
+    .card-header {
+        background: linear-gradient(90deg, #3B82F6, #2563EB);
+        color: white;
+        font-weight: 600;
+        border-radius: 0.5rem 0.5rem 0 0;
+        padding: 0.5rem 1rem;
+        font-size: 1rem;
+    }
+
+    .form-control {
+        border-radius: 0.5rem;
+        border: 1px solid #D1D5DB;
+        transition: border-color 0.2s, box-shadow 0.2s;
+        margin-bottom: 0.5rem;
+    }
+    .form-control:focus {
+        border-color: #3B82F6;
+        box-shadow: 0 0 0 3px rgba(59,130,246,0.2);
+        outline: none;
+    }
+
+    .btn-hover {
+        transition: transform 0.2s, box-shadow 0.2s;
+    }
+    .btn-hover:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 6px 12px rgba(0,0,0,0.15);
+    }
+
+    /* Responsive */
+    @@media (max-width: 992px) {
+        .dashboard-grid {
+            grid-template-columns: 1fr 1fr;
+        }
+    }
+    @@media (max-width: 576px) {
+        .dashboard-grid {
+            grid-template-columns: 1fr;
+        }
+    }
+</style>
+        </main>
+    </div>
+
+    <footer b-h41dwzzbbm="" class="footer bg-dark text-white text-center py-3">
+        © 2025 - Sistema Integral de Gestión
+    </footer>
+
+    <script src="/_framework/blazor.server.js"></script>
+    
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+
+
+    <script>
+        var sessionExpiresStr = null;
+        if (sessionExpiresStr) {
+            var sessionExpires = new Date(sessionExpiresStr);
+
+            function checkSession() {
+                var now = new Date();
+                var diff = (sessionExpires - now) / 1000;
+
+                if (diff <= 300 && diff > 0) {
+                    alert("Tu sesión expirará en menos de 5 minutos. Haz clic para continuar.");
+                }
+                if (diff <= 0) {
+                    alert("La sesión ha expirado. Serás redirigido al login.");
+                    window.location.href = "/Account/Login";
+                }
+            }
+
+            setInterval(checkSession, 60 * 1000);
+        }
+    </script>
+
+
+</body></html>

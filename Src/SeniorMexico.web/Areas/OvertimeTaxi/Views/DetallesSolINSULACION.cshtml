@@ -1,0 +1,285 @@
+<html lang="en"><head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Detalle de Solicitud de Horas Extra</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet">
+
+    <style>
+        body {
+            display: flex;
+            flex-direction: column;
+            min-height: 100vh;
+        }
+        main {
+            flex: 1;
+        }
+        footer {
+            margin-top: auto;
+        }
+    </style>
+
+    
+    <style>
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            table-layout: fixed;
+            font-size: 12px;
+        }
+        th, td {
+            padding: 4px 6px;
+            border: 1px solid #dee2e6;
+            word-wrap: break-word;
+            overflow-wrap: break-word;
+            white-space: normal;
+        }
+        @@media print {
+            @@page {
+                size: letter portrait;
+                margin: 10mm;
+            }
+            body {
+                font-family: Arial, sans-serif;
+                font-size: 10px;
+                color: #000;
+            }
+            .btn, .no-print {
+                display: none !important;
+            }
+            table, th, td {
+                font-size: 10px;
+            }
+        }
+    </style>
+
+</head>
+
+<body>
+    <header b-h41dwzzbbm="">
+        <nav b-h41dwzzbbm="" class="navbar navbar-expand-sm navbar-toggleable-sm navbar-light bg-white border-bottom box-shadow mb-3">
+            <div b-h41dwzzbbm="" class="container-fluid">
+                <button b-h41dwzzbbm="" class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target=".navbar-collapse" aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation">
+                    <span b-h41dwzzbbm="" class="navbar-toggler-icon"></span>
+                </button>
+            </div>
+        </nav>
+    </header>
+
+    <div b-h41dwzzbbm="" class="container flex-grow-1">
+        <main b-h41dwzzbbm="" role="main" class="pb-3">
+            
+
+<div class="container-fluid py-4 px-2">
+
+    <div class="d-flex justify-content-between align-items-center mb-3">
+        <h2 class="text-primary fw-bold">Detalle de Solicitud de Horas Extra</h2>
+        <button class="btn btn-success" onclick="printOvertime()">
+            <i class="bi bi-printer"></i> Imprimir
+        </button>
+    </div>
+
+    <div id="printSection">
+        <!-- Información General -->
+        <div class="card mb-4 shadow-sm border-0">
+            <div class="card-header bg-primary text-white py-2 px-3">
+                <h5 class="mb-0">Información General</h5>
+            </div>
+            <div class="card-body p-3">
+                <dl class="row mb-0">
+                    <dt class="col-sm-2">Semana</dt>
+                    <dd class="col-sm-10">40</dd>
+
+                    <dt class="col-sm-2">Fecha</dt>
+                    <dd class="col-sm-10">2026-10-01</dd>
+
+                    <dt class="col-sm-2">Tipo</dt>
+                    <dd class="col-sm-10">Tiempo Extra</dd>
+
+                    <dt class="col-sm-2">Área</dt>
+                    <dd class="col-sm-10">INSULACION</dd>
+
+                    <dt class="col-sm-2">Supervisor</dt>
+                    <dd class="col-sm-10">Administrador</dd>
+                </dl>
+            </div>
+        </div>
+
+        <!-- Detalles de Empleados -->
+        <div class="card mb-4 shadow-sm border-0">
+            <div class="card-header bg-secondary text-white py-2 px-3">
+                <h5 class="mb-0">Empleados</h5>
+            </div>
+            <div class="card-body p-0">
+                <div class="table-responsive">
+                    <table class="table table-hover table-bordered w-100 mb-0 align-middle text-center">
+                        <thead class="table-light">
+                            <tr>
+                                <th rowspan="2" class="py-2 px-1">N°</th>
+                                <th rowspan="2" class="py-2 px-1">Día</th>
+                                <th rowspan="2" class="py-2 px-1">Nº Empleado</th>
+                                <th rowspan="2" class="py-2 px-1">Nombre</th>
+                                <th rowspan="2" class="py-2 px-1">Hrs. Req.</th>
+                                    <th class="py-2 px-1">Hrs. Dobles</th>
+                                    <th class="py-2 px-1">Hrs. Triples</th>
+                                <th class="py-2 px-1">Taxi SI</th>
+                                <th class="py-2 px-1">Taxi NO</th>
+                                <th rowspan="2" class="py-2 px-1">Justificación</th>
+                                <th rowspan="2" class="py-2 px-1">Costo Asignado</th>
+                                <th rowspan="2" class="py-2 px-1">Firma Empleado</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                                    <tr>
+                                        <td>1</td>
+                                        <td>02/10/2026</td>
+                                        <td>44704</td>
+                                        <td>Janitzi</td>
+                                        <td>2</td>
+                                            <td>2</td>
+                                            <td>1</td>
+                                        <td></td>
+                                        <td>✓</td>
+                                        <td>Tiempo extra</td>
+                                        <td>11</td>
+                                        <td>
+                                                <span class="text-primary fw-bold">Janitzi - 01/10/2026</span>
+                                        </td>
+                                    </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+
+        <!-- Firmas de Autorización -->
+        <div class="card mb-4 shadow-sm border-0">
+            <div class="card-header bg-info text-white py-2 px-3">
+                <h5 class="mb-0">Firmas de Autorización</h5>
+            </div>
+            <div class="card-body p-0">
+                <div class="table-responsive">
+                    <table class="table table-bordered w-100 mb-0 align-middle text-center">
+                        <thead class="table-light">
+                            <tr>
+                                <th class="py-2 px-1">Etapa</th>
+                                <th class="py-2 px-1">Usuario</th>
+                                <th class="py-2 px-1">Estado</th>
+                                <th class="py-2 px-1">Fecha</th>
+                                <th class="py-2 px-1">Firma</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                                    <tr>
+                                        <td>Supervisor</td>
+                                        <td>Administrador</td>
+                                        <td>Approved</td>
+                                        <td>
+01/10/2026 16:18                                        </td>
+                                        <td>
+                                                <span class="text-primary fw-bold">Administrador - 01/10/2026</span>
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td>Business Unit Leader</td>
+                                        <td>Business Unit Leader</td>
+                                        <td>Pending</td>
+                                        <td>
+01/10/2026 16:18                                        </td>
+                                        <td>
+                                                <span>Sin firma</span>
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td>Manager Finance</td>
+                                        <td>Adolfo Gustavo Felicio Marquez</td>
+                                        <td>Pending</td>
+                                        <td>
+01/10/2026 16:18                                        </td>
+                                        <td>
+                                                <span>Sin firma</span>
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td>Manager Operations</td>
+                                        <td>Gerente de Operaciones</td>
+                                        <td>Pending</td>
+                                        <td>
+01/10/2026 16:18                                        </td>
+                                        <td>
+                                                <span>Sin firma</span>
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td>Site Director</td>
+                                        <td>Site Director</td>
+                                        <td>Pending</td>
+                                        <td>
+01/10/2026 16:18                                        </td>
+                                        <td>
+                                                <span>Sin firma</span>
+                                        </td>
+                                    </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <a class="btn btn-secondary btn-lg shadow-sm px-4 py-2" href="/Frontend/Pages/Admi/Extratime_Taxi/Approbals.html">
+        <i class="bi bi-arrow-left-circle"></i> Regresar a Solicitudes
+    </a>
+</div>
+
+
+
+        </main>
+    </div>
+
+    <footer b-h41dwzzbbm="" class="footer bg-dark text-white text-center py-3">
+        © 2025 - Sistema Integral de Gestión
+    </footer>
+
+    <script src="/_framework/blazor.server.js"></script>
+    
+    <script>
+        function printOvertime() {
+            var printContents = document.getElementById('printSection').innerHTML;
+            var originalContents = document.body.innerHTML;
+
+            document.body.innerHTML = printContents;
+            window.print();
+            document.body.innerHTML = originalContents;
+            location.reload();
+        }
+    </script>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+
+
+    <script>
+        var sessionExpiresStr = null;
+        if (sessionExpiresStr) {
+            var sessionExpires = new Date(sessionExpiresStr);
+
+            function checkSession() {
+                var now = new Date();
+                var diff = (sessionExpires - now) / 1000;
+
+                if (diff <= 300 && diff > 0) {
+                    alert("Tu sesión expirará en menos de 5 minutos. Haz clic para continuar.");
+                }
+                if (diff <= 0) {
+                    alert("La sesión ha expirado. Serás redirigido al login.");
+                    window.location.href = "/Account/Login";
+                }
+            }
+
+            setInterval(checkSession, 60 * 1000);
+        }
+    </script>
+
+
+</body></html>

@@ -1,0 +1,148 @@
+<html lang="en"><head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Create New Equipment</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet">
+
+    <style>
+        body {
+            display: flex;
+            flex-direction: column;
+            min-height: 100vh;
+        }
+        main {
+            flex: 1;
+        }
+        footer {
+            margin-top: auto;
+        }
+    </style>
+
+    
+</head>
+
+<body>
+    <header b-h41dwzzbbm="">
+        <nav b-h41dwzzbbm="" class="navbar navbar-expand-sm navbar-toggleable-sm navbar-light bg-white border-bottom box-shadow mb-3">
+            <div b-h41dwzzbbm="" class="container-fluid">
+                <button b-h41dwzzbbm="" class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target=".navbar-collapse" aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation">
+                    <span b-h41dwzzbbm="" class="navbar-toggler-icon"></span>
+                </button>
+            </div>
+        </nav>
+    </header>
+
+    <div b-h41dwzzbbm="" class="container flex-grow-1">
+        <main b-h41dwzzbbm="" role="main" class="pb-3">
+            
+
+<div class="container mt-5">
+    <div class="card shadow-lg border-0 rounded-4">
+        
+        <!-- 🔵 Header con degradado verde-azulado -->
+        <div class="card-header text-white rounded-top-4" style="background: linear-gradient(90deg, #11998e, #38ef7d);">
+            <h2 class="mb-0 fw-bold">Register New Equipment</h2>
+        </div>
+
+        <div class="card-body p-4">
+            <form method="post" action="/Equipment/Create">
+
+                <!-- Equipment Name -->
+                <div class="mb-3">
+                    <label class="form-label fw-semibold" for="EquipmentName">Equipment Name</label>
+                    <input class="form-control shadow-sm rounded-3" type="text" data-val="true" data-val-length="The field EquipmentName must be a string with a maximum length of 100." data-val-length-max="100" data-val-required="Equipment name is required" id="EquipmentName" maxlength="100" name="EquipmentName" value="">
+                    <span class="text-danger small field-validation-valid" data-valmsg-for="EquipmentName" data-valmsg-replace="true"></span>
+                </div>
+
+                <!-- Brand -->
+                <div class="mb-3">
+                    <label class="form-label fw-semibold" for="Brand">Brand</label>
+                    <input class="form-control shadow-sm rounded-3" type="text" data-val="true" data-val-length="The field Brand must be a string with a maximum length of 100." data-val-length-max="100" id="Brand" maxlength="100" name="Brand" value="">
+                    <span class="text-danger small field-validation-valid" data-valmsg-for="Brand" data-valmsg-replace="true"></span>
+                </div>
+
+                <!-- Model Number -->
+                <div class="mb-3">
+                    <label class="form-label fw-semibold" for="ModelNumber">Model Number</label>
+                    <input class="form-control shadow-sm rounded-3" type="text" data-val="true" data-val-length="The field ModelNumber must be a string with a maximum length of 100." data-val-length-max="100" id="ModelNumber" maxlength="100" name="ModelNumber" value="">
+                    <span class="text-danger small field-validation-valid" data-valmsg-for="ModelNumber" data-valmsg-replace="true"></span>
+                </div>
+
+                <!-- Serial Number -->
+                <div class="mb-3">
+                    <label class="form-label fw-semibold" for="SerialNumber">Serial Number</label>
+                    <input class="form-control shadow-sm rounded-3" type="text" data-val="true" data-val-length="The field SerialNumber must be a string with a maximum length of 100." data-val-length-max="100" id="SerialNumber" maxlength="100" name="SerialNumber" value="">
+                    <span class="text-danger small field-validation-valid" data-valmsg-for="SerialNumber" data-valmsg-replace="true"></span>
+                </div>
+
+                <!-- Area -->
+                <div class="mb-4">
+                    <label class="form-label fw-semibold" for="AreaId">Area</label>
+                    <select class="form-select shadow-sm rounded-3" id="AreaId" name="AreaId"><option value="1">AERO</option>
+<option value="2">AERO WELDING</option>
+<option value="3">CNC</option>
+<option value="4">INDUSTRIAL</option>
+<option value="5">INSULACION</option>
+<option value="7">Nave 4</option>
+<option value="8">Nave 5</option>
+<option value="9">Nave 6</option>
+<option value="6">Varios</option>
+</select>
+                    <span class="text-danger small field-validation-valid" data-valmsg-for="AreaId" data-valmsg-replace="true"></span>
+                </div>
+
+                <!-- ITM_ID -->
+                <div class="mb-3">
+                    <label class="form-label fw-semibold" for="ITM_ID">ID</label>
+                    <input class="form-control shadow-sm rounded-3" type="number" id="ITM_ID" name="ITM_ID" value=""><input name="__Invariant" type="hidden" value="ITM_ID">
+                    <span class="text-danger small field-validation-valid" data-valmsg-for="ITM_ID" data-valmsg-replace="true"></span>
+                </div>
+
+                <!-- Buttons -->
+                <div class="d-flex justify-content-end gap-2">
+                    <button type="submit" class="btn btn-success fw-bold rounded-3 shadow-sm">Create</button>
+                    <a class="btn btn-outline-secondary rounded-3" href="/Frontend/Pages/Admi/Maintenance/Equipoments.html">Cancel</a>
+                </div>
+            <input name="__RequestVerificationToken" type="hidden" value="CfDJ8FxKLwEcLytBr27yERBCuWJd3s4ik5W5UW5ZigT4yuhN1wmXiQrC26GYiqYoo0N-mT9OyVUOibMbGXzGjh1eICX8YvGgft34CG1rKhlrnQOjQUYGV6hwSplAQsA0CdDEVt-Fw-wDMalI2qDofnLR6yGpVpc9Y9OQYLYCEi1FMFsHZMw8qB8Ltm6qSi8exNF1zA"></form>
+        </div>
+    </div>
+</div>
+
+        </main>
+    </div>
+
+    <footer b-h41dwzzbbm="" class="footer bg-dark text-white text-center py-3">
+        © 2025 - Sistema Integral de Gestión
+    </footer>
+
+    <script src="/_framework/blazor.server.js"></script>
+    
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+
+
+    <script>
+        var sessionExpiresStr = null;
+        if (sessionExpiresStr) {
+            var sessionExpires = new Date(sessionExpiresStr);
+
+            function checkSession() {
+                var now = new Date();
+                var diff = (sessionExpires - now) / 1000;
+
+                if (diff <= 300 && diff > 0) {
+                    alert("Tu sesión expirará en menos de 5 minutos. Haz clic para continuar.");
+                }
+                if (diff <= 0) {
+                    alert("La sesión ha expirado. Serás redirigido al login.");
+                    window.location.href = "/Account/Login";
+                }
+            }
+
+            setInterval(checkSession, 60 * 1000);
+        }
+    </script>
+
+
+</body></html>
