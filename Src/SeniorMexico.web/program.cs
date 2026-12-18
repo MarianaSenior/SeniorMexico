@@ -16,6 +16,66 @@ app.UseRouting();
 app.UseAuthorization();
 
 app.MapControllerRoute(
+    name: "workshop-view",
+    pattern: "WorkshopView",
+    defaults: new { controller = "LegacyPages", action = "Render", viewPath = "Admi/Maintenance/TallerView.html" });
+
+app.MapControllerRoute(
+    name: "pending-assignments",
+    pattern: "PendingAssignments",
+    defaults: new { controller = "LegacyPages", action = "Render", viewPath = "Admi/Maintenance/PendingAssignments.html" });
+
+app.MapControllerRoute(
+    name: "equipment",
+    pattern: "Equipment",
+    defaults: new { controller = "LegacyPages", action = "Render", viewPath = "Admi/Maintenance/Equipoments.html" });
+
+app.MapControllerRoute(
+    name: "technicians",
+    pattern: "Technician",
+    defaults: new { controller = "LegacyPages", action = "Render", viewPath = "Admi/Maintenance/GestiondeTecnicos.html" });
+
+app.MapControllerRoute(
+    name: "tickets",
+    pattern: "Ticket",
+    defaults: new { controller = "LegacyPages", action = "Render", viewPath = "Admi/Maintenance/Tickets.html" });
+
+app.MapControllerRoute(
+    name: "qr",
+    pattern: "QR",
+    defaults: new { controller = "LegacyPages", action = "Render", viewPath = "Admi/Maintenance/QRS.html" });
+
+app.MapControllerRoute(
+    name: "operation",
+    pattern: "Operation",
+    defaults: new { controller = "LegacyPages", action = "Render", viewPath = "Admi/Maintenance/Operations.html" });
+
+app.MapControllerRoute(
+    name: "human-resources",
+    pattern: "HR",
+    defaults: new { area = "HumanResources", controller = "Evaluations", action = "Index" });
+
+app.MapControllerRoute(
+    name: "overtime-approvals",
+    pattern: "Approbals",
+    defaults: new { controller = "LegacyPages", action = "Render", viewPath = "Admi/Extratime_Taxi/Approbals.html" });
+
+app.MapControllerRoute(
+    name: "warehouse-materials",
+    pattern: "warehouse/materials",
+    defaults: new { controller = "LegacyPages", action = "Render", viewPath = "Admi/WareHouse/AppMRO.html" });
+
+app.MapControllerRoute(
+    name: "warehouse-ducts",
+    pattern: "warehouse/ductos",
+    defaults: new { controller = "LegacyPages", action = "Render", viewPath = "Admi/Others/Ducts.html" });
+
+app.MapControllerRoute(
+    name: "warehouse-label-search",
+    pattern: "warehouse/label/search",
+    defaults: new { controller = "LegacyPages", action = "Render", viewPath = "Admi/Others/Labels.html" });
+
+app.MapControllerRoute(
     name: "account-login",
     pattern: "Account/Login",
     defaults: new { controller = "LegacyPages", action = "Login" });

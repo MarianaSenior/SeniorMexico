@@ -6,7 +6,7 @@ public sealed class HomeController : Controller
 {
     public IActionResult Index()
     {
-        return Redirect("/Login");
+        return View("~/Areas/Administration/Views/Users/AdminLogin.cshtml");
     }
 
     public IActionResult Error() => View();

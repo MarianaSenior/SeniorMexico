@@ -1,4 +1,4 @@
-<html lang="en"><head>
+<html lang="es"><head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>HR Administrador</title>
@@ -11,6 +11,7 @@
             display: flex;
             flex-direction: column;
             min-height: 100vh;
+            background-color: #f5f6fa;
         }
         main {
             flex: 1;
@@ -21,21 +22,11 @@
     </style>
 
     
+    <link href="/css/modern-ui.css" rel="stylesheet" />
 </head>
 
 <body>
-    <header b-h41dwzzbbm="">
-        <nav b-h41dwzzbbm="" class="navbar navbar-expand-sm navbar-toggleable-sm navbar-light bg-white border-bottom box-shadow mb-3">
-            <div b-h41dwzzbbm="" class="container-fluid">
-                <button b-h41dwzzbbm="" class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target=".navbar-collapse" aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation">
-                    <span b-h41dwzzbbm="" class="navbar-toggler-icon"></span>
-                </button>
-            </div>
-        </nav>
-    </header>
-
-    <div b-h41dwzzbbm="" class="container flex-grow-1">
-        <main b-h41dwzzbbm="" role="main" class="pb-3">
+    <main class="container-fluid flex-grow-1 py-3">
             
 
 <div class="container-fluid py-4">
@@ -1093,15 +1084,12 @@
 </style>
 
 
-        </main>
-    </div>
+    </main>
 
     <footer b-h41dwzzbbm="" class="footer bg-dark text-white text-center py-3">
         © 2025 - Sistema Integral de Gestión
     </footer>
 
-    <script src="/_framework/blazor.server.js"></script>
-    
     <script>
         const searchInput = document.getElementById("employeeSearch");
         const results = document.getElementById("employeeResults");

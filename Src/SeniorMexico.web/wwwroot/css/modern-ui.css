@@ -1,0 +1,180 @@
+:root {
+    color-scheme: light;
+    --app-ink: #172033;
+    --app-muted: #64748b;
+    --app-primary: #6166c5;
+    --app-primary-dark: #212d94;
+    --app-border: rgba(148, 163, 184, 0.25);
+    --app-shadow: 0 1rem 2.5rem rgba(35, 48, 100, 0.11);
+    --app-gradient: linear-gradient(120deg, #6166c5 0%, #212d94 100%);
+    --bs-primary: var(--app-primary);
+    --bs-primary-rgb: 97, 102, 197;
+    --bs-body-bg: #f3f5fc;
+    --bs-body-color: #26304a;
+    --bs-link-color: #4b52b8;
+    --bs-link-hover-color: var(--app-primary-dark);
+    --bs-border-radius: 0.75rem;
+    --bs-border-radius-sm: 0.55rem;
+    --bs-border-radius-lg: 0.9rem;
+    --bs-border-radius-xl: 1.25rem;
+    --bs-border-radius-xxl: 1.6rem;
+    --bs-box-shadow: var(--app-shadow);
+    --bs-box-shadow-sm: 0 0.4rem 1rem rgba(35, 48, 100, 0.08);
+    --bs-box-shadow-lg: 0 1.25rem 2.5rem rgba(35, 48, 100, 0.14);
+}
+
+html {
+    min-height: 100%;
+}
+
+body {
+    min-height: 100vh;
+    color: #26304a !important;
+    background:
+        radial-gradient(ellipse at 8% 0%, rgba(97, 102, 197, 0.16), transparent 34rem),
+        radial-gradient(ellipse at 92% 18%, rgba(33, 45, 148, 0.08), transparent 28rem),
+        #f3f5fc !important;
+    font-family: "Segoe UI", Arial, sans-serif;
+}
+
+body > header:has(.navbar-toggler) {
+    display: none !important;
+}
+
+h1,
+h2,
+h3,
+h4,
+h5 {
+    color: #20294b;
+    font-weight: 700;
+    letter-spacing: -0.025em;
+}
+
+.card {
+    border: 1px solid var(--app-border) !important;
+    border-radius: 1.25rem !important;
+    background-color: #fff;
+    box-shadow: var(--app-shadow) !important;
+}
+
+.card-header {
+    padding: 1rem 1.25rem;
+    border: 0 !important;
+    border-radius: 1.15rem 1.15rem 0 0 !important;
+    background: var(--app-gradient) !important;
+    color: #fff !important;
+}
+
+.card-header h1,
+.card-header h2,
+.card-header h3,
+.card-header h4,
+.card-header h5,
+.card-header h6,
+.card-header .text-dark,
+.card-header .text-muted {
+    color: #fff !important;
+}
+
+.card-body {
+    padding: clamp(1.1rem, 2.5vw, 1.75rem);
+}
+
+.btn {
+    min-height: 2.6rem;
+    border-radius: 0.75rem !important;
+    font-weight: 650;
+    transition: transform 160ms ease, box-shadow 160ms ease, background-color 160ms ease;
+}
+
+.btn-sm {
+    min-height: 2rem;
+}
+
+.btn-primary {
+    border-color: transparent !important;
+    background: var(--app-gradient) !important;
+    box-shadow: 0 0.4rem 1rem rgba(54, 65, 160, 0.2);
+}
+
+.btn-primary:hover {
+    box-shadow: 0 0.6rem 1.25rem rgba(54, 65, 160, 0.28);
+}
+
+.btn-outline-primary {
+    border-color: var(--app-primary) !important;
+    color: var(--app-primary-dark) !important;
+}
+
+.btn-outline-primary:hover {
+    background: var(--app-gradient) !important;
+    color: #fff !important;
+}
+
+.btn:not(:disabled):hover {
+    transform: translateY(-2px);
+}
+
+.form-control,
+.form-select {
+    min-height: 2.75rem;
+    border: 1px solid #d5dced !important;
+    border-radius: 0.85rem !important;
+    background-color: #fff;
+    box-shadow: 0 0.15rem 0.45rem rgba(35, 48, 100, 0.04);
+}
+
+.form-control:focus,
+.form-select:focus {
+    border-color: var(--app-primary) !important;
+    box-shadow: 0 0 0 0.22rem rgba(97, 102, 197, 0.17) !important;
+}
+
+.form-label {
+    color: #34415f;
+    font-weight: 600;
+}
+
+.alert {
+    border: 1px solid rgba(97, 102, 197, 0.12);
+    border-radius: 1rem;
+}
+
+.table-responsive,
+.table-shell {
+    overflow: auto;
+    border: 1px solid var(--app-border);
+    border-radius: 1.15rem;
+    background-color: #fff;
+    box-shadow: var(--bs-box-shadow-sm);
+}
+
+.table > :not(caption) > * > * {
+    border-bottom-color: var(--app-border);
+}
+
+.table thead th {
+    background-color: #eef0ff !important;
+    color: #303b70 !important;
+    font-weight: 700;
+}
+
+.table-hover > tbody > tr:hover > * {
+    background-color: #f5f6ff;
+}
+
+footer {
+    border: 0;
+    background: var(--app-gradient) !important;
+    color: #fff !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        scroll-behavior: auto !important;
+        transition-duration: 0.01ms !important;
+    }
+}
