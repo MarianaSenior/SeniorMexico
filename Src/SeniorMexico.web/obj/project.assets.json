@@ -8,24 +8,32 @@
     "net9.0": []
   },
   "packageFolders": {
-    "C:\\Users\\MMora\\.nuget\\packages\\": {}
+    "C:\\Users\\mgmmo\\.nuget\\packages\\": {},
+    "C:\\Program Files (x86)\\Microsoft Visual Studio\\Shared\\NuGetPackages": {}
   },
   "project": {
     "version": "1.0.0",
     "restore": {
-      "projectUniqueName": "C:\\Users\\MMora\\Desktop\\SeniorMexico\\Src\\SeniorMexico.web\\SeniorMexico.Web.csproj",
+      "projectUniqueName": "C:\\Users\\mgmmo\\Desktop\\SeniorMexico\\Src\\SeniorMexico.web\\SeniorMexico.Web.csproj",
       "projectName": "SeniorMexico.Web",
-      "projectPath": "C:\\Users\\MMora\\Desktop\\SeniorMexico\\Src\\SeniorMexico.web\\SeniorMexico.Web.csproj",
-      "packagesPath": "C:\\Users\\MMora\\.nuget\\packages\\",
-      "outputPath": "C:\\Users\\MMora\\Desktop\\SeniorMexico\\Src\\SeniorMexico.web\\obj\\",
+      "projectPath": "C:\\Users\\mgmmo\\Desktop\\SeniorMexico\\Src\\SeniorMexico.web\\SeniorMexico.Web.csproj",
+      "packagesPath": "C:\\Users\\mgmmo\\.nuget\\packages\\",
+      "outputPath": "C:\\Users\\mgmmo\\Desktop\\SeniorMexico\\Src\\SeniorMexico.web\\obj\\",
       "projectStyle": "PackageReference",
+      "fallbackFolders": [
+        "C:\\Program Files (x86)\\Microsoft Visual Studio\\Shared\\NuGetPackages"
+      ],
       "configFilePaths": [
-        "C:\\Users\\MMora\\AppData\\Roaming\\NuGet\\NuGet.Config"
+        "C:\\Users\\mgmmo\\AppData\\Roaming\\NuGet\\NuGet.Config",
+        "C:\\Program Files (x86)\\NuGet\\Config\\Microsoft.VisualStudio.FallbackLocation.config",
+        "C:\\Program Files (x86)\\NuGet\\Config\\Microsoft.VisualStudio.Offline.config"
       ],
       "originalTargetFrameworks": [
         "net9.0"
       ],
       "sources": {
+        "C:\\Program Files (x86)\\Microsoft SDKs\\NuGetPackages\\": {},
+        "C:\\Program Files\\dotnet\\library-packs": {},
         "https://api.nuget.org/v3/index.json": {}
       },
       "frameworks": {
@@ -62,6 +70,24 @@
         ],
         "assetTargetFallback": true,
         "warn": true,
+        "downloadDependencies": [
+          {
+            "name": "Microsoft.AspNetCore.App.Ref",
+            "version": "[9.0.23, 9.0.23]"
+          },
+          {
+            "name": "Microsoft.NETCore.App.Host.win-x64",
+            "version": "[9.0.23, 9.0.23]"
+          },
+          {
+            "name": "Microsoft.NETCore.App.Ref",
+            "version": "[9.0.23, 9.0.23]"
+          },
+          {
+            "name": "Microsoft.WindowsDesktop.App.Ref",
+            "version": "[9.0.23, 9.0.23]"
+          }
+        ],
         "frameworkReferences": {
           "Microsoft.AspNetCore.App": {
             "privateAssets": "none"
