@@ -1,4 +1,4 @@
-<html lang="en"><head>
+<html lang="es"><head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Buscar Equipo</title>
@@ -22,9 +22,10 @@
 
     
     <link href="/css/modern-ui.css" rel="stylesheet" />
+    <link href="/css/maintenance-views.css" rel="stylesheet" />
 </head>
 
-<body>
+<body class="maintenance-module">
     <header b-h41dwzzbbm="">
         <nav b-h41dwzzbbm="" class="navbar navbar-expand-sm navbar-toggleable-sm navbar-light bg-white border-bottom box-shadow mb-3">
             <div b-h41dwzzbbm="" class="container-fluid">
@@ -38,45 +39,58 @@
     <div b-h41dwzzbbm="" class="container flex-grow-1">
         <main b-h41dwzzbbm="" role="main" class="pb-3">
             
-    <div class="position-absolute top-0 end-0 m-3">
-        <div class="d-flex align-items-center bg-white border border-primary rounded-3 shadow-sm px-3 py-2 gap-2">
-            <span class="text-primary">👋 <strong class="text-primary">Administrador</strong></span>
-
-                <!-- Solo administradores ven este botón -->
-                <a href="/Frontend/Pages/Admi/AdminLogin.html" class="btn btn-primary">Regresar</a>
-        </div>
-    </div>
-
-<div class="container mt-5" style="max-width: 500px;">
-    <!-- Búsqueda por Nombre -->
-    <div class="card shadow border-0 rounded-4 mb-5">
-        <div class="card-header text-white rounded-top-4" style="background: linear-gradient(90deg, #4facfe, #7366ff);">
-            <h4 class="mb-0 fw-bold">Buscar Equipo</h4>
-        </div>
-        <div class="card-body">
-            <div class="mb-3">
-                <label for="equipoSearch" class="form-label fw-semibold">Nombre del Equipo</label>
-          <input type="text" id="equipoSearch" class="form-control form-control-lg rounded-3 shadow-sm" placeholder="Escribe el nombre o id del equipo ..." autocomplete="off" aria-autocomplete="list" aria-controls="equipoResults" aria-expanded="false">
-          <ul id="equipoResults" role="listbox" aria-label="Resultados de equipos" class="list-group mt-2 shadow-sm" style="display:none; position:absolute; z-index:1000; width:100%; max-height:320px; overflow:auto;"></ul>
+    <div class="maintenance-page">
+        <section class="maintenance-hero">
+            <div class="maintenance-hero-copy">
+                <span class="maintenance-kicker">MANTENIMIENTO · CONSULTA</span>
+                <h1><i class="bi bi-search me-2" aria-hidden="true"></i>Buscar equipo</h1>
+                <p>Encuentra un equipo por su nombre o ID, o escanea su código QR para abrir sus detalles.</p>
             </div>
+            <div class="maintenance-hero-actions">
+                <span class="maintenance-user"><i class="bi bi-person-circle" aria-hidden="true"></i>Administrador</span>
+                <a href="/Frontend/Pages/Admi/AdminLogin.html" class="btn maintenance-back-action">
+                    <i class="bi bi-arrow-left me-1" aria-hidden="true"></i>Regresar
+                </a>
+            </div>
+        </section>
+
+        <div class="maintenance-tool-grid">
+            <section class="maintenance-panel maintenance-search-panel" aria-labelledby="equipment-search-title">
+                <div class="maintenance-panel-heading">
+                    <div>
+                        <span class="maintenance-eyebrow">BÚSQUEDA RÁPIDA</span>
+                        <h2 id="equipment-search-title">Buscar por nombre o ID</h2>
+                    </div>
+                    <span class="maintenance-panel-icon"><i class="bi bi-search" aria-hidden="true"></i></span>
+                </div>
+                <label for="equipoSearch" class="form-label">Nombre del equipo</label>
+                <div class="maintenance-autocomplete">
+                    <div class="maintenance-input-wrap">
+                        <i class="bi bi-search" aria-hidden="true"></i>
+                        <input type="text" id="equipoSearch" class="form-control" placeholder="Escribe el nombre o ID del equipo..." autocomplete="off" aria-autocomplete="list" aria-controls="equipoResults" aria-expanded="false">
+                    </div>
+                    <ul id="equipoResults" role="listbox" aria-label="Resultados de equipos" class="list-group maintenance-search-results" style="display:none;"></ul>
+                </div>
+                <p class="maintenance-helper"><i class="bi bi-info-circle me-1" aria-hidden="true"></i>Escribe al menos dos caracteres para ver sugerencias.</p>
+            </section>
+
+            <section class="maintenance-panel maintenance-qr-panel" aria-labelledby="equipment-qr-title">
+                <div class="maintenance-panel-heading">
+                    <div>
+                        <span class="maintenance-eyebrow">ACCESO CON CÁMARA</span>
+                        <h2 id="equipment-qr-title">Escanear código QR</h2>
+                    </div>
+                    <span class="maintenance-panel-icon"><i class="bi bi-qr-code-scan" aria-hidden="true"></i></span>
+                </div>
+                <p class="maintenance-qr-description">Inicia el escáner y apunta al código QR del equipo para consultar sus detalles.</p>
+                <button type="button" class="btn maintenance-primary-action maintenance-scan-button" onclick="startScanner()">
+                    <i class="bi bi-camera me-2" aria-hidden="true"></i>Iniciar escaneo
+                </button>
+                <div id="qr-reader" class="maintenance-qr-reader"></div>
+                <div id="qr-message" class="maintenance-qr-message" role="status" aria-live="polite"></div>
+            </section>
         </div>
     </div>
-
-    <!-- Escaneo por QR -->
-    <div class="card shadow border-0 rounded-4">
-        <div class="card-header text-white rounded-top-4 text-center" style="background: linear-gradient(90deg, #4facfe, #7366ff);">
-            <h4 class="mb-0 fw-bold">Escanear QR del Equipo</h4>
-        </div>
-        <div class="card-body text-center">
-            <p class="mb-4 text-secondary">Haz clic en el botón de abajo y escanea el código QR del equipo.</p>
-            <button class="btn btn-primary btn-lg mb-4 px-5 rounded-3 shadow-sm" onclick="startScanner()">Iniciar Escaneo QR</button>
-
-            <div id="qr-reader" class="mx-auto" style="width: 100%; max-width: 360px; border-radius: 12px; overflow: hidden; box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);"></div>
-
-            <div id="qr-message" class="text-muted mt-3 fst-italic"></div>
-        </div>
-    </div>
-</div>
 
 <!-- Script para escaneo QR -->
 <script type="module">

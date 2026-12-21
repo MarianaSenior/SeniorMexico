@@ -1,4 +1,4 @@
-<html lang="en"><head>
+<html lang="es"><head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Asignacion de Tickets</title>
@@ -22,9 +22,11 @@
 
     
     <link href="/css/modern-ui.css" rel="stylesheet" />
+    <link href="/css/maintenance-views.css" rel="stylesheet" />
+    <script src="/js/maintenance-views.js" defer></script>
 </head>
 
-<body>
+<body class="maintenance-module">
     <header b-h41dwzzbbm="">
         <nav b-h41dwzzbbm="" class="navbar navbar-expand-sm navbar-toggleable-sm navbar-light bg-white border-bottom box-shadow mb-3">
             <div b-h41dwzzbbm="" class="container-fluid">
@@ -43,38 +45,59 @@
 
 
 
-<div class="container mt-4">
-    <div class="card shadow-sm border-0 rounded-3">
-        <div class="card-header bg-primary text-white d-flex justify-content-between align-items-center">
-            <div class="d-flex align-items-center gap-3">
-                <h3 class="mb-0">Asignacion de Tickets</h3>
+<div class="maintenance-page">
+    <section class="maintenance-hero">
+        <div class="maintenance-hero-copy">
+            <span class="maintenance-kicker">MANTENIMIENTO · ADMINISTRACIÓN</span>
+            <h1><i class="bi bi-person-workspace me-2" aria-hidden="true"></i>Asignación de tickets</h1>
+            <p>Revisa los reportes pendientes y asigna su seguimiento al equipo correspondiente.</p>
+        </div>
+        <div class="maintenance-hero-actions">
+            <span class="maintenance-user"><i class="bi bi-person-circle" aria-hidden="true"></i>Administrador</span>
+            <a href="/Frontend/Pages/Admi/Maintenance/PACrearTicket.html" class="btn maintenance-primary-action">
+                <i class="bi bi-plus-lg me-1" aria-hidden="true"></i>Crear ticket
+            </a>
+            <a href="/Frontend/Pages/Admi/AdminLogin.html" class="btn maintenance-back-action">
+                <i class="bi bi-arrow-left me-1" aria-hidden="true"></i>Regresar
+            </a>
+        </div>
+    </section>
 
-                <a href="/Frontend/Pages/Admi/Maintenance/PACrearTicket.html" class="btn btn-warning fw-semibold ms-2">
-                    Crear Ticket
-                </a>
+    <section class="maintenance-panel" aria-labelledby="pending-tickets-title">
+        <div class="maintenance-panel-heading">
+            <div>
+                <span class="maintenance-eyebrow">BANDEJA DE TRABAJO</span>
+                <h2 id="pending-tickets-title">Tickets pendientes de asignación</h2>
+                <p>Selecciona un registro para continuar con su asignación.</p>
             </div>
-
-                    <div class="d-flex align-items-center bg-white border border-primary rounded-3 shadow-sm px-2 py-1 gap-2">
-                        <span class="text-primary">👋 <strong class="text-primary">Administrador</strong></span>
-
-                            <a href="/Frontend/Pages/Admi/AdminLogin.html" class="btn btn-primary">Regresar</a>
-                    </div>
+            <label class="maintenance-table-search">
+                <span class="visually-hidden">Filtrar tickets pendientes</span>
+                <i class="bi bi-search" aria-hidden="true"></i>
+                <input type="search" class="form-control maintenance-filter" data-table-filter="pendingTickets" placeholder="Buscar ticket..." aria-label="Buscar ticket pendiente" />
+            </label>
         </div>
-
-        <div class="card-body">
-                <table class="table table-striped table-hover table-bordered align-middle mt-2">
-                    <thead class="table-light">
-                        <tr>
-                            <th scope="col">Folio del Ticket</th>
-                            <th scope="col">Equipo</th>
-                            <th scope="col">Operador</th>
-                            <th scope="col">Fecha de Reporte</th>
-                            <th scope="col" style="width: 120px;">Acción</th>
-                        </tr>
-                    </thead>
-                <!-- Aquí se llenarán los datos de los tickets desde el backend -->
-                </table>
-        </div>
+        <div class="table-responsive maintenance-table-wrap">
+            <table id="pendingTickets" class="table table-hover align-middle mb-0 maintenance-table">
+                <thead>
+                    <tr>
+                        <th scope="col">Folio del ticket</th>
+                        <th scope="col">Equipo</th>
+                        <th scope="col">Operador</th>
+                        <th scope="col">Fecha de reporte</th>
+                        <th scope="col" class="text-center">Acción</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr data-empty-state="true">
+                        <td colspan="5" class="maintenance-empty-cell">
+                            <i class="bi bi-inboxes" aria-hidden="true"></i>
+                            <strong>No hay tickets pendientes por mostrar</strong>
+                            <span>Los nuevos reportes aparecerán aquí para su asignación.</span>
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+        </section>
     </div>
 </div>
 

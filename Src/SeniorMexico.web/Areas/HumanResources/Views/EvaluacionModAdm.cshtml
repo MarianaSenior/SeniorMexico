@@ -1,4 +1,4 @@
-<html lang="en"><head>
+<html lang="es"><head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>HR Evaluaciones</title>
@@ -22,9 +22,10 @@
 
     
     <link href="/css/modern-ui.css" rel="stylesheet" />
+    <link href="/css/hr-evaluaciones.css" rel="stylesheet" />
 </head>
 
-<body>
+<body class="hr-evaluations-module">
     <header b-h41dwzzbbm="">
         <nav b-h41dwzzbbm="" class="navbar navbar-expand-sm navbar-toggleable-sm navbar-light bg-white border-bottom box-shadow mb-3">
             <div b-h41dwzzbbm="" class="container-fluid">
@@ -39,40 +40,53 @@
         <main b-h41dwzzbbm="" role="main" class="pb-3">
             
 
-<div class="container-fluid py-4">
-    <div class="d-flex justify-content-between align-items-center mb-4">
-        <div>
-            <h2 class="text-primary fw-bold mb-1">Evaluaciones</h2>
-            <p class="text-muted mb-0">Selecciona el empleado para iniciar evaluación. Los comentarios y la calificación se capturan al final, después de documentos.</p>
+<div class="hr-module-page">
+    <header class="hr-module-hero">
+        <div class="hr-module-hero-copy">
+            <span class="hr-module-kicker">RECURSOS HUMANOS · EVALUACIONES</span>
+            <h1>Evaluaciones pendientes</h1>
+            <p>Selecciona el empleado para iniciar una evaluación. Los comentarios y la calificación se capturan al final, después de revisar los documentos.</p>
         </div>
-        <a href="/frontend/Pages/Admi/HR/HREvaluaciones.html" class="btn btn-outline-secondary">
-            <i class="bi bi-arrow-left"></i> Regresar
+        <a href="/frontend/Pages/Admi/HR/HREvaluaciones.html" class="btn hr-module-back">
+            <i class="bi bi-arrow-left me-1" aria-hidden="true"></i>Regresar
         </a>
-    </div>
+    </header>
 
-
-    <div class="card border-0 shadow-sm">
-        <div class="card-body p-0">
-            <div class="table-responsive">
-                <table class="table table-hover align-middle mb-0">
-                    <thead class="table-light">
-                        <tr>
-                            <th>Empleado</th>
-                            <th>Num.</th>
-                            <th>Area</th>
-                            <th>Puesto</th>
-                            <th>Categoria</th>
-                            <th>Tipo</th>
-                            <th>Fecha a evaluar</th>
-                            <th>Ultimo estado</th>
-                            <th></th>
-                        </tr>
-                    </thead>
-                    
-                </table>
+    <section class="hr-module-panel" aria-labelledby="hr-evaluation-list-title">
+        <div class="hr-module-panel-heading">
+            <div>
+                <span class="hr-module-kicker">SEGUIMIENTO DEL PERSONAL</span>
+                <h2 id="hr-evaluation-list-title">Empleados por evaluar</h2>
+                <p>Consulta el último estado antes de iniciar una evaluación.</p>
             </div>
         </div>
-    </div>
+        <div class="table-responsive">
+            <table class="table table-hover align-middle mb-0 hr-module-table">
+                <thead>
+                    <tr>
+                        <th>Empleado</th>
+                        <th>Número</th>
+                        <th>Área</th>
+                        <th>Puesto</th>
+                        <th>Categoría</th>
+                        <th>Tipo</th>
+                        <th>Fecha a evaluar</th>
+                        <th>Último estado</th>
+                        <th></th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td colspan="9" class="hr-module-empty-state">
+                            <i class="bi bi-clipboard2-data" aria-hidden="true"></i>
+                            <strong>No hay empleados por evaluar</strong>
+                            <span>Los registros aparecerán aquí cuando estén disponibles.</span>
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </section>
 </div>
 
         </main>

@@ -2,29 +2,47 @@
     ViewData["Title"] = "Administración de Recursos Humanos";
 }
 
-<div class="d-flex flex-wrap justify-content-between align-items-center gap-3 mb-4">
-    <div>
-        <h1 class="h2 text-primary fw-bold mb-1">Administración de Recursos Humanos</h1>
-        <p class="text-secondary mb-0">Configuración de empleados, reglas, documentos y flujo de aprobación.</p>
+<link href="/css/hr-evaluaciones.css" rel="stylesheet" />
+
+<div class="hr-module-page">
+    <header class="hr-module-hero">
+        <div class="hr-module-hero-copy">
+            <span class="hr-module-kicker">RECURSOS HUMANOS · CONFIGURACIÓN</span>
+            <h1>Administración de Recursos Humanos</h1>
+            <p>Configura empleados, reglas, documentos y flujo de aprobación.</p>
+        </div>
+        <a asp-area="HumanResources" asp-controller="Evaluations" asp-action="Index" class="btn hr-module-back">
+            <i class="bi bi-arrow-left me-1" aria-hidden="true"></i>Regresar a evaluaciones
+        </a>
+    </header>
+
+    <div class="hr-module-notice" role="status">
+        <i class="bi bi-info-circle-fill" aria-hidden="true"></i>
+        <div>
+            <strong>Funciones aún no conectadas</strong>
+            <p>Esta pantalla está preparada para MVC, pero las operaciones aún no están conectadas a una base de datos. No se pueden agregar ni modificar registros todavía.</p>
+        </div>
     </div>
-    <a asp-area="HumanResources" asp-controller="Evaluations" asp-action="Index"
-       class="btn btn-outline-secondary">
-        <i class="bi bi-arrow-left"></i> Regresar
-    </a>
-</div>
 
-<div class="alert alert-info" role="status">
-    Esta pantalla está preparada para MVC, pero sus operaciones aún no están conectadas a una base de datos.
-    No se pueden agregar ni modificar registros todavía.
-</div>
-
-<div class="card border-0 shadow-sm">
-    <div class="card-body">
-        <h2 class="h5">Funciones pendientes de conexión</h2>
-        <ul class="mb-0">
-            <li>Alta y consulta de empleados a evaluar.</li>
-            <li>Catálogo de categorías y reglas de fechas.</li>
-            <li>Configuración del flujo de aprobación y tipos de documentos.</li>
+    <section class="hr-module-panel" aria-labelledby="hr-admin-pending-title">
+        <div class="hr-module-section-heading">
+            <span class="hr-module-kicker">CONFIGURACIÓN DEL PROCESO</span>
+            <h2 id="hr-admin-pending-title">Funciones disponibles al conectar los datos</h2>
+            <p>Estas áreas formarán parte de la administración del ciclo de evaluaciones.</p>
+        </div>
+        <ul class="hr-module-feature-list">
+            <li>
+                <span class="hr-module-feature-icon"><i class="bi bi-person-plus" aria-hidden="true"></i></span>
+                <span><strong>Empleados</strong><small>Alta y consulta de empleados a evaluar.</small></span>
+            </li>
+            <li>
+                <span class="hr-module-feature-icon"><i class="bi bi-tags" aria-hidden="true"></i></span>
+                <span><strong>Categorías y reglas</strong><small>Catálogo de categorías y reglas de fechas.</small></span>
+            </li>
+            <li>
+                <span class="hr-module-feature-icon"><i class="bi bi-diagram-3" aria-hidden="true"></i></span>
+                <span><strong>Workflow y documentos</strong><small>Configuración del flujo de aprobación y tipos de documentos.</small></span>
+            </li>
         </ul>
-    </div>
+    </section>
 </div>

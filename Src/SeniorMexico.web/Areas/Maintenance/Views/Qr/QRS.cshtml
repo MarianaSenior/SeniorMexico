@@ -1,4 +1,4 @@
-<html lang="en"><head>
+<html lang="es"><head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Generate QR Codes</title>
@@ -22,9 +22,10 @@
 
     
     <link href="/css/modern-ui.css" rel="stylesheet" />
+    <link href="/css/maintenance-views.css" rel="stylesheet" />
 </head>
 
-<body>
+<body class="maintenance-module">
     <header b-h41dwzzbbm="">
         <nav b-h41dwzzbbm="" class="navbar navbar-expand-sm navbar-toggleable-sm navbar-light bg-white border-bottom box-shadow mb-3">
             <div b-h41dwzzbbm="" class="container-fluid">
@@ -39,48 +40,32 @@
         <main b-h41dwzzbbm="" role="main" class="pb-3">
             
 
-<style>
-    .card-header-gradient {
-        background: linear-gradient(135deg, #1a73e8, #4285f4, #6fb1fc);
-        color: white;
-        border-top-left-radius: 15px !important;
-        border-top-right-radius: 15px !important;
-        padding: 1rem 1.5rem;
-    }
-
-    /* Título con letras blancas sólidas y sombra para resaltar */
-    .card-header-gradient h4 {
-        color: white;
-        font-weight: 700;
-        text-shadow: 1px 1px 3px rgba(0,0,0,0.5);
-        letter-spacing: 1.2px;
-        margin-bottom: 0;
-    }
-
-    button.btn-primary {
-        box-shadow: 0 4px 8px rgba(66, 133, 244, 0.4);
-        transition: box-shadow 0.3s ease;
-    }
-
-    button.btn-primary:hover {
-        box-shadow: 0 6px 12px rgba(66, 133, 244, 0.6);
-    }
-</style>
-
-<div class="container mt-5">
-    <div class="card shadow border-0">
-        <div class="card-header-gradient d-flex justify-content-between align-items-center">
-            <h4 class="mb-0 text-white">Generate Equipment QR Codes</h4>
-                <a href="/Frontend/Pages/Admi/AdminLogin.html" class="btn btn-outline-light">Regresar</a>
+<div class="maintenance-page maintenance-qr-generation">
+    <section class="maintenance-hero">
+        <div class="maintenance-hero-copy">
+            <span class="maintenance-kicker">MANTENIMIENTO · IDENTIFICACIÓN</span>
+            <h1><i class="bi bi-qr-code me-2" aria-hidden="true"></i>Generar códigos QR</h1>
+            <p>Genera códigos QR para facilitar la identificación y consulta de los equipos.</p>
         </div>
-        <div class="card-body text-center">
-            <form method="post" action="/frontend/Pages/Admi/Maintenance/QRgener.html">
-                <button type="submit" class="btn btn-lg btn-primary shadow-sm px-4 py-2">
-                    <i class="bi bi-qr-code"></i> Generate QR Codes
-                </button>            
-            <input name="__RequestVerificationToken" type="hidden" value="CfDJ8FxKLwEcLytBr27yERBCuWKVWGQ-lrG-5sOwtGLOVR5B-OgRH0m84kp0KDLTI85RgqayHcA3508DWD8cKxyD_CrKrgBppj-MXsxZnCc2vAU6SxGFUCnvJRgvwc_LdTUQnL4CSrl-tsvEXu283DvmYx_3RjYUGyjKU_RcAqqOI60dVi999mseqPg_gjxX4CzcKA"></form>
+        <div class="maintenance-hero-actions">
+            <a href="/Frontend/Pages/Admi/AdminLogin.html" class="btn maintenance-back-action">
+                <i class="bi bi-arrow-left me-1" aria-hidden="true"></i>Regresar
+            </a>
         </div>
-    </div>
+    </section>
+
+    <section class="maintenance-panel maintenance-qr-generate-panel" aria-labelledby="qr-generate-title">
+        <span class="maintenance-panel-icon maintenance-qr-generate-icon"><i class="bi bi-qr-code-scan" aria-hidden="true"></i></span>
+        <span class="maintenance-eyebrow">GENERACIÓN DE CÓDIGOS</span>
+        <h2 id="qr-generate-title">Códigos QR de equipos</h2>
+        <p>Usa la acción para generar los códigos QR disponibles para el inventario de equipos.</p>
+        <form method="post" action="/frontend/Pages/Admi/Maintenance/QRgener.html">
+            <button type="submit" class="btn maintenance-primary-action maintenance-generate-button">
+                <i class="bi bi-qr-code me-2" aria-hidden="true"></i>Generar códigos QR
+            </button>
+            <input name="__RequestVerificationToken" type="hidden" value="CfDJ8FxKLwEcLytBr27yERBCuWKVWGQ-lrG-5sOwtGLOVR5B-OgRH0m84kp0KDLTI85RgqayHcA3508DWD8cKxyD_CrKrgBppj-MXsxZnCc2vAU6SxGFUCnvJRgvwc_LdTUQnL4CSrl-tsvEXu283DvmYx_3RjYUGyjKU_RcAqqOI60dVi999mseqPg_gjxX4CzcKA">
+        </form>
+    </section>
 </div>
 
 

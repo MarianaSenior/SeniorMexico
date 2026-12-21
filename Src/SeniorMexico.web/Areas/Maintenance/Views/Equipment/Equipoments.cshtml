@@ -1,4 +1,4 @@
-<html lang="en"><head>
+<html lang="es"><head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Equipment List</title>
@@ -22,9 +22,11 @@
 
     
     <link href="/css/modern-ui.css" rel="stylesheet" />
+    <link href="/css/maintenance-views.css" rel="stylesheet" />
+    <script src="/js/maintenance-views.js" defer></script>
 </head>
 
-<body>
+<body class="maintenance-module">
     <header b-h41dwzzbbm="">
         <nav b-h41dwzzbbm="" class="navbar navbar-expand-sm navbar-toggleable-sm navbar-light bg-white border-bottom box-shadow mb-3">
             <div b-h41dwzzbbm="" class="container-fluid">
@@ -39,44 +41,63 @@
         <main b-h41dwzzbbm="" role="main" class="pb-3">
             
 
-<div class="container mt-5">
-
-
-    <!-- Header con título y botón "Regresar" solo para usuarios autenticados -->
-    <div class="d-flex justify-content-between align-items-center mb-4">
-        <h2 class="fw-bold">Registered Equipment</h2>
-        <div class="d-flex gap-2">
-                <a href="/Frontend/Pages/Admi/AdminLogin.html" class="btn btn-outline-secondary">Regresar</a>
-            <a class="btn btn-primary fw-semibold shadow-sm" href="/Frontend/Pages/Admi/Maintenance/ELAddnewEqui.html">Add New Equipment</a>
-            <a class="btn btn-outline-primary fw-semibold shadow-sm" href="/Frontend/Pages/Admi/Maintenance/ELExportToExcel.html">
-                <i class="bi bi-file-earmark-excel"></i> Export to Excel
+<div class="maintenance-page">
+    <section class="maintenance-hero">
+        <div class="maintenance-hero-copy">
+            <span class="maintenance-kicker">MANTENIMIENTO · ACTIVOS</span>
+            <h1><i class="bi bi-pc-display-horizontal me-2" aria-hidden="true"></i>Equipos registrados</h1>
+            <p>Consulta la información de los equipos y administra el inventario de mantenimiento.</p>
+        </div>
+        <div class="maintenance-hero-actions">
+            <a href="/Frontend/Pages/Admi/Maintenance/ELAddnewEqui.html" class="btn maintenance-primary-action">
+                <i class="bi bi-plus-lg me-1" aria-hidden="true"></i>Agregar equipo
+            </a>
+            <a href="/Frontend/Pages/Admi/Maintenance/ELExportToExcel.html" class="btn maintenance-secondary-action">
+                <i class="bi bi-file-earmark-excel me-1" aria-hidden="true"></i>Exportar Excel
+            </a>
+            <a href="/Frontend/Pages/Admi/AdminLogin.html" class="btn maintenance-back-action">
+                <i class="bi bi-arrow-left me-1" aria-hidden="true"></i>Regresar
             </a>
         </div>
-    </div>
+    </section>
 
-    <!-- Tabla -->
-    <div class="card shadow-lg border-0 rounded-4">
-        <div class="card-header text-white rounded-top-4" style="background: linear-gradient(90deg, #11998e, #38ef7d);">
-            <h5 class="mb-0 fw-bold">Equipment Overview</h5>
+    <section class="maintenance-panel" aria-labelledby="equipment-table-title">
+        <div class="maintenance-panel-heading">
+            <div>
+                <span class="maintenance-eyebrow">INVENTARIO</span>
+                <h2 id="equipment-table-title">Lista de equipos</h2>
+                <p>Busca por ID, área, nombre, número de serie, modelo o marca.</p>
+            </div>
+            <label class="maintenance-table-search">
+                <span class="visually-hidden">Buscar equipo</span>
+                <i class="bi bi-search" aria-hidden="true"></i>
+                <input type="search" class="form-control maintenance-filter" data-table-filter="equipmentTable" placeholder="Buscar equipo..." aria-label="Buscar equipo registrado" />
+            </label>
         </div>
-
-            <table class="table table-hover align-middle mb-0">
-                <thead class="table-light">
+        <div class="table-responsive maintenance-table-wrap">
+            <table id="equipmentTable" class="table table-hover align-middle mb-0 maintenance-table">
+                <thead>
                     <tr>
-                        <th>ID</th>
-                        <th>Area</th>
-                        <th>Name</th>
-                        <th>Serial Number</th>
-                        <th>Model Number</th>
-                        <th>Brand</th>
-                        <th class="text-center">Actions</th>
+                        <th scope="col">ID</th>
+                        <th scope="col">Área</th>
+                        <th scope="col">Nombre</th>
+                        <th scope="col">Número de serie</th>
+                        <th scope="col">Número de modelo</th>
+                        <th scope="col">Marca</th>
+                        <th scope="col" class="text-center">Acciones</th>
                     </tr>
                 </thead>
-
                 <tbody>
-                    <!-- Aquí se llenarán los datos de los equipos desde el backend --> 
+                    <tr data-empty-state="true">
+                        <td colspan="7" class="maintenance-empty-cell">
+                            <i class="bi bi-pc-display" aria-hidden="true"></i>
+                            <strong>No hay equipos registrados para mostrar</strong>
+                            <span>Los equipos disponibles aparecerán aquí.</span>
+                        </td>
+                    </tr>
+                </tbody>
             </table>
-        </div>
+        </section>
     </div>
 </div>
 

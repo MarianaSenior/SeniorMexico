@@ -30,9 +30,10 @@
 
     
     <link href="/css/modern-ui.css" rel="stylesheet" />
+    <link href="/css/workshop-view.css" rel="stylesheet" />
 </head>
 
-<body>
+<body class="workshop-module">
     <main class="flex-grow-1">
             
 
@@ -293,63 +294,74 @@
 
 <div class="container-fluid workshop-page">
     <div class="workshop-heading">
-        <div>
-            <span class="workshop-kicker">Mantenimiento</span>
+        <div class="workshop-heading-copy">
+            <span class="workshop-kicker"><i class="bi bi-tools me-1" aria-hidden="true"></i>Operaciones de mantenimiento</span>
             <h1>Panel de Taller</h1>
-            <p>Consulta, filtra y administra los tickets de mantenimiento.</p>
+            <p>Consulta, filtra y administra los tickets de mantenimiento desde un solo lugar.</p>
         </div>
         <a href="/Frontend/Pages/Admi/AdminLogin.html" class="return-btn">
-            <i class="bi bi-arrow-left"></i> Regresar al panel
+            <i class="bi bi-arrow-left" aria-hidden="true"></i> Regresar al panel
         </a>
     </div>
 
     <!-- Tarjetas resumen -->
+    <section aria-label="Resumen de tickets">
     <div class="row g-3 workshop-summary" id="ticketSummary">
         <div class="col-6 col-md-4 col-xl-2">
-            <button type="button" class="summary-card summary-open ticket-card" data-filter="Open">
+            <button type="button" class="summary-card summary-open ticket-card" data-filter="Open" aria-pressed="false">
                 <span class="summary-icon"><i class="bi bi-exclamation-circle"></i></span>
                 <span class="summary-copy"><span class="summary-label">Abiertos</span><span class="summary-value">94</span></span>
             </button>
         </div>
         <div class="col-6 col-md-4 col-xl-2">
-            <button type="button" class="summary-card summary-completed ticket-card" data-filter="Completed">
+            <button type="button" class="summary-card summary-completed ticket-card" data-filter="Completed" aria-pressed="false">
                 <span class="summary-icon"><i class="bi bi-check2-circle"></i></span>
                 <span class="summary-copy"><span class="summary-label">Completados</span><span class="summary-value">22</span></span>
             </button>
         </div>
         <div class="col-6 col-md-4 col-xl-2">
-            <button type="button" class="summary-card summary-closed ticket-card" data-filter="ClosedByEngineer">
+            <button type="button" class="summary-card summary-closed ticket-card" data-filter="ClosedByEngineer" aria-pressed="false">
                 <span class="summary-icon"><i class="bi bi-archive"></i></span>
                 <span class="summary-copy"><span class="summary-label">Cerrados</span><span class="summary-value">4571</span></span>
             </button>
         </div>
         <div class="col-6 col-md-4 col-xl-2">
-            <button type="button" class="summary-card summary-assigned ticket-card" data-filter="Assigned">
+            <button type="button" class="summary-card summary-assigned ticket-card" data-filter="Assigned" aria-pressed="false">
                 <span class="summary-icon"><i class="bi bi-person-check"></i></span>
                 <span class="summary-copy"><span class="summary-label">Asignados</span><span class="summary-value">4645</span></span>
             </button>
         </div>
         <div class="col-6 col-md-4 col-xl-2">
-            <button type="button" class="summary-card summary-unassigned ticket-card" data-filter="Unassigned">
+            <button type="button" class="summary-card summary-unassigned ticket-card" data-filter="Unassigned" aria-pressed="false">
                 <span class="summary-icon"><i class="bi bi-person-dash"></i></span>
                 <span class="summary-copy"><span class="summary-label">Sin asignar</span><span class="summary-value">42</span></span>
             </button>
         </div>
         <div class="col-6 col-md-4 col-xl-2">
-            <button type="button" class="summary-card summary-all ticket-card" data-filter="All">
+            <button type="button" class="summary-card summary-all ticket-card" data-filter="All" aria-pressed="false">
                 <span class="summary-icon"><i class="bi bi-ticket-detailed"></i></span>
                 <span class="summary-copy"><span class="summary-label">Todos</span><span class="summary-value">4687</span></span>
             </button>
         </div>
 
-        <div class="col-12 workshop-toolbar">
-            <button type="button" class="btn btn-outline-danger" onclick="deleteSelected()">
-                <i class="bi bi-trash3 me-1"></i> Borrar seleccionados
-            </button>
-        </div>
     </div>
+    </section>
 
     <!-- Tabla -->
+    <section class="workshop-tickets" aria-labelledby="workshop-tickets-title">
+    <div class="workshop-table-heading">
+        <div>
+            <span class="workshop-kicker">CONTROL Y SEGUIMIENTO</span>
+            <h2 id="workshop-tickets-title">Tickets de mantenimiento</h2>
+            <p>Usa los filtros de cada columna o selecciona una tarjeta para acotar los resultados.</p>
+        </div>
+        <div class="workshop-table-tools">
+            <button type="button" class="btn btn-outline-danger" onclick="deleteSelected()">
+                <i class="bi bi-trash3 me-1" aria-hidden="true"></i> Borrar seleccionados
+            </button>
+            <span class="workshop-table-hint"><i class="bi bi-arrow-down-up" aria-hidden="true"></i> Selecciona un encabezado para ordenar</span>
+        </div>
+    </div>
     <div class="row">
         <div class="col-12">
                 <div class="table-shell">
@@ -402,6 +414,7 @@
                 </div>
         </div>
     </div>
+    </section>
 </div>
 
 <script>
@@ -433,24 +446,20 @@ document.addEventListener("DOMContentLoaded", () => {
         });
     });
 
+    let activeCardFilter = "All";
+
     // Filtrar por tarjetas
     const cards = document.querySelectorAll(".ticket-card");
     cards.forEach(card=>{
         card.addEventListener("click",()=>{
             const filter = card.getAttribute("data-filter");
-            const rows = table.querySelectorAll("tbody tr");
-            rows.forEach(r=>{
-                r.style.display="none";
-                switch(filter){
-                    case "All": r.style.display=""; break;
-                    case "Assigned": case "Unassigned":
-                        if(r.getAttribute("data-assigned")===filter) r.style.display="";
-                        break;
-                    case "Open": case "Completed": case "ClosedByEngineer":
-                        if(r.getAttribute("data-status")===filter) r.style.display="";
-                        break;
-                }
+            activeCardFilter = activeCardFilter === filter && filter !== "All" ? "All" : filter;
+            cards.forEach(item => {
+                const isActive = item.getAttribute("data-filter") === activeCardFilter;
+                item.classList.toggle("is-active", isActive);
+                item.setAttribute("aria-pressed", isActive.toString());
             });
+            filterTable();
         });
     });
 
@@ -462,6 +471,7 @@ document.addEventListener("DOMContentLoaded", () => {
     // Función de filtrado
     function filterTable() {
         const tbody = table.querySelector('tbody');
+        if (!tbody) return;
         const rows = Array.from(tbody.querySelectorAll('tr'));
         
         // Mapear los valores de los filtros
@@ -475,6 +485,18 @@ document.addEventListener("DOMContentLoaded", () => {
         rows.forEach(row => {
             let show = true;
             let colIdx = window.puedeBorrar ? 1 : 0;
+
+            switch (activeCardFilter) {
+                case "Assigned":
+                case "Unassigned":
+                    show = row.getAttribute("data-assigned") === activeCardFilter;
+                    break;
+                case "Open":
+                case "Completed":
+                case "ClosedByEngineer":
+                    show = row.getAttribute("data-status") === activeCardFilter;
+                    break;
+            }
             
             // Definir el orden de las columnas según la tabla
             const columns = [
@@ -555,7 +577,7 @@ document.addEventListener("DOMContentLoaded", () => {
 </script>
     </main>
 
-    <footer class="footer bg-dark text-white text-center py-3">
+    <footer class="footer workshop-footer text-center py-3">
         © 2027 - Sistema Integral de Gestión
     </footer>
 

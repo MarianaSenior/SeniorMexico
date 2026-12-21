@@ -23,9 +23,10 @@
 
     
     <link href="/css/modern-ui.css" rel="stylesheet" />
+    <link href="/css/hr-evaluaciones.css" rel="stylesheet" />
 </head>
 
-<body>
+<body class="hr-admin-module">
     <main class="container-fluid flex-grow-1 py-3">
             
 
@@ -33,8 +34,8 @@
     <div class="d-flex justify-content-between align-items-center mb-4 hr-admin-heading">
         <div>
             <span class="hr-admin-kicker">RECURSOS HUMANOS</span>
-            <h2 class="text-primary fw-bold mb-1">HR Administrador</h2>
-            <p class="text-muted mb-0">Alta de empleados a evaluar, reglas de periodo y workflow.</p>
+            <h2 class="fw-bold mb-1">HR Administrador</h2>
+            <p class="mb-0">Alta de empleados a evaluar, reglas de periodo y workflow.</p>
         </div>
         <a href="/Frontend/Pages/Admi/HR/HREvaluaciones.html" class="btn btn-outline-secondary">
             <i class="bi bi-arrow-left"></i> Regresar
@@ -712,9 +713,9 @@
         border: 1px solid rgba(147, 197, 253, 0.22);
         border-radius: 1.35rem;
         background:
-            radial-gradient(circle at 85% 15%, rgba(66, 31, 210, 0.24), transparent 18rem),
-            linear-gradient(120deg, #10213f, #302f82 70%, #302686);
-        box-shadow: 0 1.2rem 2.7rem rgba(35, 48, 100, 0.2);
+            radial-gradient(circle at 85% 15%, rgba(96, 165, 250, 0.2), transparent 18rem),
+            linear-gradient(120deg, #17365d 0%, #205f91 100%);
+        box-shadow: 0 1.2rem 2.7rem rgba(23, 54, 93, 0.16);
     }
 
     .hr-admin-heading::after {
@@ -734,7 +735,7 @@
     .hr-admin-kicker {
         display: inline-block;
         margin-bottom: 0.4rem;
-        color: #c4b5fd;
+        color: #d4eaff;
         font-size: 0.7rem;
         font-weight: 750;
         letter-spacing: 0.15em;
@@ -789,13 +790,13 @@
         padding: 0.8rem;
         border: 1px solid rgba(255, 255, 255, 0.12);
         border-radius: 1.25rem;
-        background: linear-gradient(155deg, #10213f, #302f82);
+        background: linear-gradient(155deg, #17365d, #205f91);
         box-shadow: 0 1.1rem 2.5rem rgba(16, 33, 63, 0.2);
     }
 
     .hr-admin-section-menu::before {
         margin: 0.15rem 0.55rem 0.35rem;
-        color: #c7c9ff;
+        color: #c7dcef;
         content: "MÓDULOS DE RH";
         font-size: 0.68rem;
         font-weight: 750;
@@ -825,7 +826,7 @@
     }
 
     #hrAdminSectionMenu .hr-menu-btn:focus-visible {
-        outline: 3px solid rgba(196, 181, 253, 0.75);
+        outline: 3px solid rgba(147, 197, 253, 0.75);
         outline-offset: 2px;
     }
 
@@ -844,7 +845,7 @@
         place-items: center;
         border-radius: 50%;
         background: rgba(255, 255, 255, 0.1);
-        color: #d8d8ff;
+        color: #d9eaf9;
         font-size: 0.7rem;
         font-weight: 750;
     }
@@ -855,8 +856,8 @@
         height: 2.55rem;
         place-items: center;
         border-radius: 0.8rem;
-        background: rgba(196, 181, 253, 0.14);
-        color: #c4b5fd;
+        background: rgba(147, 197, 253, 0.16);
+        color: #bfdbfe;
         font-size: 1.1rem;
     }
 
@@ -874,31 +875,31 @@
     }
 
     #hrAdminSectionMenu .hr-menu-copy small {
-        color: #c4c9e8;
+        color: #c9daeb;
         font-size: 0.7rem;
         font-weight: 450;
         line-height: 1.3;
     }
 
     #hrAdminSectionMenu .tone-subject,
-    #hrPanel-subject { --hr-accent: #34d399; --hr-soft: #e8f7ef; }
+    #hrPanel-subject { --hr-accent: #169b78; --hr-soft: #e8f7f1; }
     #hrAdminSectionMenu .tone-subjects,
-    #hrPanel-subjects { --hr-accent: #60a5fa; --hr-soft: #e9f5ff; }
+    #hrPanel-subjects { --hr-accent: #3987c5; --hr-soft: #eaf4fc; }
     #hrAdminSectionMenu .tone-categories,
-    #hrPanel-categories { --hr-accent: #c4b5fd; --hr-soft: #f3ecff; }
+    #hrPanel-categories { --hr-accent: #d28a2c; --hr-soft: #fff5e7; }
     #hrAdminSectionMenu .tone-rules,
-    #hrPanel-rules { --hr-accent: #fdba74; --hr-soft: #fff4e6; }
+    #hrPanel-rules { --hr-accent: #168ca5; --hr-soft: #e9f7fa; }
     #hrAdminSectionMenu .tone-workflow,
-    #hrPanel-workflow { --hr-accent: #5eead4; --hr-soft: #e6fcfb; }
+    #hrPanel-workflow { --hr-accent: #2563a0; --hr-soft: #eaf3fb; }
     #hrAdminSectionMenu .tone-docs,
-    #hrPanel-docs { --hr-accent: #fda4af; --hr-soft: #fff1f2; }
+    #hrPanel-docs { --hr-accent: #d45e70; --hr-soft: #fff0f2; }
 
-    #hrAdminSectionMenu .tone-subject .hr-menu-icon { background: rgba(52, 211, 153, 0.15); color: #86efac; }
-    #hrAdminSectionMenu .tone-subjects .hr-menu-icon { background: rgba(96, 165, 250, 0.16); color: #93c5fd; }
-    #hrAdminSectionMenu .tone-categories .hr-menu-icon { background: rgba(196, 181, 253, 0.16); color: #c4b5fd; }
-    #hrAdminSectionMenu .tone-rules .hr-menu-icon { background: rgba(253, 186, 116, 0.16); color: #fdba74; }
-    #hrAdminSectionMenu .tone-workflow .hr-menu-icon { background: rgba(94, 234, 212, 0.15); color: #5eead4; }
-    #hrAdminSectionMenu .tone-docs .hr-menu-icon { background: rgba(253, 164, 175, 0.16); color: #fda4af; }
+    #hrAdminSectionMenu .tone-subject .hr-menu-icon { background: rgba(22, 155, 120, 0.18); color: #6ee7b7; }
+    #hrAdminSectionMenu .tone-subjects .hr-menu-icon { background: rgba(57, 135, 197, 0.18); color: #93c5fd; }
+    #hrAdminSectionMenu .tone-categories .hr-menu-icon { background: rgba(210, 138, 44, 0.2); color: #fcd34d; }
+    #hrAdminSectionMenu .tone-rules .hr-menu-icon { background: rgba(22, 140, 165, 0.18); color: #67e8f9; }
+    #hrAdminSectionMenu .tone-workflow .hr-menu-icon { background: rgba(37, 99, 160, 0.2); color: #93c5fd; }
+    #hrAdminSectionMenu .tone-docs .hr-menu-icon { background: rgba(212, 94, 112, 0.18); color: #fda4af; }
 
     .hr-admin-panel {
         min-height: 100%;

@@ -1,0 +1,696 @@
+.hr-evaluations-module,
+.hr-admin-module,
+.hr-module-page {
+    --app-primary: #205f91;
+    --app-primary-dark: #17365d;
+    --app-gradient: linear-gradient(120deg, #17365d 0%, #205f91 100%);
+    --bs-primary: #205f91;
+    --bs-primary-rgb: 32, 95, 145;
+    --bs-link-color: #205f91;
+    --bs-link-hover-color: #17365d;
+}
+
+.hr-evaluations-module,
+.hr-admin-module {
+    min-height: 100vh;
+    background:
+        radial-gradient(ellipse at 8% 0%, rgba(32, 95, 145, 0.1), transparent 34rem),
+        #f3f6fb !important;
+}
+
+body:has(.hr-module-page) {
+    background:
+        radial-gradient(ellipse at 8% 0%, rgba(32, 95, 145, 0.1), transparent 34rem),
+        #f3f6fb !important;
+}
+
+.hr-admin-module > main {
+    width: 100%;
+    flex: 1 0 auto;
+}
+
+.hr-admin-module footer {
+    margin-top: auto;
+}
+
+.hr-evaluations-module > .container.flex-grow-1 {
+    width: 100%;
+    max-width: 100%;
+    flex: 1 0 auto;
+    padding: 0;
+}
+
+.hr-evaluations-module > .container > main {
+    padding: 0 !important;
+}
+
+.hr-module-page {
+    width: min(100%, 1500px);
+    margin: 0 auto;
+    padding: clamp(1rem, 2.5vw, 2rem) clamp(0.75rem, 2.5vw, 2rem) 2.5rem;
+}
+
+.hr-module-hero {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1.5rem;
+    overflow: hidden;
+    margin-bottom: 1.5rem;
+    padding: clamp(1.5rem, 3.5vw, 2.5rem);
+    border-radius: 1.25rem;
+    background:
+        radial-gradient(circle at 85% 5%, rgba(96, 165, 250, 0.2), transparent 22rem),
+        linear-gradient(120deg, #17365d 0%, #205f91 100%);
+    box-shadow: 0 1rem 2.5rem rgba(23, 54, 93, 0.16);
+    color: #fff;
+}
+
+.hr-module-hero::after {
+    position: absolute;
+    top: -7rem;
+    right: -3rem;
+    width: 20rem;
+    height: 20rem;
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    border-radius: 50%;
+    box-shadow: 0 0 0 2rem rgba(255, 255, 255, 0.035), 0 0 0 4rem rgba(255, 255, 255, 0.025);
+    content: "";
+    pointer-events: none;
+}
+
+.hr-module-hero-copy,
+.hr-module-hero > .btn {
+    position: relative;
+    z-index: 1;
+}
+
+.hr-module-kicker {
+    display: block;
+    margin-bottom: 0.4rem;
+    color: #e4f2ff;
+    font-size: 0.7rem;
+    font-weight: 750;
+    letter-spacing: 0.12em;
+}
+
+.hr-module-hero h1 {
+    margin: 0 0 0.45rem;
+    color: #fff !important;
+    font-size: clamp(1.7rem, 3vw, 2.35rem);
+    font-weight: 750;
+    letter-spacing: -0.035em;
+}
+
+.hr-module-hero p {
+    max-width: 52rem;
+    margin: 0;
+    color: #f1f7ff;
+    line-height: 1.6;
+}
+
+.hr-module-back {
+    display: inline-flex;
+    align-items: center;
+    min-height: 2.7rem;
+    padding: 0.55rem 0.9rem;
+    border: 1px solid rgba(255, 255, 255, 0.48);
+    border-radius: 0.75rem;
+    background: rgba(8, 24, 46, 0.24);
+    color: #fff !important;
+    font-weight: 650;
+    text-decoration: none;
+    white-space: nowrap;
+}
+
+.hr-module-back:hover,
+.hr-module-back:focus-visible {
+    border-color: rgba(255, 255, 255, 0.75);
+    background: rgba(8, 24, 46, 0.42);
+    color: #fff !important;
+}
+
+.hr-module-shortcuts {
+    margin-bottom: 1.5rem;
+}
+
+.hr-module-section-heading {
+    margin-bottom: 0.9rem;
+}
+
+.hr-module-section-heading .hr-module-kicker,
+.hr-module-panel-heading .hr-module-kicker,
+.hr-module-panel .card-header .hr-module-kicker {
+    color: #1c5b91;
+}
+
+.hr-module-section-heading h2,
+.hr-module-panel-heading h2 {
+    margin: 0;
+    color: #20344d;
+    font-size: 1.2rem;
+    font-weight: 750;
+}
+
+.hr-module-section-heading p,
+.hr-module-panel-heading p {
+    margin: 0.3rem 0 0;
+    color: #64748b;
+    font-size: 0.9rem;
+}
+
+.hr-module-action {
+    min-height: 7.5rem;
+    border: 1px solid #e1e8f1 !important;
+    border-radius: 1rem !important;
+    background: #fff;
+    box-shadow: 0 0.4rem 1.2rem rgba(30, 55, 90, 0.06) !important;
+    transition: transform 160ms ease, border-color 160ms ease, box-shadow 160ms ease;
+}
+
+.hr-module-action:hover,
+.hr-module-action:focus-visible {
+    transform: translateY(-2px);
+    border-color: #a9c5df !important;
+    box-shadow: 0 0.85rem 1.8rem rgba(30, 55, 90, 0.12) !important;
+}
+
+.hr-module-action-icon {
+    display: grid;
+    width: 3rem;
+    height: 3rem;
+    flex: 0 0 3rem;
+    place-items: center;
+    border: 1px solid #dceaf7;
+    border-radius: 0.9rem;
+    background: #edf4fb;
+    color: #1c5b91;
+    font-size: 1.25rem;
+}
+
+.hr-module-action-arrow {
+    margin-left: auto;
+    color: #5c7e9f;
+}
+
+.hr-module-panel {
+    overflow: hidden;
+    border: 1px solid #e1e8f1 !important;
+    border-radius: 1rem !important;
+    background: #fff;
+    box-shadow: 0 0.45rem 1.5rem rgba(30, 55, 90, 0.07) !important;
+}
+
+.hr-module-panel > .card-header {
+    padding: 1.2rem clamp(1rem, 2vw, 1.5rem);
+    border-bottom: 1px solid #e8edf4 !important;
+    border-radius: 0 !important;
+    background: #fff !important;
+    color: #20344d !important;
+}
+
+.hr-module-panel > .card-header .hr-module-kicker {
+    margin-bottom: 0.25rem;
+}
+
+.hr-module-panel > .card-header h2 {
+    color: #20344d !important;
+}
+
+.hr-module-panel > .card-header p {
+    color: #64748b !important;
+}
+
+.hr-module-panel-heading {
+    margin-bottom: 1rem;
+}
+
+.hr-module-panel-heading h2 {
+    margin: 0;
+}
+
+.hr-module-table {
+    min-width: 1050px;
+}
+
+.hr-module-table thead th {
+    padding: 0.85rem 0.95rem;
+    border-bottom: 1px solid #dfe7f0 !important;
+    background: #edf3fa !important;
+    color: #354b66 !important;
+    font-size: 0.72rem;
+    font-weight: 750;
+    letter-spacing: 0.035em;
+    text-transform: uppercase;
+    white-space: nowrap;
+}
+
+.hr-module-table tbody td {
+    padding: 0.9rem 0.95rem;
+    border-color: #edf1f6 !important;
+    color: #40536b;
+}
+
+.hr-module-empty-state {
+    padding: 3rem 1rem !important;
+    color: #64748b !important;
+    text-align: center;
+}
+
+.hr-module-empty-state i,
+.hr-module-empty-state strong,
+.hr-module-empty-state span {
+    display: block;
+}
+
+.hr-module-empty-state i {
+    margin-bottom: 0.6rem;
+    color: #5d8db9;
+    font-size: 2rem;
+}
+
+.hr-module-empty-state strong {
+    margin-bottom: 0.25rem;
+    color: #344b63;
+}
+
+.hr-module-empty-state span {
+    font-size: 0.86rem;
+}
+
+.hr-module-notice {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.85rem;
+    margin-bottom: 1.25rem;
+    padding: 1rem 1.1rem;
+    border: 1px solid #d7e6f4;
+    border-left: 4px solid #3976a8;
+    border-radius: 0.8rem;
+    background: #f2f7fc;
+    color: #38536d;
+}
+
+.hr-module-notice > i {
+    margin-top: 0.1rem;
+    color: #286494;
+    font-size: 1.1rem;
+}
+
+.hr-module-notice strong {
+    display: block;
+    margin-bottom: 0.2rem;
+    color: #294d6d;
+}
+
+.hr-module-notice p {
+    margin: 0;
+    color: #526b83;
+}
+
+.hr-module-feature-list {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 0.85rem;
+    margin: 1.2rem 0 0;
+    padding: 0;
+    list-style: none;
+}
+
+.hr-module-feature-list li {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.75rem;
+    min-width: 0;
+    padding: 1rem;
+    border: 1px solid #e1e8f1;
+    border-radius: 0.85rem;
+    background: #fbfcfe;
+}
+
+.hr-module-feature-list li > span:last-child {
+    display: grid;
+    gap: 0.25rem;
+}
+
+.hr-module-feature-list strong {
+    color: #344b63;
+}
+
+.hr-module-feature-list small {
+    color: #64748b;
+    line-height: 1.45;
+}
+
+.hr-module-feature-icon {
+    display: grid;
+    width: 2.6rem;
+    height: 2.6rem;
+    flex: 0 0 2.6rem;
+    place-items: center;
+    border-radius: 0.75rem;
+    background: #eaf3fc;
+    color: #1c5b91;
+    font-size: 1.1rem;
+}
+
+.hr-module-page .btn-primary,
+.hr-admin-module .btn-primary {
+    border-color: transparent !important;
+    background: var(--app-gradient) !important;
+    color: #fff !important;
+}
+
+.hr-module-page .text-primary,
+.hr-admin-module .text-primary {
+    color: #205f91 !important;
+}
+
+.hr-module-page .form-control:focus,
+.hr-module-page .form-select:focus,
+.hr-admin-module .form-control:focus,
+.hr-admin-module .form-select:focus {
+    border-color: #3976a8 !important;
+    box-shadow: 0 0 0 0.22rem rgba(32, 95, 145, 0.17) !important;
+}
+
+body.hr-admin-module > main .hr-admin-page {
+    width: min(100%, 1680px);
+    padding: 1rem clamp(0.75rem, 2.5vw, 2rem) 2.5rem !important;
+}
+
+body.hr-admin-module .hr-admin-heading {
+    background:
+        radial-gradient(circle at 85% 15%, rgba(96, 165, 250, 0.2), transparent 18rem),
+        linear-gradient(120deg, #17365d 0%, #205f91 100%);
+    box-shadow: 0 1.2rem 2.7rem rgba(23, 54, 93, 0.16);
+}
+
+body.hr-admin-module .hr-admin-heading h2 {
+    color: #fff !important;
+}
+
+body.hr-admin-module .hr-admin-kicker {
+    color: #d4eaff;
+}
+
+body.hr-admin-module .hr-admin-heading p {
+    color: #e5f1fc !important;
+}
+
+body.hr-admin-module .hr-admin-section-menu {
+    border-color: rgba(255, 255, 255, 0.14);
+    background: linear-gradient(155deg, #17365d, #205f91);
+}
+
+body.hr-admin-module .hr-admin-section-menu::before {
+    color: #c7dcef;
+}
+
+body.hr-admin-module #hrAdminSectionMenu .hr-menu-btn {
+    color: #e8f2fc;
+}
+
+body.hr-admin-module #hrAdminSectionMenu .hr-menu-btn:focus-visible {
+    outline-color: rgba(147, 197, 253, 0.75);
+}
+
+body.hr-admin-module #hrAdminSectionMenu .hr-menu-order {
+    background: rgba(255, 255, 255, 0.12);
+    color: #d9eaf9;
+}
+
+body.hr-admin-module #hrAdminSectionMenu .hr-menu-copy small {
+    color: #c9daeb;
+}
+
+body.hr-admin-module #hrAdminSectionMenu .tone-subject,
+body.hr-admin-module #hrPanel-subject {
+    --hr-accent: #169b78;
+    --hr-soft: #e8f7f1;
+}
+
+body.hr-admin-module #hrAdminSectionMenu .tone-subjects,
+body.hr-admin-module #hrPanel-subjects {
+    --hr-accent: #3987c5;
+    --hr-soft: #eaf4fc;
+}
+
+body.hr-admin-module #hrAdminSectionMenu .tone-categories,
+body.hr-admin-module #hrPanel-categories {
+    --hr-accent: #d28a2c;
+    --hr-soft: #fff5e7;
+}
+
+body.hr-admin-module #hrAdminSectionMenu .tone-rules,
+body.hr-admin-module #hrPanel-rules {
+    --hr-accent: #168ca5;
+    --hr-soft: #e9f7fa;
+}
+
+body.hr-admin-module #hrAdminSectionMenu .tone-workflow,
+body.hr-admin-module #hrPanel-workflow {
+    --hr-accent: #2563a0;
+    --hr-soft: #eaf3fb;
+}
+
+body.hr-admin-module #hrAdminSectionMenu .tone-docs,
+body.hr-admin-module #hrPanel-docs {
+    --hr-accent: #d45e70;
+    --hr-soft: #fff0f2;
+}
+
+body.hr-admin-module #hrAdminSectionMenu .tone-subject .hr-menu-icon { background: rgba(22, 155, 120, 0.18); color: #6ee7b7; }
+body.hr-admin-module #hrAdminSectionMenu .tone-subjects .hr-menu-icon { background: rgba(57, 135, 197, 0.18); color: #93c5fd; }
+body.hr-admin-module #hrAdminSectionMenu .tone-categories .hr-menu-icon { background: rgba(210, 138, 44, 0.2); color: #fcd34d; }
+body.hr-admin-module #hrAdminSectionMenu .tone-rules .hr-menu-icon { background: rgba(22, 140, 165, 0.18); color: #67e8f9; }
+body.hr-admin-module #hrAdminSectionMenu .tone-workflow .hr-menu-icon { background: rgba(37, 99, 160, 0.2); color: #93c5fd; }
+body.hr-admin-module #hrAdminSectionMenu .tone-docs .hr-menu-icon { background: rgba(212, 94, 112, 0.18); color: #fda4af; }
+
+body.hr-admin-module .hr-admin-panel {
+    border-color: #dfe8f2;
+    box-shadow: 0 0.9rem 2.2rem rgba(30, 55, 90, 0.08);
+}
+
+body.hr-evaluations-module main .card:hover,
+body.hr-admin-module main .card:hover,
+main .hr-module-page .card:hover {
+    border-color: #a9c5df !important;
+    box-shadow: 0 0.9rem 1.9rem rgba(30, 55, 90, 0.12) !important;
+}
+
+.hr-module-page .btn-primary:hover,
+body.hr-evaluations-module .btn-primary:hover,
+body.hr-admin-module .btn-primary:hover {
+    box-shadow: 0 0.5rem 1rem rgba(23, 54, 93, 0.24) !important;
+}
+
+.hr-evaluations-module .hr-evaluations-table.table-hover > tbody > tr:hover > *,
+.hr-module-page .hr-module-table.table-hover > tbody > tr:hover > *,
+.hr-admin-module .table-hover > tbody > tr:hover > * {
+    background: #f2f7fc !important;
+}
+
+@media (max-width: 850px) {
+    .hr-module-hero {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .hr-module-feature-list {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 575.98px) {
+    .hr-module-page,
+    .hr-evaluations-page {
+        padding-top: 1rem;
+    }
+
+    .hr-module-panel > .card-header {
+        padding: 1rem;
+    }
+}
+.hr-evaluations-page {
+    width: min(100%, 1600px);
+    margin: 0 auto;
+    padding: clamp(1rem, 2.5vw, 2rem) clamp(0.75rem, 2.5vw, 2rem) 2.5rem;
+}
+
+.hr-evaluations-module .hr-evaluations-hero {
+    min-height: 11rem;
+    border-radius: 1.35rem;
+    background:
+        radial-gradient(circle at 85% 5%, rgba(96, 165, 250, 0.2), transparent 22rem),
+        linear-gradient(120deg, #17365d 0%, #205f91 100%);
+    box-shadow: 0 1rem 2.5rem rgba(23, 54, 93, 0.16);
+}
+
+.hr-evaluations-module .hr-evaluations-hero h1 {
+    color: #fff !important;
+}
+
+.hr-evaluations-module .hr-evaluations-heading {
+    align-items: center !important;
+}
+
+.hr-evaluations-module .hr-evaluations-back {
+    position: relative;
+    z-index: 1;
+    min-height: 2.7rem;
+    color: #fff !important;
+}
+
+.hr-evaluations-shortcuts {
+    margin-bottom: 1.5rem;
+}
+
+.hr-evaluations-section-heading {
+    margin: 0 0 0.9rem;
+}
+
+.hr-evaluations-section-kicker {
+    display: block;
+    margin-bottom: 0.3rem;
+    color: #1c5b91;
+    font-size: 0.7rem;
+    font-weight: 750;
+    letter-spacing: 0.12em;
+}
+
+.hr-evaluations-section-heading h2 {
+    margin: 0;
+    color: #20344d;
+    font-size: 1.2rem;
+    font-weight: 750;
+}
+
+.hr-evaluations-section-heading p {
+    margin: 0.3rem 0 0;
+    color: #64748b;
+    font-size: 0.9rem;
+}
+
+.hr-evaluations-module .hr-evaluations-link {
+    border-radius: 1rem;
+}
+
+.hr-evaluations-module .hr-evaluations-action {
+    min-height: 8.5rem;
+    border-color: #e1e8f1;
+    box-shadow: 0 0.4rem 1.2rem rgba(30, 55, 90, 0.06);
+}
+
+.hr-evaluations-module .hr-evaluations-link:hover .hr-evaluations-action,
+.hr-evaluations-module .hr-evaluations-link:focus-visible .hr-evaluations-action {
+    border-color: #a9c5df;
+    box-shadow: 0 0.9rem 1.9rem rgba(30, 55, 90, 0.12);
+}
+
+.hr-evaluations-module .hr-evaluations-action-icon {
+    border: 1px solid #dceaf7;
+    background: #edf4fb;
+}
+
+.hr-evaluations-module .hr-evaluations-table-card {
+    overflow: hidden;
+    border: 1px solid #e1e8f1 !important;
+    border-radius: 1rem !important;
+    box-shadow: 0 0.45rem 1.5rem rgba(30, 55, 90, 0.07) !important;
+}
+
+.hr-evaluations-module .hr-evaluations-table-heading {
+    flex-wrap: wrap;
+    padding: 1.2rem clamp(1rem, 2vw, 1.5rem);
+    border-bottom: 1px solid #e8edf4 !important;
+    background: #fff !important;
+}
+
+.hr-evaluations-module .hr-evaluations-table-heading h2 {
+    color: #20344d !important;
+}
+
+.hr-evaluations-module .hr-evaluations-table-heading p {
+    color: #64748b !important;
+}
+
+.hr-evaluations-search {
+    position: relative;
+    display: block;
+    width: min(100%, 18rem);
+    flex: 0 1 18rem;
+}
+
+.hr-evaluations-search > i {
+    position: absolute;
+    top: 50%;
+    left: 0.85rem;
+    z-index: 1;
+    color: #71839a;
+    transform: translateY(-50%);
+}
+
+.hr-evaluations-search .form-control {
+    min-height: 2.7rem;
+    padding-left: 2.35rem;
+    border-color: #d5dced !important;
+    border-radius: 0.75rem !important;
+}
+
+.hr-evaluations-module .hr-evaluations-table {
+    min-width: 1150px;
+}
+
+.hr-evaluations-module .hr-evaluations-table thead th {
+    padding: 0.9rem 1rem;
+    border-bottom: 1px solid #dfe7f0 !important;
+    background: #edf3fa !important;
+    color: #354b66 !important;
+}
+
+.hr-evaluations-module .hr-evaluations-table tbody td {
+    padding: 0.9rem 1rem;
+    border-color: #edf1f6 !important;
+    color: #40536b;
+}
+
+.hr-evaluations-empty-state {
+    padding: 3.25rem 1rem !important;
+    color: #64748b !important;
+    text-align: center;
+}
+
+.hr-evaluations-empty-state i,
+.hr-evaluations-empty-state strong,
+.hr-evaluations-empty-state span {
+    display: block;
+}
+
+.hr-evaluations-empty-state i {
+    margin-bottom: 0.6rem;
+    color: #5d8db9;
+    font-size: 2rem;
+}
+
+.hr-evaluations-empty-state strong {
+    margin-bottom: 0.25rem;
+    color: #344b63;
+}
+
+.hr-evaluations-empty-state span {
+    font-size: 0.86rem;
+}
+
+@media (max-width: 700px) {
+    .hr-evaluations-module .hr-evaluations-heading {
+        align-items: flex-start !important;
+        flex-direction: column;
+    }
+
+    .hr-evaluations-search {
+        width: 100%;
+        flex-basis: auto;
+    }
+}

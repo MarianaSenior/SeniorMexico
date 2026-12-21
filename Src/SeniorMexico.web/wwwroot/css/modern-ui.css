@@ -166,7 +166,7 @@ h5 {
 
 footer {
     border: 0;
-    background: var(--app-gradient) !important;
+    background: linear-gradient(120deg, #17365d 0%, #205f91 100%) !important;
     color: #fff !important;
 }
 

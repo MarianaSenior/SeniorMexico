@@ -1,4 +1,4 @@
-<html lang="en"><head>
+<html lang="es"><head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>HR Evaluaciones</title>
@@ -205,9 +205,11 @@
 
     
     <link href="/css/modern-ui.css" rel="stylesheet" />
+    <link href="/css/hr-evaluaciones.css" rel="stylesheet" />
+    <script src="/js/maintenance-views.js" defer></script>
 </head>
 
-<body>
+<body class="hr-evaluations-module">
     <header b-h41dwzzbbm="">
         <nav b-h41dwzzbbm="" class="navbar navbar-expand-sm navbar-toggleable-sm navbar-light bg-white border-bottom box-shadow mb-3">
             <div b-h41dwzzbbm="" class="container-fluid">
@@ -235,8 +237,16 @@
     </div>
 
 
-    <div class="row g-3 mb-4">
-            <div class="col-md-6 col-xl-4">
+    <section class="hr-evaluations-shortcuts" aria-labelledby="hr-evaluations-shortcuts-title">
+        <div class="hr-evaluations-section-heading">
+            <div>
+                <span class="hr-evaluations-section-kicker">ACCESOS RÁPIDOS</span>
+                <h2 id="hr-evaluations-shortcuts-title">Administración y seguimiento</h2>
+                <p>Elige el área que necesitas consultar o administrar.</p>
+            </div>
+        </div>
+    <div class="row g-3">
+            <div class="col-md-6 col-xl-6">
                 <a class="hr-evaluations-link" href="/frontend/Pages/Admi/HR/HREvaMod/HRAdmiVista.html">
                     <div class="card hr-evaluations-action">
                         <div class="card-body d-flex align-items-center gap-3 p-4">
@@ -251,7 +261,7 @@
                 </a>
             </div>
 
-            <div class="col-md-6 col-xl-4">
+            <div class="col-md-6 col-xl-6">
                 <a class="hr-evaluations-link" href="/frontend/Pages/Admi/HR/HREvaMod/EvaluacionModAdm.html">
                     <div class="card hr-evaluations-action">
                         <div class="card-body d-flex align-items-center gap-3 p-4">
@@ -266,18 +276,23 @@
                 </a>
             </div>
     </div>
+    </section>
 
-    <div class="card hr-evaluations-table-card">
+    <section class="card hr-evaluations-table-card" aria-labelledby="hr-evaluations-table-title">
         <div class="card-header bg-white d-flex justify-content-between align-items-center gap-3 hr-evaluations-table-heading">
             <div>
-                <h2 class="mb-1"><i class="bi bi-list-check me-2 text-primary"></i>Estatus de empleados</h2>
+                <h2 id="hr-evaluations-table-title" class="mb-1"><i class="bi bi-list-check me-2 text-primary"></i>Estatus de empleados</h2>
                 <p class="mb-0">Consulta el avance y las autorizaciones de cada evaluación.</p>
             </div>
-            <span class="hr-evaluations-count"><i class="bi bi-person-lines-fill me-1"></i>10 registros</span>
+            <label class="hr-evaluations-search">
+                <span class="visually-hidden">Buscar empleado en evaluaciones</span>
+                <i class="bi bi-search" aria-hidden="true"></i>
+                <input type="search" class="form-control maintenance-filter" data-table-filter="hrEvaluationsTable" placeholder="Buscar empleado..." aria-label="Buscar en el estatus de empleados" />
+            </label>
         </div>
         <div class="card-body p-0">
             <div class="table-responsive">
-                <table class="table table-hover align-middle mb-0 hr-evaluations-table">
+                <table id="hrEvaluationsTable" class="table table-hover align-middle mb-0 hr-evaluations-table">
                     <thead>
                         <tr>
                             <th>Empleado</th>
@@ -295,12 +310,19 @@
                             <th></th>
                         </tr>
                     </thead>
-                    <!-- Aquí se llenarán los datos de los empleados desde el backend -->
-                   
+                    <tbody>
+                        <tr data-empty-state="true">
+                            <td colspan="13" class="hr-evaluations-empty-state">
+                                <i class="bi bi-clipboard2-data" aria-hidden="true"></i>
+                                <strong>No hay evaluaciones para mostrar</strong>
+                                <span>Los registros de empleados aparecerán aquí cuando estén disponibles.</span>
+                            </td>
+                        </tr>
+                    </tbody>
                 </table>
             </div>
         </div>
-    </div>
+    </section>
 </div>
 
         </main>
