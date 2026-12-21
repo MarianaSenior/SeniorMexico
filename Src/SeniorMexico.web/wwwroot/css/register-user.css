@@ -1,0 +1,292 @@
+.register-user-page {
+    --register-blue: #205f91;
+    --register-navy: #17365d;
+    --register-ink: #1d2c40;
+    --register-muted: #68798d;
+    width: min(100%, 1120px);
+    margin: 0 auto;
+    padding: clamp(0.25rem, 2vw, 1.5rem);
+}
+
+.register-user-shell {
+    display: grid;
+    grid-template-columns: minmax(17rem, 0.78fr) minmax(0, 1.22fr);
+    overflow: hidden;
+    border: 1px solid rgba(148, 163, 184, 0.22);
+    border-radius: 1.4rem;
+    background: #fff;
+    box-shadow: 0 1.25rem 3.25rem rgba(23, 54, 93, 0.12);
+}
+
+.register-user-intro {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: center;
+    padding: clamp(2rem, 4vw, 3.4rem);
+    background:
+        radial-gradient(circle at 88% 12%, rgba(124, 185, 235, 0.2), transparent 16rem),
+        linear-gradient(145deg, #17365d 0%, #205f91 62%, #2878a8 100%);
+    color: #fff;
+}
+
+.register-user-intro::after {
+    position: absolute;
+    z-index: -1;
+    right: -7rem;
+    bottom: -9rem;
+    width: 21rem;
+    height: 21rem;
+    border: 1px solid rgba(255, 255, 255, 0.13);
+    border-radius: 50%;
+    box-shadow: 0 0 0 1.5rem rgba(255, 255, 255, 0.025), 0 0 0 3rem rgba(255, 255, 255, 0.02);
+    content: "";
+}
+
+.register-user-mark {
+    width: 3.8rem;
+    height: 3.8rem;
+    display: grid;
+    place-items: center;
+    margin-bottom: 1.7rem;
+    border: 1px solid rgba(255, 255, 255, 0.28);
+    border-radius: 1.2rem;
+    background: rgba(255, 255, 255, 0.13);
+    box-shadow: inset 0 1px rgba(255, 255, 255, 0.18);
+    color: #fff;
+    font-size: 1.65rem;
+}
+
+.register-user-eyebrow,
+.register-user-kicker {
+    color: #c9e2f7;
+    font-size: 0.68rem;
+    font-weight: 750;
+    letter-spacing: 0.14em;
+}
+
+.register-user-intro h1 {
+    margin: 0.55rem 0 0.75rem;
+    color: #fff !important;
+    font-size: clamp(1.8rem, 3vw, 2.4rem);
+    font-weight: 750;
+    letter-spacing: -0.04em;
+}
+
+.register-user-intro > p {
+    max-width: 24rem;
+    margin: 0;
+    color: #dcecf9 !important;
+    font-size: 0.95rem;
+    line-height: 1.7;
+}
+
+.register-user-checklist {
+    display: grid;
+    gap: 0.85rem;
+    margin-top: 2rem;
+}
+
+.register-user-checklist span {
+    display: flex;
+    align-items: center;
+    gap: 0.65rem;
+    color: #e8f3fb;
+    font-size: 0.84rem;
+    font-weight: 550;
+}
+
+.register-user-checklist i {
+    color: #91dfbb;
+    font-size: 1.05rem;
+}
+
+.register-user-note {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.6rem;
+    margin-top: 2rem;
+    padding-top: 1.1rem;
+    border-top: 1px solid rgba(255, 255, 255, 0.2);
+    color: #d3e6f5;
+    font-size: 0.78rem;
+    line-height: 1.55;
+}
+
+.register-user-note i {
+    margin-top: 0.1rem;
+    color: #b7dcf6;
+}
+
+.register-user-form-panel {
+    align-self: center;
+    padding: clamp(2rem, 4vw, 3.5rem);
+}
+
+.register-user-form-heading {
+    margin-bottom: 1.6rem;
+}
+
+.register-user-kicker {
+    color: var(--register-blue);
+}
+
+.register-user-form-heading h2 {
+    margin: 0.4rem 0 0.35rem;
+    color: var(--register-ink) !important;
+    font-size: clamp(1.5rem, 2.7vw, 1.9rem);
+    font-weight: 750;
+    letter-spacing: -0.035em;
+}
+
+.register-user-form-heading p {
+    margin: 0;
+    color: var(--register-muted) !important;
+    font-size: 0.88rem;
+}
+
+.register-user-form-panel .form-label {
+    margin-bottom: 0.45rem;
+    color: #34495e;
+    font-size: 0.84rem;
+    font-weight: 650;
+}
+
+.register-user-input {
+    position: relative;
+}
+
+.register-user-input > i {
+    position: absolute;
+    z-index: 1;
+    top: 50%;
+    left: 0.9rem;
+    color: #8092a4;
+    transform: translateY(-50%);
+}
+
+.register-user-input .form-control {
+    min-height: 2.9rem;
+    padding-left: 2.55rem;
+    border: 1px solid #dce5ed !important;
+    border-radius: 0.75rem !important;
+    background: #fbfcfe;
+    box-shadow: none;
+}
+
+.register-user-input .form-control:focus {
+    border-color: #3976a8 !important;
+    background: #fff;
+    box-shadow: 0 0 0 0.2rem rgba(32, 95, 145, 0.13) !important;
+}
+
+.register-user-validation {
+    display: block;
+    min-height: 1.05rem;
+    padding-top: 0.15rem;
+}
+
+.register-user-validation:empty {
+    display: none;
+}
+
+.register-user-actions {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    margin-top: 1.2rem;
+}
+
+.register-user-submit {
+    min-height: 3rem;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.55rem;
+    padding: 0.7rem 1.3rem;
+    border: 0 !important;
+    border-radius: 0.8rem !important;
+    background: linear-gradient(120deg, #205f91, #17365d) !important;
+    box-shadow: 0 0.5rem 1rem rgba(23, 54, 93, 0.18);
+}
+
+.register-user-signin {
+    margin: 0;
+    color: var(--register-muted);
+    font-size: 0.8rem;
+    text-align: right;
+}
+
+.register-user-signin a {
+    color: var(--register-blue);
+    font-weight: 700;
+    text-decoration: none;
+}
+
+.register-user-signin a:hover {
+    color: var(--register-navy);
+    text-decoration: underline;
+}
+
+@media (max-width: 850px) {
+    .register-user-shell {
+        grid-template-columns: minmax(15rem, 0.7fr) minmax(0, 1.3fr);
+    }
+
+    .register-user-intro,
+    .register-user-form-panel {
+        padding: 2rem;
+    }
+}
+
+@media (max-width: 700px) {
+    .register-user-page {
+        padding: 0;
+    }
+
+    .register-user-shell {
+        grid-template-columns: 1fr;
+        border-radius: 1.15rem;
+    }
+
+    .register-user-intro {
+        padding: 1.8rem;
+    }
+
+    .register-user-mark {
+        width: 3.2rem;
+        height: 3.2rem;
+        margin-bottom: 1.1rem;
+        border-radius: 1rem;
+        font-size: 1.4rem;
+    }
+
+    .register-user-checklist {
+        grid-template-columns: 1fr;
+        gap: 0.55rem;
+        margin-top: 1.25rem;
+    }
+
+    .register-user-note {
+        margin-top: 1.2rem;
+    }
+
+    .register-user-form-panel {
+        padding: 1.8rem;
+    }
+}
+
+@media (max-width: 480px) {
+    .register-user-actions {
+        align-items: stretch;
+        flex-direction: column;
+    }
+
+    .register-user-signin {
+        text-align: center;
+    }
+}
