@@ -13,7 +13,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("SeniorMexico.Web")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+f33b408ab1963a73bbe6a18e1024281678bc117e")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+a5b14611d8f2af684168e011283a471fed7fc990")]
 [assembly: System.Reflection.AssemblyProductAttribute("SeniorMexico.Web")]
 [assembly: System.Reflection.AssemblyTitleAttribute("SeniorMexico.Web")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]
