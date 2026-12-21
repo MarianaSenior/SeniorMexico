@@ -12,229 +12,229 @@ build_property.EntryPointFilePath =
 build_property._SupportedPlatformList = Linux,macOS,Windows
 build_property.RootNamespace = SeniorMexico.Web
 build_property.RootNamespace = SeniorMexico.Web
-build_property.ProjectDir = C:\Users\MMora\Desktop\SeniorMexico\Src\SeniorMexico.web\
+build_property.ProjectDir = C:\Users\mgmmo\Desktop\SeniorMexico\Src\SeniorMexico.web\
 build_property.EnableComHosting = 
 build_property.EnableGeneratedComInterfaceComImportInterop = 
 build_property.RazorLangVersion = 9.0
 build_property.SupportLocalizedComponentNames = 
 build_property.GenerateRazorMetadataSourceChecksumAttributes = 
-build_property.MSBuildProjectDirectory = C:\Users\MMora\Desktop\SeniorMexico\Src\SeniorMexico.web
+build_property.MSBuildProjectDirectory = C:\Users\mgmmo\Desktop\SeniorMexico\Src\SeniorMexico.web
 build_property._RazorSourceGeneratorDebug = 
 build_property.EffectiveAnalysisLevelStyle = 9.0
 build_property.EnableCodeStyleSeverity = 
 
-[C:/Users/MMora/Desktop/SeniorMexico/Src/SeniorMexico.web/Areas/Administration/Views/Login.cshtml]
+[C:/Users/mgmmo/Desktop/SeniorMexico/Src/SeniorMexico.web/Areas/Administration/Views/Login.cshtml]
 build_metadata.AdditionalFiles.TargetPath = QXJlYXNcQWRtaW5pc3RyYXRpb25cVmlld3NcTG9naW4uY3NodG1s
 build_metadata.AdditionalFiles.CssScope = 
 
-[C:/Users/MMora/Desktop/SeniorMexico/Src/SeniorMexico.web/Areas/Administration/Views/UsersLogin.cshtml]
+[C:/Users/mgmmo/Desktop/SeniorMexico/Src/SeniorMexico.web/Areas/Administration/Views/UsersLogin.cshtml]
 build_metadata.AdditionalFiles.TargetPath = QXJlYXNcQWRtaW5pc3RyYXRpb25cVmlld3NcVXNlcnNMb2dpbi5jc2h0bWw=
 build_metadata.AdditionalFiles.CssScope = 
 
-[C:/Users/MMora/Desktop/SeniorMexico/Src/SeniorMexico.web/Areas/Administration/Views/Users/AdminLogin.cshtml]
+[C:/Users/mgmmo/Desktop/SeniorMexico/Src/SeniorMexico.web/Areas/Administration/Views/Users/AdminLogin.cshtml]
 build_metadata.AdditionalFiles.TargetPath = QXJlYXNcQWRtaW5pc3RyYXRpb25cVmlld3NcVXNlcnNcQWRtaW5Mb2dpbi5jc2h0bWw=
 build_metadata.AdditionalFiles.CssScope = 
 
-[C:/Users/MMora/Desktop/SeniorMexico/Src/SeniorMexico.web/Areas/Administration/Views/Users/RegistrarUsuario.cshtml]
+[C:/Users/mgmmo/Desktop/SeniorMexico/Src/SeniorMexico.web/Areas/Administration/Views/Users/RegistrarUsuario.cshtml]
 build_metadata.AdditionalFiles.TargetPath = QXJlYXNcQWRtaW5pc3RyYXRpb25cVmlld3NcVXNlcnNcUmVnaXN0cmFyVXN1YXJpby5jc2h0bWw=
 build_metadata.AdditionalFiles.CssScope = 
 
-[C:/Users/MMora/Desktop/SeniorMexico/Src/SeniorMexico.web/Areas/FaiTracker/Views/AgregarNReporte.cshtml]
+[C:/Users/mgmmo/Desktop/SeniorMexico/Src/SeniorMexico.web/Areas/FaiTracker/Views/AgregarNReporte.cshtml]
 build_metadata.AdditionalFiles.TargetPath = QXJlYXNcRmFpVHJhY2tlclxWaWV3c1xBZ3JlZ2FyTlJlcG9ydGUuY3NodG1s
 build_metadata.AdditionalFiles.CssScope = 
 
-[C:/Users/MMora/Desktop/SeniorMexico/Src/SeniorMexico.web/Areas/FaiTracker/Views/FaiTracker.cshtml]
+[C:/Users/mgmmo/Desktop/SeniorMexico/Src/SeniorMexico.web/Areas/FaiTracker/Views/FaiTracker.cshtml]
 build_metadata.AdditionalFiles.TargetPath = QXJlYXNcRmFpVHJhY2tlclxWaWV3c1xGYWlUcmFja2VyLmNzaHRtbA==
 build_metadata.AdditionalFiles.CssScope = 
 
-[C:/Users/MMora/Desktop/SeniorMexico/Src/SeniorMexico.web/Areas/FaiTracker/Views/VerReportes.cshtml]
+[C:/Users/mgmmo/Desktop/SeniorMexico/Src/SeniorMexico.web/Areas/FaiTracker/Views/VerReportes.cshtml]
 build_metadata.AdditionalFiles.TargetPath = QXJlYXNcRmFpVHJhY2tlclxWaWV3c1xWZXJSZXBvcnRlcy5jc2h0bWw=
 build_metadata.AdditionalFiles.CssScope = 
 
-[C:/Users/MMora/Desktop/SeniorMexico/Src/SeniorMexico.web/Areas/FaiTracker/Views/VerResumen.cshtml]
+[C:/Users/mgmmo/Desktop/SeniorMexico/Src/SeniorMexico.web/Areas/FaiTracker/Views/VerResumen.cshtml]
 build_metadata.AdditionalFiles.TargetPath = QXJlYXNcRmFpVHJhY2tlclxWaWV3c1xWZXJSZXN1bWVuLmNzaHRtbA==
 build_metadata.AdditionalFiles.CssScope = 
 
-[C:/Users/MMora/Desktop/SeniorMexico/Src/SeniorMexico.web/Areas/FaiTracker/Views/vistaVerreportes.cshtml]
+[C:/Users/mgmmo/Desktop/SeniorMexico/Src/SeniorMexico.web/Areas/FaiTracker/Views/vistaVerreportes.cshtml]
 build_metadata.AdditionalFiles.TargetPath = QXJlYXNcRmFpVHJhY2tlclxWaWV3c1x2aXN0YVZlcnJlcG9ydGVzLmNzaHRtbA==
 build_metadata.AdditionalFiles.CssScope = 
 
-[C:/Users/MMora/Desktop/SeniorMexico/Src/SeniorMexico.web/Areas/HumanResources/Views/EvaluacionModAdm.cshtml]
+[C:/Users/mgmmo/Desktop/SeniorMexico/Src/SeniorMexico.web/Areas/HumanResources/Views/EvaluacionModAdm.cshtml]
 build_metadata.AdditionalFiles.TargetPath = QXJlYXNcSHVtYW5SZXNvdXJjZXNcVmlld3NcRXZhbHVhY2lvbk1vZEFkbS5jc2h0bWw=
 build_metadata.AdditionalFiles.CssScope = 
 
-[C:/Users/MMora/Desktop/SeniorMexico/Src/SeniorMexico.web/Areas/HumanResources/Views/Evaluations/Admin.cshtml]
+[C:/Users/mgmmo/Desktop/SeniorMexico/Src/SeniorMexico.web/Areas/HumanResources/Views/Evaluations/Admin.cshtml]
 build_metadata.AdditionalFiles.TargetPath = QXJlYXNcSHVtYW5SZXNvdXJjZXNcVmlld3NcRXZhbHVhdGlvbnNcQWRtaW4uY3NodG1s
 build_metadata.AdditionalFiles.CssScope = 
 
-[C:/Users/MMora/Desktop/SeniorMexico/Src/SeniorMexico.web/Areas/HumanResources/Views/Evaluations/Index.cshtml]
+[C:/Users/mgmmo/Desktop/SeniorMexico/Src/SeniorMexico.web/Areas/HumanResources/Views/Evaluations/Index.cshtml]
 build_metadata.AdditionalFiles.TargetPath = QXJlYXNcSHVtYW5SZXNvdXJjZXNcVmlld3NcRXZhbHVhdGlvbnNcSW5kZXguY3NodG1s
 build_metadata.AdditionalFiles.CssScope = 
 
-[C:/Users/MMora/Desktop/SeniorMexico/Src/SeniorMexico.web/Areas/HumanResources/Views/Evaluations/Review.cshtml]
+[C:/Users/mgmmo/Desktop/SeniorMexico/Src/SeniorMexico.web/Areas/HumanResources/Views/Evaluations/Review.cshtml]
 build_metadata.AdditionalFiles.TargetPath = QXJlYXNcSHVtYW5SZXNvdXJjZXNcVmlld3NcRXZhbHVhdGlvbnNcUmV2aWV3LmNzaHRtbA==
 build_metadata.AdditionalFiles.CssScope = 
 
-[C:/Users/MMora/Desktop/SeniorMexico/Src/SeniorMexico.web/Areas/HumanResources/Views/Evaluations/_ViewStart.cshtml]
+[C:/Users/mgmmo/Desktop/SeniorMexico/Src/SeniorMexico.web/Areas/HumanResources/Views/Evaluations/_ViewStart.cshtml]
 build_metadata.AdditionalFiles.TargetPath = QXJlYXNcSHVtYW5SZXNvdXJjZXNcVmlld3NcRXZhbHVhdGlvbnNcX1ZpZXdTdGFydC5jc2h0bWw=
 build_metadata.AdditionalFiles.CssScope = 
 
-[C:/Users/MMora/Desktop/SeniorMexico/Src/SeniorMexico.web/Areas/HumanResources/Views/HRAdmiVista.cshtml]
+[C:/Users/mgmmo/Desktop/SeniorMexico/Src/SeniorMexico.web/Areas/HumanResources/Views/HRAdmiVista.cshtml]
 build_metadata.AdditionalFiles.TargetPath = QXJlYXNcSHVtYW5SZXNvdXJjZXNcVmlld3NcSFJBZG1pVmlzdGEuY3NodG1s
 build_metadata.AdditionalFiles.CssScope = 
 
-[C:/Users/MMora/Desktop/SeniorMexico/Src/SeniorMexico.web/Areas/HumanResources/Views/HREvaluaciones.cshtml]
+[C:/Users/mgmmo/Desktop/SeniorMexico/Src/SeniorMexico.web/Areas/HumanResources/Views/HREvaluaciones.cshtml]
 build_metadata.AdditionalFiles.TargetPath = QXJlYXNcSHVtYW5SZXNvdXJjZXNcVmlld3NcSFJFdmFsdWFjaW9uZXMuY3NodG1s
 build_metadata.AdditionalFiles.CssScope = 
 
-[C:/Users/MMora/Desktop/SeniorMexico/Src/SeniorMexico.web/Areas/HumanResources/Views/_ViewImports.cshtml]
+[C:/Users/mgmmo/Desktop/SeniorMexico/Src/SeniorMexico.web/Areas/HumanResources/Views/_ViewImports.cshtml]
 build_metadata.AdditionalFiles.TargetPath = QXJlYXNcSHVtYW5SZXNvdXJjZXNcVmlld3NcX1ZpZXdJbXBvcnRzLmNzaHRtbA==
 build_metadata.AdditionalFiles.CssScope = 
 
-[C:/Users/MMora/Desktop/SeniorMexico/Src/SeniorMexico.web/Areas/HumanResources/Views/_ViewStart.cshtml]
+[C:/Users/mgmmo/Desktop/SeniorMexico/Src/SeniorMexico.web/Areas/HumanResources/Views/_ViewStart.cshtml]
 build_metadata.AdditionalFiles.TargetPath = QXJlYXNcSHVtYW5SZXNvdXJjZXNcVmlld3NcX1ZpZXdTdGFydC5jc2h0bWw=
 build_metadata.AdditionalFiles.CssScope = 
 
-[C:/Users/MMora/Desktop/SeniorMexico/Src/SeniorMexico.web/Areas/Inventory/Views/AppMRO.cshtml]
+[C:/Users/mgmmo/Desktop/SeniorMexico/Src/SeniorMexico.web/Areas/Inventory/Views/AppMRO.cshtml]
 build_metadata.AdditionalFiles.TargetPath = QXJlYXNcSW52ZW50b3J5XFZpZXdzXEFwcE1STy5jc2h0bWw=
 build_metadata.AdditionalFiles.CssScope = 
 
-[C:/Users/MMora/Desktop/SeniorMexico/Src/SeniorMexico.web/Areas/Inventory/Views/Materials/Entries.cshtml]
+[C:/Users/mgmmo/Desktop/SeniorMexico/Src/SeniorMexico.web/Areas/Inventory/Views/Materials/Entries.cshtml]
 build_metadata.AdditionalFiles.TargetPath = QXJlYXNcSW52ZW50b3J5XFZpZXdzXE1hdGVyaWFsc1xFbnRyaWVzLmNzaHRtbA==
 build_metadata.AdditionalFiles.CssScope = 
 
-[C:/Users/MMora/Desktop/SeniorMexico/Src/SeniorMexico.web/Areas/Inventory/Views/Materials/Exits.cshtml]
+[C:/Users/mgmmo/Desktop/SeniorMexico/Src/SeniorMexico.web/Areas/Inventory/Views/Materials/Exits.cshtml]
 build_metadata.AdditionalFiles.TargetPath = QXJlYXNcSW52ZW50b3J5XFZpZXdzXE1hdGVyaWFsc1xFeGl0cy5jc2h0bWw=
 build_metadata.AdditionalFiles.CssScope = 
 
-[C:/Users/MMora/Desktop/SeniorMexico/Src/SeniorMexico.web/Areas/Inventory/Views/Materials/_ViewStart.cshtml]
+[C:/Users/mgmmo/Desktop/SeniorMexico/Src/SeniorMexico.web/Areas/Inventory/Views/Materials/_ViewStart.cshtml]
 build_metadata.AdditionalFiles.TargetPath = QXJlYXNcSW52ZW50b3J5XFZpZXdzXE1hdGVyaWFsc1xfVmlld1N0YXJ0LmNzaHRtbA==
 build_metadata.AdditionalFiles.CssScope = 
 
-[C:/Users/MMora/Desktop/SeniorMexico/Src/SeniorMexico.web/Areas/Maintenance/Views/Equipment/ELAddnewEqui.cshtml]
+[C:/Users/mgmmo/Desktop/SeniorMexico/Src/SeniorMexico.web/Areas/Maintenance/Views/Equipment/ELAddnewEqui.cshtml]
 build_metadata.AdditionalFiles.TargetPath = QXJlYXNcTWFpbnRlbmFuY2VcVmlld3NcRXF1aXBtZW50XEVMQWRkbmV3RXF1aS5jc2h0bWw=
 build_metadata.AdditionalFiles.CssScope = 
 
-[C:/Users/MMora/Desktop/SeniorMexico/Src/SeniorMexico.web/Areas/Maintenance/Views/Equipment/Equipoments.cshtml]
+[C:/Users/mgmmo/Desktop/SeniorMexico/Src/SeniorMexico.web/Areas/Maintenance/Views/Equipment/Equipoments.cshtml]
 build_metadata.AdditionalFiles.TargetPath = QXJlYXNcTWFpbnRlbmFuY2VcVmlld3NcRXF1aXBtZW50XEVxdWlwb21lbnRzLmNzaHRtbA==
 build_metadata.AdditionalFiles.CssScope = 
 
-[C:/Users/MMora/Desktop/SeniorMexico/Src/SeniorMexico.web/Areas/Maintenance/Views/Equipment/ExportPending.cshtml]
+[C:/Users/mgmmo/Desktop/SeniorMexico/Src/SeniorMexico.web/Areas/Maintenance/Views/Equipment/ExportPending.cshtml]
 build_metadata.AdditionalFiles.TargetPath = QXJlYXNcTWFpbnRlbmFuY2VcVmlld3NcRXF1aXBtZW50XEV4cG9ydFBlbmRpbmcuY3NodG1s
 build_metadata.AdditionalFiles.CssScope = 
 
-[C:/Users/MMora/Desktop/SeniorMexico/Src/SeniorMexico.web/Areas/Maintenance/Views/Qr/QRgener.cshtml]
+[C:/Users/mgmmo/Desktop/SeniorMexico/Src/SeniorMexico.web/Areas/Maintenance/Views/Qr/QRgener.cshtml]
 build_metadata.AdditionalFiles.TargetPath = QXJlYXNcTWFpbnRlbmFuY2VcVmlld3NcUXJcUVJnZW5lci5jc2h0bWw=
 build_metadata.AdditionalFiles.CssScope = 
 
-[C:/Users/MMora/Desktop/SeniorMexico/Src/SeniorMexico.web/Areas/Maintenance/Views/Qr/QRS.cshtml]
+[C:/Users/mgmmo/Desktop/SeniorMexico/Src/SeniorMexico.web/Areas/Maintenance/Views/Qr/QRS.cshtml]
 build_metadata.AdditionalFiles.TargetPath = QXJlYXNcTWFpbnRlbmFuY2VcVmlld3NcUXJcUVJTLmNzaHRtbA==
 build_metadata.AdditionalFiles.CssScope = 
 
-[C:/Users/MMora/Desktop/SeniorMexico/Src/SeniorMexico.web/Areas/Maintenance/Views/Technicians/GestiondeTecnicos.cshtml]
+[C:/Users/mgmmo/Desktop/SeniorMexico/Src/SeniorMexico.web/Areas/Maintenance/Views/Technicians/GestiondeTecnicos.cshtml]
 build_metadata.AdditionalFiles.TargetPath = QXJlYXNcTWFpbnRlbmFuY2VcVmlld3NcVGVjaG5pY2lhbnNcR2VzdGlvbmRlVGVjbmljb3MuY3NodG1s
 build_metadata.AdditionalFiles.CssScope = 
 
-[C:/Users/MMora/Desktop/SeniorMexico/Src/SeniorMexico.web/Areas/Maintenance/Views/Technicians/HRAgregarTecnico.cshtml]
+[C:/Users/mgmmo/Desktop/SeniorMexico/Src/SeniorMexico.web/Areas/Maintenance/Views/Technicians/HRAgregarTecnico.cshtml]
 build_metadata.AdditionalFiles.TargetPath = QXJlYXNcTWFpbnRlbmFuY2VcVmlld3NcVGVjaG5pY2lhbnNcSFJBZ3JlZ2FyVGVjbmljby5jc2h0bWw=
 build_metadata.AdditionalFiles.CssScope = 
 
-[C:/Users/MMora/Desktop/SeniorMexico/Src/SeniorMexico.web/Areas/Maintenance/Views/Tickets/PACrearTicket.cshtml]
+[C:/Users/mgmmo/Desktop/SeniorMexico/Src/SeniorMexico.web/Areas/Maintenance/Views/Tickets/PACrearTicket.cshtml]
 build_metadata.AdditionalFiles.TargetPath = QXJlYXNcTWFpbnRlbmFuY2VcVmlld3NcVGlja2V0c1xQQUNyZWFyVGlja2V0LmNzaHRtbA==
 build_metadata.AdditionalFiles.CssScope = 
 
-[C:/Users/MMora/Desktop/SeniorMexico/Src/SeniorMexico.web/Areas/Maintenance/Views/Tickets/PendingAssignments.cshtml]
+[C:/Users/mgmmo/Desktop/SeniorMexico/Src/SeniorMexico.web/Areas/Maintenance/Views/Tickets/PendingAssignments.cshtml]
 build_metadata.AdditionalFiles.TargetPath = QXJlYXNcTWFpbnRlbmFuY2VcVmlld3NcVGlja2V0c1xQZW5kaW5nQXNzaWdubWVudHMuY3NodG1s
 build_metadata.AdditionalFiles.CssScope = 
 
-[C:/Users/MMora/Desktop/SeniorMexico/Src/SeniorMexico.web/Areas/Maintenance/Views/Tickets/TallerView.cshtml]
+[C:/Users/mgmmo/Desktop/SeniorMexico/Src/SeniorMexico.web/Areas/Maintenance/Views/Tickets/TallerView.cshtml]
 build_metadata.AdditionalFiles.TargetPath = QXJlYXNcTWFpbnRlbmFuY2VcVmlld3NcVGlja2V0c1xUYWxsZXJWaWV3LmNzaHRtbA==
 build_metadata.AdditionalFiles.CssScope = 
 
-[C:/Users/MMora/Desktop/SeniorMexico/Src/SeniorMexico.web/Areas/Maintenance/Views/Tickets/Tickets.cshtml]
+[C:/Users/mgmmo/Desktop/SeniorMexico/Src/SeniorMexico.web/Areas/Maintenance/Views/Tickets/Tickets.cshtml]
 build_metadata.AdditionalFiles.TargetPath = QXJlYXNcTWFpbnRlbmFuY2VcVmlld3NcVGlja2V0c1xUaWNrZXRzLmNzaHRtbA==
 build_metadata.AdditionalFiles.CssScope = 
 
-[C:/Users/MMora/Desktop/SeniorMexico/Src/SeniorMexico.web/Areas/Maintenance/Views/Tickets/TicketsCerrEqui.cshtml]
+[C:/Users/mgmmo/Desktop/SeniorMexico/Src/SeniorMexico.web/Areas/Maintenance/Views/Tickets/TicketsCerrEqui.cshtml]
 build_metadata.AdditionalFiles.TargetPath = QXJlYXNcTWFpbnRlbmFuY2VcVmlld3NcVGlja2V0c1xUaWNrZXRzQ2VyckVxdWkuY3NodG1s
 build_metadata.AdditionalFiles.CssScope = 
 
-[C:/Users/MMora/Desktop/SeniorMexico/Src/SeniorMexico.web/Areas/Maintenance/Views/WorkOrders/GeneOrdenTP.cshtml]
+[C:/Users/mgmmo/Desktop/SeniorMexico/Src/SeniorMexico.web/Areas/Maintenance/Views/WorkOrders/GeneOrdenTP.cshtml]
 build_metadata.AdditionalFiles.TargetPath = QXJlYXNcTWFpbnRlbmFuY2VcVmlld3NcV29ya09yZGVyc1xHZW5lT3JkZW5UUC5jc2h0bWw=
 build_metadata.AdditionalFiles.CssScope = 
 
-[C:/Users/MMora/Desktop/SeniorMexico/Src/SeniorMexico.web/Areas/Operations/Views/Ducts/Index.cshtml]
+[C:/Users/mgmmo/Desktop/SeniorMexico/Src/SeniorMexico.web/Areas/Operations/Views/Ducts/Index.cshtml]
 build_metadata.AdditionalFiles.TargetPath = QXJlYXNcT3BlcmF0aW9uc1xWaWV3c1xEdWN0c1xJbmRleC5jc2h0bWw=
 build_metadata.AdditionalFiles.CssScope = 
 
-[C:/Users/MMora/Desktop/SeniorMexico/Src/SeniorMexico.web/Areas/Operations/Views/Ducts/_ViewStart.cshtml]
+[C:/Users/mgmmo/Desktop/SeniorMexico/Src/SeniorMexico.web/Areas/Operations/Views/Ducts/_ViewStart.cshtml]
 build_metadata.AdditionalFiles.TargetPath = QXJlYXNcT3BlcmF0aW9uc1xWaWV3c1xEdWN0c1xfVmlld1N0YXJ0LmNzaHRtbA==
 build_metadata.AdditionalFiles.CssScope = 
 
-[C:/Users/MMora/Desktop/SeniorMexico/Src/SeniorMexico.web/Areas/Operations/Views/Labels/Index.cshtml]
+[C:/Users/mgmmo/Desktop/SeniorMexico/Src/SeniorMexico.web/Areas/Operations/Views/Labels/Index.cshtml]
 build_metadata.AdditionalFiles.TargetPath = QXJlYXNcT3BlcmF0aW9uc1xWaWV3c1xMYWJlbHNcSW5kZXguY3NodG1s
 build_metadata.AdditionalFiles.CssScope = 
 
-[C:/Users/MMora/Desktop/SeniorMexico/Src/SeniorMexico.web/Areas/Operations/Views/Labels/_ViewStart.cshtml]
+[C:/Users/mgmmo/Desktop/SeniorMexico/Src/SeniorMexico.web/Areas/Operations/Views/Labels/_ViewStart.cshtml]
 build_metadata.AdditionalFiles.TargetPath = QXJlYXNcT3BlcmF0aW9uc1xWaWV3c1xMYWJlbHNcX1ZpZXdTdGFydC5jc2h0bWw=
 build_metadata.AdditionalFiles.CssScope = 
 
-[C:/Users/MMora/Desktop/SeniorMexico/Src/SeniorMexico.web/Areas/Operations/Views/Operations.cshtml]
+[C:/Users/mgmmo/Desktop/SeniorMexico/Src/SeniorMexico.web/Areas/Operations/Views/Operations.cshtml]
 build_metadata.AdditionalFiles.TargetPath = QXJlYXNcT3BlcmF0aW9uc1xWaWV3c1xPcGVyYXRpb25zLmNzaHRtbA==
 build_metadata.AdditionalFiles.CssScope = 
 
-[C:/Users/MMora/Desktop/SeniorMexico/Src/SeniorMexico.web/Areas/Operations/Views/_ViewStart.cshtml]
+[C:/Users/mgmmo/Desktop/SeniorMexico/Src/SeniorMexico.web/Areas/Operations/Views/_ViewStart.cshtml]
 build_metadata.AdditionalFiles.TargetPath = QXJlYXNcT3BlcmF0aW9uc1xWaWV3c1xfVmlld1N0YXJ0LmNzaHRtbA==
 build_metadata.AdditionalFiles.CssScope = 
 
-[C:/Users/MMora/Desktop/SeniorMexico/Src/SeniorMexico.web/Areas/OvertimeTaxi/Views/Approbals.cshtml]
+[C:/Users/mgmmo/Desktop/SeniorMexico/Src/SeniorMexico.web/Areas/OvertimeTaxi/Views/Approbals.cshtml]
 build_metadata.AdditionalFiles.TargetPath = QXJlYXNcT3ZlcnRpbWVUYXhpXFZpZXdzXEFwcHJvYmFscy5jc2h0bWw=
 build_metadata.AdditionalFiles.CssScope = 
 
-[C:/Users/MMora/Desktop/SeniorMexico/Src/SeniorMexico.web/Areas/OvertimeTaxi/Views/DetallesSolHEAERO.cshtml]
+[C:/Users/mgmmo/Desktop/SeniorMexico/Src/SeniorMexico.web/Areas/OvertimeTaxi/Views/DetallesSolHEAERO.cshtml]
 build_metadata.AdditionalFiles.TargetPath = QXJlYXNcT3ZlcnRpbWVUYXhpXFZpZXdzXERldGFsbGVzU29sSEVBRVJPLmNzaHRtbA==
 build_metadata.AdditionalFiles.CssScope = 
 
-[C:/Users/MMora/Desktop/SeniorMexico/Src/SeniorMexico.web/Areas/OvertimeTaxi/Views/DetallesSolHECNC.cshtml]
+[C:/Users/mgmmo/Desktop/SeniorMexico/Src/SeniorMexico.web/Areas/OvertimeTaxi/Views/DetallesSolHECNC.cshtml]
 build_metadata.AdditionalFiles.TargetPath = QXJlYXNcT3ZlcnRpbWVUYXhpXFZpZXdzXERldGFsbGVzU29sSEVDTkMuY3NodG1s
 build_metadata.AdditionalFiles.CssScope = 
 
-[C:/Users/MMora/Desktop/SeniorMexico/Src/SeniorMexico.web/Areas/OvertimeTaxi/Views/DetallesSolINSULACION.cshtml]
+[C:/Users/mgmmo/Desktop/SeniorMexico/Src/SeniorMexico.web/Areas/OvertimeTaxi/Views/DetallesSolINSULACION.cshtml]
 build_metadata.AdditionalFiles.TargetPath = QXJlYXNcT3ZlcnRpbWVUYXhpXFZpZXdzXERldGFsbGVzU29sSU5TVUxBQ0lPTi5jc2h0bWw=
 build_metadata.AdditionalFiles.CssScope = 
 
-[C:/Users/MMora/Desktop/SeniorMexico/Src/SeniorMexico.web/Areas/OvertimeTaxi/Views/NuevaSolicitud.cshtml]
+[C:/Users/mgmmo/Desktop/SeniorMexico/Src/SeniorMexico.web/Areas/OvertimeTaxi/Views/NuevaSolicitud.cshtml]
 build_metadata.AdditionalFiles.TargetPath = QXJlYXNcT3ZlcnRpbWVUYXhpXFZpZXdzXE51ZXZhU29saWNpdHVkLmNzaHRtbA==
 build_metadata.AdditionalFiles.CssScope = 
 
-[C:/Users/MMora/Desktop/SeniorMexico/Src/SeniorMexico.web/Views/Account/Login.cshtml]
+[C:/Users/mgmmo/Desktop/SeniorMexico/Src/SeniorMexico.web/Views/Account/Login.cshtml]
 build_metadata.AdditionalFiles.TargetPath = Vmlld3NcQWNjb3VudFxMb2dpbi5jc2h0bWw=
 build_metadata.AdditionalFiles.CssScope = 
 
-[C:/Users/MMora/Desktop/SeniorMexico/Src/SeniorMexico.web/Views/Account/UserLogin.cshtml]
+[C:/Users/mgmmo/Desktop/SeniorMexico/Src/SeniorMexico.web/Views/Account/UserLogin.cshtml]
 build_metadata.AdditionalFiles.TargetPath = Vmlld3NcQWNjb3VudFxVc2VyTG9naW4uY3NodG1s
 build_metadata.AdditionalFiles.CssScope = 
 
-[C:/Users/MMora/Desktop/SeniorMexico/Src/SeniorMexico.web/Views/Home/Error.cshtml]
+[C:/Users/mgmmo/Desktop/SeniorMexico/Src/SeniorMexico.web/Views/Home/Error.cshtml]
 build_metadata.AdditionalFiles.TargetPath = Vmlld3NcSG9tZVxFcnJvci5jc2h0bWw=
 build_metadata.AdditionalFiles.CssScope = 
 
-[C:/Users/MMora/Desktop/SeniorMexico/Src/SeniorMexico.web/Views/Home/index.cshtml]
+[C:/Users/mgmmo/Desktop/SeniorMexico/Src/SeniorMexico.web/Views/Home/index.cshtml]
 build_metadata.AdditionalFiles.TargetPath = Vmlld3NcSG9tZVxpbmRleC5jc2h0bWw=
 build_metadata.AdditionalFiles.CssScope = 
 
-[C:/Users/MMora/Desktop/SeniorMexico/Src/SeniorMexico.web/Views/Shared/_Layout.cshtml]
+[C:/Users/mgmmo/Desktop/SeniorMexico/Src/SeniorMexico.web/Views/Shared/_Layout.cshtml]
 build_metadata.AdditionalFiles.TargetPath = Vmlld3NcU2hhcmVkXF9MYXlvdXQuY3NodG1s
 build_metadata.AdditionalFiles.CssScope = 
 
-[C:/Users/MMora/Desktop/SeniorMexico/Src/SeniorMexico.web/Views/Shared/_ViewStart.cshtml]
+[C:/Users/mgmmo/Desktop/SeniorMexico/Src/SeniorMexico.web/Views/Shared/_ViewStart.cshtml]
 build_metadata.AdditionalFiles.TargetPath = Vmlld3NcU2hhcmVkXF9WaWV3U3RhcnQuY3NodG1s
 build_metadata.AdditionalFiles.CssScope = 
 
-[C:/Users/MMora/Desktop/SeniorMexico/Src/SeniorMexico.web/Views/_ViewImports.cshtml]
+[C:/Users/mgmmo/Desktop/SeniorMexico/Src/SeniorMexico.web/Views/_ViewImports.cshtml]
 build_metadata.AdditionalFiles.TargetPath = Vmlld3NcX1ZpZXdJbXBvcnRzLmNzaHRtbA==
 build_metadata.AdditionalFiles.CssScope = 
 
-[C:/Users/MMora/Desktop/SeniorMexico/Src/SeniorMexico.web/Views/_ViewStart.cshtml]
+[C:/Users/mgmmo/Desktop/SeniorMexico/Src/SeniorMexico.web/Views/_ViewStart.cshtml]
 build_metadata.AdditionalFiles.TargetPath = Vmlld3NcX1ZpZXdTdGFydC5jc2h0bWw=
 build_metadata.AdditionalFiles.CssScope = 
