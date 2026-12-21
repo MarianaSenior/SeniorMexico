@@ -1,0 +1,275 @@
+.mro-module {
+    background:
+        radial-gradient(ellipse at 8% 0%, rgba(32, 95, 145, 0.12), transparent 34rem),
+        #f3f6fb !important;
+}
+
+.mro-page {
+    width: min(100%, 1600px);
+    margin: 0 auto;
+    padding: clamp(1.25rem, 3vw, 2.75rem) 0 3rem;
+}
+
+.mro-hero {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 2rem;
+    padding: clamp(1.5rem, 4vw, 3rem);
+    margin-bottom: 1.5rem;
+    overflow: hidden;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 1.5rem;
+    background:
+        radial-gradient(circle at 85% 0%, rgba(97, 145, 197, 0.25), transparent 22rem),
+        linear-gradient(120deg, #17365d 0%, #205f91 100%);
+    box-shadow: 0 1.25rem 2.5rem rgba(23, 54, 93, 0.16);
+    color: #fff;
+}
+
+.mro-kicker,
+.mro-eyebrow {
+    display: block;
+    color: #e4f2ff;
+    font-size: 0.72rem;
+    font-weight: 750;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+}
+
+.mro-hero h1 {
+    margin: 0.35rem 0 0.45rem;
+    color: #fff !important;
+    font-size: clamp(2rem, 4vw, 3rem);
+    letter-spacing: -0.045em;
+}
+
+.mro-hero p {
+    margin: 0;
+    color: rgba(255, 255, 255, 0.78);
+}
+
+.mro-hero-actions {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    flex-wrap: wrap;
+}
+
+.mro-user,
+.mro-back-button {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.55rem;
+    min-height: 2.75rem;
+    padding: 0.65rem 1rem;
+    border: 1px solid rgba(255, 255, 255, 0.24);
+    border-radius: 0.8rem;
+    color: #fff !important;
+    background: rgba(255, 255, 255, 0.09);
+    font-weight: 650;
+    text-decoration: none;
+}
+
+.mro-back-button:hover {
+    border-color: rgba(255, 255, 255, 0.55);
+    background: rgba(255, 255, 255, 0.18);
+}
+
+.mro-panel,
+.mro-table-section {
+    padding: clamp(1.15rem, 2.5vw, 1.75rem);
+    border: 1px solid #e1e8f1;
+    border-radius: 1.25rem;
+    background: #fff;
+    box-shadow: 0 0.65rem 1.8rem rgba(30, 55, 90, 0.07);
+}
+
+.mro-section-heading,
+.mro-table-heading {
+    display: flex;
+    align-items: end;
+    justify-content: space-between;
+    gap: 1rem;
+    margin-bottom: 1.2rem;
+}
+
+.mro-eyebrow {
+    color: #1c5b91;
+}
+
+.mro-section-heading h2,
+.mro-table-heading h2 {
+    margin: 0.25rem 0 0;
+    color: #20344d;
+    font-size: 1.3rem;
+}
+
+.mro-section-heading p {
+    margin: 0;
+    color: #5e6d80;
+    font-size: 0.92rem;
+}
+
+.mro-action-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 0.65rem;
+    padding-bottom: 1.4rem;
+    border-bottom: 1px solid #e8edf4;
+}
+
+.mro-action-grid .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 3rem;
+    padding: 0.7rem 0.8rem;
+    white-space: normal;
+    text-align: center;
+}
+
+.mro-action-grid .btn-primary {
+    border-color: #205f91 !important;
+    background: linear-gradient(120deg, #17365d 0%, #205f91 100%) !important;
+    box-shadow: none;
+}
+
+.mro-action-grid .btn-primary:hover {
+    border-color: #17365d !important;
+    background: #17365d !important;
+}
+
+.mro-action-grid .btn-warning {
+    border-color: #f0c66c !important;
+    background: #fff4d8 !important;
+    color: #664a0b !important;
+}
+
+.mro-action-grid .btn-info {
+    border-color: #dceaf7 !important;
+    background: #dceaf7 !important;
+    color: #1c5b91 !important;
+}
+
+.mro-action-grid .btn-outline-primary,
+.mro-action-grid .btn-outline-danger,
+.mro-action-grid .btn-outline-secondary {
+    border-color: #d7e2ee !important;
+    background: #f7faff !important;
+    color: #354b66 !important;
+}
+
+.mro-action-grid .btn-outline-primary:hover,
+.mro-action-grid .btn-outline-danger:hover,
+.mro-action-grid .btn-outline-secondary:hover {
+    border-color: #a9c5df !important;
+    background: #edf4fb !important;
+    color: #1c5b91 !important;
+}
+
+.mro-filter-heading {
+    display: flex;
+    align-items: center;
+    gap: 0.55rem;
+    margin: 1.2rem 0 0.8rem;
+    color: #1c5b91;
+}
+
+.mro-filter-heading h3 {
+    margin: 0;
+    color: #354b66;
+    font-size: 0.98rem;
+}
+
+.mro-filter-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 0.85rem;
+}
+
+.mro-filter-grid label {
+    display: grid;
+    gap: 0.35rem;
+    color: #40536b;
+    font-size: 0.82rem;
+    font-weight: 650;
+}
+
+.mro-filter-grid .form-control {
+    min-width: 0;
+    min-height: 2.8rem;
+    border-color: #d5dced !important;
+    border-radius: 0.75rem !important;
+    background: #fbfcff;
+}
+
+.mro-table-section {
+    margin-top: 1.5rem;
+}
+
+.mro-table-heading {
+    align-items: center;
+    margin-bottom: 1rem;
+}
+
+.mro-table-wrap {
+    border: 1px solid #e1e8f1;
+    border-radius: 0.95rem;
+    box-shadow: none;
+}
+
+.mro-table-wrap .table {
+    min-width: 1180px;
+}
+
+.mro-table-wrap thead th {
+    padding: 0.95rem 0.85rem;
+    border-bottom: 1px solid #dfe7f0 !important;
+    background: #edf3fa !important;
+    color: #354b66 !important;
+    font-size: 0.72rem;
+    letter-spacing: 0.045em;
+    white-space: nowrap;
+}
+
+.mro-empty-state {
+    padding: 3.5rem 1rem !important;
+    color: #64748b;
+    text-align: center;
+}
+
+.mro-empty-state i {
+    display: block;
+    margin-bottom: 0.65rem;
+    color: #5d8db9;
+    font-size: 2rem;
+}
+
+@media (max-width: 900px) {
+    .mro-action-grid,
+    .mro-filter-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .mro-hero {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+}
+
+@media (max-width: 560px) {
+    .mro-action-grid,
+    .mro-filter-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .mro-section-heading {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .mro-hero-actions {
+        width: 100%;
+    }
+}

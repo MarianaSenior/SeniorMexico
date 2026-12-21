@@ -1,0 +1,306 @@
+body.fai-module {
+    background: #f3f6fb !important;
+}
+
+.fai-page {
+    width: 100%;
+    max-width: 1440px;
+    min-width: 0;
+    margin: 0 auto;
+    padding: 1.5rem clamp(1rem, 3vw, 2.5rem) 2.5rem;
+}
+
+.fai-page-hero {
+    position: relative;
+    overflow: hidden;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 1.5rem;
+    margin-bottom: 1.5rem;
+    padding: clamp(1.5rem, 4vw, 2.5rem);
+    border-radius: 1.25rem;
+    color: #fff;
+    background: linear-gradient(120deg, #17365d 0%, #205f91 100%);
+    box-shadow: 0 1rem 2.5rem rgba(23, 54, 93, .16);
+}
+
+.fai-page-hero::after {
+    position: absolute;
+    top: -8rem;
+    right: -3rem;
+    width: 22rem;
+    height: 22rem;
+    border: 1px solid rgba(255, 255, 255, .16);
+    border-radius: 50%;
+    box-shadow: 0 0 0 2.5rem rgba(255, 255, 255, .04), 0 0 0 5rem rgba(255, 255, 255, .03);
+    content: "";
+    pointer-events: none;
+}
+
+.fai-page-hero-content {
+    position: relative;
+    z-index: 1;
+}
+
+.fai-page-kicker {
+    display: block;
+    margin-bottom: .55rem;
+    color: #e4f2ff !important;
+    font-size: .75rem;
+    font-weight: 700;
+    letter-spacing: .12em;
+    text-transform: uppercase;
+}
+
+.fai-page-hero h1,
+.fai-page-hero h2 {
+    color: #fff !important;
+    font-size: clamp(1.75rem, 3vw, 2.35rem);
+    font-weight: 750;
+    letter-spacing: -.035em;
+}
+
+.fai-page-hero p {
+    max-width: 48rem;
+    margin-bottom: 0;
+    color: #f1f7ff !important;
+    line-height: 1.65;
+}
+
+.fai-page-actions {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    align-items: center;
+    gap: .65rem;
+    flex-wrap: wrap;
+}
+
+.fai-page-hero .btn {
+    white-space: nowrap;
+}
+
+.fai-page-title {
+    color: #20344d !important;
+    font-size: clamp(1.5rem, 2.7vw, 2rem);
+    font-weight: 750;
+    letter-spacing: -.03em;
+}
+
+.fai-edit-form .general-info {
+    gap: 1rem !important;
+    padding: 1.25rem;
+    border: 1px solid #e1e8f1;
+    border-radius: 1rem;
+    background: #fff;
+    box-shadow: 0 .35rem 1rem rgba(30, 55, 90, .05);
+}
+
+.fai-edit-form .field-group {
+    min-width: min(100%, 220px);
+}
+
+.fai-edit-form .field-group label,
+.fai-phase-grid label {
+    display: block;
+    margin-bottom: .35rem;
+    color: #40536b;
+    font-size: .82rem;
+    font-weight: 700;
+}
+
+.fai-phase-grid {
+    display: grid !important;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 1rem !important;
+}
+
+.fai-phase-grid .card {
+    min-width: 0;
+    overflow: hidden;
+    border: 1px solid #e1e8f1 !important;
+    border-radius: 1rem !important;
+    box-shadow: 0 .4rem 1.2rem rgba(30, 55, 90, .06) !important;
+    transition: transform .18s ease, box-shadow .18s ease;
+}
+
+.fai-phase-grid .card:hover,
+.fai-phase-grid .card:focus-within {
+    z-index: 1;
+    transform: translateY(-2px);
+    box-shadow: 0 .8rem 1.8rem rgba(30, 55, 90, .12) !important;
+}
+
+.fai-phase-grid .card-header {
+    padding: .9rem 1rem;
+    border: 0 !important;
+    border-radius: 0 !important;
+    color: #fff !important;
+    background: linear-gradient(120deg, #1d416c 0%, #276994 100%) !important;
+    font-size: .95rem;
+    font-weight: 700;
+}
+
+.fai-phase-grid .card-body {
+    display: grid;
+    gap: .45rem;
+    padding: 1rem;
+}
+
+.fai-phase-grid .form-control {
+    min-width: 0;
+    margin-bottom: .35rem;
+}
+
+.fai-edit-form > .btn[type="submit"] {
+    min-width: 10rem;
+    margin-top: 1.25rem !important;
+}
+
+.fai-project-grid .card,
+.fai-summary-grid .card,
+.fai-report-card {
+    overflow: hidden;
+    border: 1px solid #e1e8f1 !important;
+    border-radius: 1rem !important;
+    background: #fff;
+    box-shadow: 0 .4rem 1.2rem rgba(30, 55, 90, .06) !important;
+}
+
+.fai-project-grid .card {
+    transition: transform .18s ease, box-shadow .18s ease;
+}
+
+.fai-project-grid .card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 .85rem 1.8rem rgba(30, 55, 90, .12) !important;
+}
+
+.fai-project-grid .card-header,
+.fai-summary-grid .card-header,
+.fai-report-card > .card-header {
+    padding: .9rem 1.1rem;
+    border: 0 !important;
+    border-radius: 0 !important;
+    color: #fff !important;
+    background: linear-gradient(120deg, #1d416c 0%, #276994 100%) !important;
+}
+
+.fai-project-grid .card-body p {
+    margin-bottom: .75rem;
+    color: #52647a;
+}
+
+.fai-project-grid .card-body strong {
+    color: #263b52;
+}
+
+.fai-project-grid .card-footer {
+    padding: .9rem 1rem;
+    border-top: 1px solid #edf1f6;
+    background: #fff;
+}
+
+.fai-project-grid .card-footer .btn {
+    width: 100%;
+}
+
+.fai-summary-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 1rem;
+}
+
+.fai-summary-grid .card {
+    min-width: 0;
+}
+
+.fai-summary-grid .card-body {
+    padding: .9rem;
+}
+
+.fai-summary-grid .table-responsive {
+    border: 1px solid #e6ecf3;
+    border-radius: .75rem;
+    box-shadow: none;
+}
+
+.fai-summary-grid .table {
+    min-width: 360px;
+    margin-bottom: 0;
+    font-size: .82rem;
+}
+
+.fai-summary-grid .table thead th,
+.fai-report-card .table thead th {
+    padding: .7rem .75rem;
+    border-bottom: 1px solid #dfe7f0 !important;
+    color: #354b66 !important;
+    background: #edf3fa !important;
+    font-size: .72rem;
+    font-weight: 700;
+    white-space: nowrap;
+}
+
+.fai-summary-grid .table tbody td,
+.fai-report-card .table tbody td {
+    padding: .7rem .75rem;
+    border-color: #edf1f6 !important;
+    color: #35475d;
+    vertical-align: middle;
+}
+
+.fai-report-card .card-body {
+    overflow-x: auto;
+    padding: clamp(1rem, 2.5vw, 1.75rem);
+}
+
+.fai-report-card .card-body > h5 {
+    margin: 1.5rem 0 .65rem;
+    color: #203f63 !important;
+    font-size: 1rem;
+    font-weight: 700;
+}
+
+.fai-report-card .card-body > h5:first-child {
+    margin-top: 0;
+}
+
+.fai-report-card .card-body > table {
+    min-width: 760px;
+    margin-bottom: 1.25rem;
+    font-size: .82rem;
+}
+
+@media (max-width: 1100px) {
+    .fai-phase-grid,
+    .fai-summary-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 700px) {
+    .fai-page {
+        padding-top: 1rem;
+    }
+
+    .fai-page-hero {
+        align-items: flex-start;
+        flex-direction: column;
+        border-radius: 1rem;
+    }
+
+    .fai-page-actions {
+        width: 100%;
+    }
+
+    .fai-page-actions .btn {
+        flex: 1 1 auto;
+    }
+
+    .fai-phase-grid,
+    .fai-summary-grid {
+        grid-template-columns: minmax(0, 1fr);
+    }
+}

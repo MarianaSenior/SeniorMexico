@@ -1,0 +1,95 @@
+# Build outputs
+**/bin/
+**/obj/
+**/target/
+**/build/
+**/out/
+**/publish/
+**/TestResults/
+**/coverage/
+**/BenchmarkDotNet.Artifacts/
+
+# IDE and local workspace state
+.vs/
+.idea/
+.vscode/
+.Vscode/
+*.suo
+*.user
+*.userosscache
+*.sln.docstates
+*.swp
+*.swo
+
+# Operating system files
+.DS_Store
+Thumbs.db
+Desktop.ini
+
+# Logs and temporary files
+*.log
+*.tmp
+*.temp
+*.cache
+*.bak
+*.old
+*.orig
+*.rej
+
+# Local environment variables and secrets
+.env
+.env.*
+!.env.example
+**/.env
+**/.env.*
+!**/.env.example
+**/appsettings.*.json
+!**/appsettings.example.json
+**/secrets/
+**/secrets*.json
+**/*secret*.json
+**/credentials.json
+**/credentials.*.json
+**/passwords.json
+**/tokens.json
+
+# Certificates and private keys
+*.pfx
+*.p12
+*.p7b
+*.p7c
+*.pem
+*.key
+*.jks
+*.keystore
+
+# Local databases, backups, and dumps
+*.db
+*.sqlite
+*.sqlite3
+*.mdf
+*.ldf
+*.bak
+*.backup
+*.dump
+*.sql.gz
+
+# .NET local tooling and package artifacts
+.dotnet/
+*.nupkg
+*.snupkg
+packages/
+
+# Java tooling
+.gradle/
+.mvn/wrapper/maven-wrapper.jar
+
+# Cloud / infrastructure local state
+.terraform/
+*.tfstate
+*.tfstate.*
+*.tfvars
+*.tfvars.json
+.aws/
+.azure/
+.config/gcloud/

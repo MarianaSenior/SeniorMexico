@@ -2,26 +2,53 @@
     ViewData["Title"] = "Buscar etiquetas";
 }
 
-<div class="mx-auto" style="max-width: 1000px;">
-    <div class="d-flex justify-content-between align-items-center mb-4">
-        <h1 class="h3 mb-0">Buscar etiquetas</h1>
-        <a href="/Frontend/Pages/Admi/AdminLogin.html" class="btn btn-outline-secondary">Regresar</a>
-    </div>
+<link href="/css/operations.css" rel="stylesheet" />
 
-    <div class="alert alert-info" role="status">
-        La búsqueda e impresión se habilitarán al conectar la base SQL Server.
-    </div>
+<div class="operations-page operations-form-page">
+    <section class="operations-hero">
+        <div class="operations-hero-content">
+            <span class="operations-kicker">OPERACIONES · ETIQUETAS</span>
+            <h1><i class="bi bi-upc-scan me-2" aria-hidden="true"></i>Buscar etiquetas</h1>
+            <p>Localiza e imprime etiquetas a partir del número de trabajo.</p>
+        </div>
+        <div class="operations-hero-actions">
+            <a href="/Frontend/Pages/Admi/AdminLogin.html" class="btn operations-back">
+                <i class="bi bi-arrow-left me-1" aria-hidden="true"></i>Regresar
+            </a>
+        </div>
+    </section>
 
-    <section class="card shadow-sm border-0">
-        <div class="card-body">
+    <section class="operations-workspace operations-labels-workspace" aria-labelledby="labels-search-title">
+        <div class="operations-section-heading">
+            <div>
+                <span class="operations-eyebrow">BÚSQUEDA</span>
+                <h2 id="labels-search-title">Consultar por número de trabajo</h2>
+            </div>
+            <span class="operations-form-status"><i class="bi bi-database-exclamation" aria-hidden="true"></i>Conexión pendiente</span>
+        </div>
+
+        <div class="operations-data-note" role="status">
+            <i class="bi bi-info-circle-fill" aria-hidden="true"></i>
+            <div>
+                <strong>Búsqueda e impresión temporalmente deshabilitadas</strong>
+                <p>La búsqueda e impresión se habilitarán al conectar la base SQL Server.</p>
+            </div>
+        </div>
+
+        <div class="operations-search-form">
             <label for="jobNumber" class="form-label">Número de trabajo</label>
-            <div class="input-group">
+            <div class="input-group operations-search-group">
                 <input id="jobNumber" class="form-control" placeholder="Ingresa el número de trabajo" disabled />
-                <button class="btn btn-primary" disabled>Buscar</button>
+                <button class="btn btn-primary operations-disabled-btn" disabled>
+                    <i class="bi bi-search me-2" aria-hidden="true"></i>Buscar
+                </button>
             </div>
-            <div class="text-center text-secondary py-5">
-                No hay resultados para mostrar.
-            </div>
+        </div>
+
+        <div class="operations-results-empty" role="status">
+            <span class="operations-empty-icon"><i class="bi bi-search" aria-hidden="true"></i></span>
+            <h3>No hay resultados para mostrar</h3>
+            <p>Las etiquetas encontradas se mostrarán aquí cuando la búsqueda esté disponible.</p>
         </div>
     </section>
 </div>

@@ -2,36 +2,67 @@
     ViewData["Title"] = "Registro de ductos";
 }
 
-<div class="mx-auto" style="max-width: 720px;">
-    <div class="d-flex justify-content-between align-items-center mb-4">
-        <h1 class="h3 mb-0">Registro de ductos</h1>
-        <a href="/Frontend/Pages/Admi/AdminLogin.html" class="btn btn-outline-secondary">Regresar</a>
-    </div>
+<link href="/css/operations.css" rel="stylesheet" />
 
-    <div class="alert alert-info" role="status">
-        La pantalla está conectada a MVC. Guardar registros, generar etiquetas/barcodes y exportar a Excel se habilitará al conectar la base SQL Server.
-    </div>
+<div class="operations-page operations-form-page">
+    <section class="operations-hero">
+        <div class="operations-hero-content">
+            <span class="operations-kicker">OPERACIONES · DUCTOS</span>
+            <h1><i class="bi bi-wind me-2" aria-hidden="true"></i>Registro de ductos</h1>
+            <p>Administra la identificación de ductos y prepara sus etiquetas y códigos de barras.</p>
+        </div>
+        <div class="operations-hero-actions">
+            <a href="/Frontend/Pages/Admi/AdminLogin.html" class="btn operations-back">
+                <i class="bi bi-arrow-left me-1" aria-hidden="true"></i>Regresar
+            </a>
+        </div>
+    </section>
 
-    <section class="card shadow-sm border-0">
-        <div class="card-body">
-            <div class="mb-3">
+    <section class="operations-workspace operations-form-workspace" aria-labelledby="duct-form-title">
+        <div class="operations-section-heading">
+            <div>
+                <span class="operations-eyebrow">INFORMACIÓN DEL PRODUCTO</span>
+                <h2 id="duct-form-title">Datos del ducto</h2>
+            </div>
+            <span class="operations-form-status"><i class="bi bi-database-exclamation" aria-hidden="true"></i>Conexión pendiente</span>
+        </div>
+
+        <div class="operations-data-note" role="status">
+            <i class="bi bi-info-circle-fill" aria-hidden="true"></i>
+            <div>
+                <strong>Registro temporalmente deshabilitado</strong>
+                <p>Guardar registros, generar etiquetas y códigos de barras, y exportar a Excel se habilitará al conectar la base SQL Server.</p>
+            </div>
+        </div>
+
+        <div class="operations-field-grid">
+            <div class="operations-field">
                 <label for="partNumber" class="form-label">Número de parte</label>
                 <input id="partNumber" class="form-control" disabled />
             </div>
-            <div class="mb-3">
+            <div class="operations-field">
                 <label for="serialNumber" class="form-label">Número de serie</label>
                 <input id="serialNumber" class="form-control" disabled />
             </div>
-            <div class="mb-3">
+            <div class="operations-field">
                 <label for="manufacturingNumber" class="form-label">Número de manufactura</label>
                 <input id="manufacturingNumber" class="form-control" disabled />
             </div>
-            <div class="d-grid gap-2">
-                <button class="btn btn-primary" disabled>Guardar registro</button>
-                <button class="btn btn-primary" disabled>Generar etiqueta</button>
-                <button class="btn btn-dark" disabled>Generar código de barras</button>
-                <button class="btn btn-outline-primary" disabled>Descargar Excel</button>
-            </div>
+        </div>
+
+        <div class="operations-form-actions" aria-label="Acciones de registro">
+            <button class="btn btn-primary operations-disabled-btn" disabled>
+                <i class="bi bi-floppy me-2" aria-hidden="true"></i>Guardar registro
+            </button>
+            <button class="btn btn-primary operations-disabled-btn" disabled>
+                <i class="bi bi-tag me-2" aria-hidden="true"></i>Generar etiqueta
+            </button>
+            <button class="btn btn-outline-primary operations-disabled-btn" disabled>
+                <i class="bi bi-upc-scan me-2" aria-hidden="true"></i>Generar código de barras
+            </button>
+            <button class="btn btn-outline-primary operations-disabled-btn" disabled>
+                <i class="bi bi-file-earmark-excel me-2" aria-hidden="true"></i>Descargar Excel
+            </button>
         </div>
     </section>
 </div>

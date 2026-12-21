@@ -170,6 +170,44 @@ footer {
     color: #fff !important;
 }
 
+main h1,
+main h2 {
+    letter-spacing: -0.035em;
+}
+
+main .card {
+    transition: transform 180ms ease, border-color 180ms ease, box-shadow 180ms ease;
+}
+
+main .card:hover {
+    transform: translateY(-2px);
+    border-color: rgba(97, 102, 197, 0.38) !important;
+    box-shadow: 0 1.2rem 2.8rem rgba(35, 48, 100, 0.15) !important;
+}
+
+main .table tbody tr {
+    transition: background-color 140ms ease;
+}
+
+main .table-hover > tbody > tr:hover > * {
+    background-color: #f0f2ff;
+}
+
+.btn:not(:disabled):active {
+    transform: translateY(0) scale(0.98);
+}
+
+.form-control:hover,
+.form-select:hover {
+    border-color: #aab4d6 !important;
+}
+
+a:not(.btn):focus-visible {
+    border-radius: 0.25rem;
+    outline: 3px solid rgba(97, 102, 197, 0.35);
+    outline-offset: 3px;
+}
+
 @media (prefers-reduced-motion: reduce) {
     *,
     *::before,

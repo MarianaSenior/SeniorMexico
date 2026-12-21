@@ -1,4 +1,6 @@
-<html lang="en"><head>
+<html lang="en">
+
+<head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title></title>
@@ -12,9 +14,11 @@
             flex-direction: column;
             min-height: 100vh;
         }
+
         main {
             flex: 1;
         }
+
         footer {
             margin-top: auto;
         }
@@ -26,9 +30,12 @@
 
 <body>
     <header b-h41dwzzbbm="">
-        <nav b-h41dwzzbbm="" class="navbar navbar-expand-sm navbar-toggleable-sm navbar-light bg-white border-bottom box-shadow mb-3">
+        <nav b-h41dwzzbbm=""
+             class="navbar navbar-expand-sm navbar-toggleable-sm navbar-light bg-white border-bottom box-shadow mb-3">
             <div b-h41dwzzbbm="" class="container-fluid">
-                <button b-h41dwzzbbm="" class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target=".navbar-collapse" aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation">
+                <button b-h41dwzzbbm="" class="navbar-toggler" type="button" data-bs-toggle="collapse"
+                        data-bs-target=".navbar-collapse" aria-controls="navbarSupportedContent" aria-expanded="false"
+                        aria-label="Toggle navigation">
                     <span b-h41dwzzbbm="" class="navbar-toggler-icon"></span>
                 </button>
             </div>
@@ -38,75 +45,85 @@
     <div b-h41dwzzbbm="" class="container flex-grow-1">
         <main b-h41dwzzbbm="" role="main" class="pb-3">
             
-<style>
-    .bg-gradient-primary {
-        background: linear-gradient(135deg, #1a73e8, #4285f4, #6fb1fc);
-    }
-</style>
+            <style>
+                .bg-gradient-primary {
+                    background: linear-gradient(135deg, #1a73e8, #4285f4, #6fb1fc);
+                }
+            </style>
 
-<div class="container mt-5">
-    <div class="card shadow border-0">
-        <div class="card-header bg-gradient-primary text-white">
-            <h4 class="mb-0 fw-bold">Crear Ticket Manual</h4>
-        </div>
-        <div class="card-body p-4">
+            <div class="container mt-5">
+                <div class="card shadow border-0">
+                    <div class="card-header bg-gradient-primary text-white">
+                        <h4 class="mb-0 fw-bold">Crear Ticket Manual</h4>
+                    </div>
+                    <div class="card-body p-4">
 
 
-            <form method="post" action="/Operation/CreateManualTicket">
+                        <form method="post" action="/Operation/CreateManualTicket">
                 
 
-                <!-- FECHA/HORA ACTUAL -->
-                <div class="mb-3">
-                    <label class="form-label">Fecha y Hora Actual</label>
-                    <input type="text" class="form-control" id="currentDateTimeDisplay" readonly="">
-                    <input type="hidden" id="CreateTime" name="CreateTime" value="2026-12-16 13:02:51">
-                </div>
+                            <!-- FECHA/HORA ACTUAL -->
+                            <div class="mb-3">
+                                <label class="form-label">Fecha y Hora Actual</label>
+                                <input type="text" class="form-control" id="currentDateTimeDisplay" readonly="">
+                                <input type="hidden" id="CreateTime" name="CreateTime" value="2026-12-16 13:02:51">
+                            </div>
 
-                <!-- ÁREA -->
-                <div class="mb-3">
-                    <label class="form-label" for="AreaId">Área</label>
-                    <select class="form-select" required="" data-val="true" data-val-required="Area is required." id="AreaId" name="AreaId">
-                        <option value="">-- Selecciona un Área --</option>
-                    <option value="1">AERO</option>
-<option value="2">AERO WELDING</option>
-<option value="3">CNC</option>
-<option value="4">INDUSTRIAL</option>
-<option value="5">INSULACION</option>
-<option value="7">Nave 4</option>
-<option value="8">Nave 5</option>
-<option value="9">Nave 6</option>
-<option value="6">Varios</option>
-</select>
-                    <span class="text-danger field-validation-valid" data-valmsg-for="AreaId" data-valmsg-replace="true"></span>
-                </div>
+                            <!-- ÁREA -->
+                            <div class="mb-3">
+                                <label class="form-label" for="AreaId">Área</label>
+                                <select class="form-select" required="" data-val="true"
+                                        data-val-required="Area is required." id="AreaId" name="AreaId">
+                                    <option value="">-- Selecciona un Área --</option>
+                                    <option value="1">AERO</option>
+                                    <option value="2">AERO WELDING</option>
+                                    <option value="3">CNC</option>
+                                    <option value="4">INDUSTRIAL</option>
+                                    <option value="5">INSULACION</option>
+                                    <option value="7">Nave 4</option>
+                                    <option value="8">Nave 5</option>
+                                    <option value="9">Nave 6</option>
+                                    <option value="6">Varios</option>
+                                </select>
+                                <span class="text-danger field-validation-valid" data-valmsg-for="AreaId"
+                                      data-valmsg-replace="true"></span>
+                            </div>
 
-                <!-- DESCRIPCIÓN DE LA FALLA -->
-                <div class="mb-3">
-                    <label class="form-label" for="FailureDescription">Descripción de la Falla</label>
-                    <textarea class="form-control" rows="3" placeholder="-- Describe la falla --" required="" data-val="true" data-val-required="Failure description is required." id="FailureDescription" name="FailureDescription"></textarea>
-                    <span class="text-danger field-validation-valid" data-valmsg-for="FailureDescription" data-valmsg-replace="true"></span>
-                </div>
+                            <!-- DESCRIPCIÓN DE LA FALLA -->
+                            <div class="mb-3">
+                                <label class="form-label" for="FailureDescription">Descripción de la Falla</label>
+                                <textarea class="form-control" rows="3" placeholder="-- Describe la falla --"
+                                          required="" data-val="true" data-val-required="Failure description is required."
+                                          id="FailureDescription" name="FailureDescription"></textarea>
+                                <span class="text-danger field-validation-valid" data-valmsg-for="FailureDescription"
+                                      data-valmsg-replace="true"></span>
+                            </div>
 
-                <!-- TURNO -->
-                <div class="mb-3">
-                    <label class="form-label" for="Shift">Turno</label>
-                    <select class="form-select" required="" data-val="true" data-val-required="Shift is required." id="Shift" name="Shift">
-                        <option value="">-- Selecciona un Turno --</option>
-                        <option value="Primer Turno">Primer Turno</option>
-                        <option value="Segundo Turno">Segundo Turno</option>
-                        <option value="Tercer Turno">Tercer Turno</option>
-                    </select>
-                    <span class="text-danger field-validation-valid" data-valmsg-for="Shift" data-valmsg-replace="true"></span>
-                </div>
+                            <!-- TURNO -->
+                            <div class="mb-3">
+                                <label class="form-label" for="Shift">Turno</label>
+                                <select class="form-select" required="" data-val="true"
+                                        data-val-required="Shift is required." id="Shift" name="Shift">
+                                    <option value="">-- Selecciona un Turno --</option>
+                                    <option value="Primer Turno">Primer Turno</option>
+                                    <option value="Segundo Turno">Segundo Turno</option>
+                                    <option value="Tercer Turno">Tercer Turno</option>
+                                </select>
+                                <span class="text-danger field-validation-valid" data-valmsg-for="Shift"
+                                      data-valmsg-replace="true"></span>
+                            </div>
 
-                <div class="d-flex">
-                    <button type="submit" class="btn btn-primary me-2">Crear Ticket</button>
-                    <a class="btn btn-outline-secondary" href="/Frontend/Pages/Admi/Maintenance/Operations.html">Cancelar</a>
+                            <div class="d-flex">
+                                <button type="submit" class="btn btn-primary me-2">Crear Ticket</button>
+                                <a class="btn btn-outline-secondary"
+                                   href="/Frontend/Pages/Admi/Maintenance/Operations.html">Cancelar</a>
+                            </div>
+                            <input name="__RequestVerificationToken" type="hidden"
+                                   value="CfDJ8FxKLwEcLytBr27yERBCuWLBtIgfrVtqAE6xXzVHxQYqByyv48X4Q8C9_zTrtd23kGBovt3EuuctyCdpOYe6n3sioGx7oieXrpEEh0GRxFheeLOBh1sDb6e4kaq2BZi4zztq7A-8pL89Mk9XXfJp2GKe-xh-YT7In_FvwqtuvrhGKpKM4fh7b0EXUFjYfnyYug">
+                        </form>
+                    </div>
                 </div>
-            <input name="__RequestVerificationToken" type="hidden" value="CfDJ8FxKLwEcLytBr27yERBCuWLBtIgfrVtqAE6xXzVHxQYqByyv48X4Q8C9_zTrtd23kGBovt3EuuctyCdpOYe6n3sioGx7oieXrpEEh0GRxFheeLOBh1sDb6e4kaq2BZi4zztq7A-8pL89Mk9XXfJp2GKe-xh-YT7In_FvwqtuvrhGKpKM4fh7b0EXUFjYfnyYug"></form>
-        </div>
-    </div>
-</div>
+            </div>
 
 
         </main>
@@ -119,7 +136,8 @@
     <script src="/_framework/blazor.server.js"></script>
     
     <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery-validate/1.19.5/jquery.validate.min.js"></script>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/jquery-validate-unobtrusive/3.2.12/jquery.validate.unobtrusive.min.js"></script>
+    <script
+    src="https://cdnjs.cloudflare.com/ajax/libs/jquery-validate-unobtrusive/3.2.12/jquery.validate.unobtrusive.min.js"></script>
 
 
     <script>
@@ -169,4 +187,5 @@
     </script>
 
 
-</body></html>
+</body>
+</html>

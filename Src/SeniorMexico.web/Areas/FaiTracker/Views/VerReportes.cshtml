@@ -22,9 +22,10 @@
 
     
     <link href="/css/modern-ui.css" rel="stylesheet" />
+    <link href="/css/fai-tracker.css" rel="stylesheet" />
 </head>
 
-<body>
+<body class="fai-module">
     <header b-h41dwzzbbm="">
         <nav b-h41dwzzbbm="" class="navbar navbar-expand-sm navbar-toggleable-sm navbar-light bg-white border-bottom box-shadow mb-3">
             <div b-h41dwzzbbm="" class="container-fluid">
@@ -35,21 +36,25 @@
         </nav>
     </header>
 
-    <div b-h41dwzzbbm="" class="container flex-grow-1">
-        <main b-h41dwzzbbm="" role="main" class="pb-3">
+    <div b-h41dwzzbbm="" class="container-fluid flex-grow-1">
+        <main b-h41dwzzbbm="" role="main" class="pb-3 fai-page fai-projects-page">
             
 
-<h2 class="mb-3">Seleccione un Proyecto para ver el reporte</h2>
-
-<!-- Botón para agregar nuevo reporte -->
-<div class="mb-4">
-    <a class="btn btn-primary" href="/Frontend/Pages/Admi/FAI/AgregarNReporte.html">
-    Agregar nuevo reporte
-    </a>
-</div>
+<section class="fai-page-hero">
+    <div class="fai-page-hero-content">
+        <span class="fai-page-kicker">First Article Inspection</span>
+        <h1>Proyectos FAI</h1>
+        <p>Selecciona un proyecto para consultar el avance de sus etapas de inspección.</p>
+    </div>
+    <div class="fai-page-actions">
+        <a class="btn btn-primary" href="/Frontend/Pages/Admi/FAI/AgregarNReporte.html">
+            <i class="bi bi-plus-lg me-1" aria-hidden="true"></i>Agregar proyecto
+        </a>
+    </div>
+</section>
 
 <!-- Lista de proyectos en cards -->
-<div class="row g-4">
+<div class="row g-4 fai-project-grid">
         <div class="col-md-6 col-lg-4">
             <div class="card shadow-sm h-100">
                 <div class="card-header bg-primary text-white">

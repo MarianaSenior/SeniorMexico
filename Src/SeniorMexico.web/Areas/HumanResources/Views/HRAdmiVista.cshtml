@@ -29,9 +29,10 @@
     <main class="container-fluid flex-grow-1 py-3">
             
 
-<div class="container-fluid py-4">
-    <div class="d-flex justify-content-between align-items-center mb-4">
+<div class="container-fluid py-4 hr-admin-page">
+    <div class="d-flex justify-content-between align-items-center mb-4 hr-admin-heading">
         <div>
+            <span class="hr-admin-kicker">RECURSOS HUMANOS</span>
             <h2 class="text-primary fw-bold mb-1">HR Administrador</h2>
             <p class="text-muted mb-0">Alta de empleados a evaluar, reglas de periodo y workflow.</p>
         </div>
@@ -43,46 +44,46 @@
 
     <div class="row g-4">
         <div class="col-12">
-            <div class="card border-0 shadow-sm">
+            <div class="card border-0 shadow-sm hr-admin-shell">
                 <div class="card-body">
                     <div class="row g-3 hr-admin-sections">
                         <div class="col-lg-3">
-                            <div class="list-group" id="hrAdminSectionMenu">
-                                <button type="button" class="list-group-item list-group-item-action hr-menu-btn tone-subject active" data-target="subject">
+                            <div class="list-group hr-admin-section-menu" id="hrAdminSectionMenu">
+                                <button id="hrAdminTab-subject" type="button" class="list-group-item list-group-item-action hr-menu-btn tone-subject active" data-target="subject" aria-controls="hrPanel-subject" aria-pressed="true">
                                     <span class="hr-menu-order">1</span>
                                     <span class="hr-menu-icon"><i class="bi bi-person-plus-fill"></i></span>
-                                    <span class="hr-menu-text">Alta de empleado</span>
+                                    <span class="hr-menu-copy"><span class="hr-menu-text">Alta de empleado</span><small>Registrar y programar</small></span>
                                 </button>
-                                <button type="button" class="list-group-item list-group-item-action hr-menu-btn tone-subjects" data-target="subjects">
+                                <button id="hrAdminTab-subjects" type="button" class="list-group-item list-group-item-action hr-menu-btn tone-subjects" data-target="subjects" aria-controls="hrPanel-subjects" aria-pressed="false">
                                     <span class="hr-menu-order">2</span>
                                     <span class="hr-menu-icon"><i class="bi bi-people-fill"></i></span>
-                                    <span class="hr-menu-text">Empleados registrados</span>
+                                    <span class="hr-menu-copy"><span class="hr-menu-text">Empleados registrados</span><small>Consulta el padrón</small></span>
                                 </button>
-                                <button type="button" class="list-group-item list-group-item-action hr-menu-btn tone-categories" data-target="categories">
+                                <button id="hrAdminTab-categories" type="button" class="list-group-item list-group-item-action hr-menu-btn tone-categories" data-target="categories" aria-controls="hrPanel-categories" aria-pressed="false">
                                     <span class="hr-menu-order">3</span>
                                     <span class="hr-menu-icon"><i class="bi bi-tags-fill"></i></span>
-                                    <span class="hr-menu-text">Catálogo de categorías</span>
+                                    <span class="hr-menu-copy"><span class="hr-menu-text">Catálogo de categorías</span><small>Niveles y puestos</small></span>
                                 </button>
-                                <button type="button" class="list-group-item list-group-item-action hr-menu-btn tone-rules" data-target="rules">
+                                <button id="hrAdminTab-rules" type="button" class="list-group-item list-group-item-action hr-menu-btn tone-rules" data-target="rules" aria-controls="hrPanel-rules" aria-pressed="false">
                                     <span class="hr-menu-order">4</span>
                                     <span class="hr-menu-icon"><i class="bi bi-calendar2-check-fill"></i></span>
-                                    <span class="hr-menu-text">Reglas de fechas</span>
+                                    <span class="hr-menu-copy"><span class="hr-menu-text">Reglas de fechas</span><small>Periodos y vencimientos</small></span>
                                 </button>
-                                <button type="button" class="list-group-item list-group-item-action hr-menu-btn tone-workflow" data-target="workflow">
+                                <button id="hrAdminTab-workflow" type="button" class="list-group-item list-group-item-action hr-menu-btn tone-workflow" data-target="workflow" aria-controls="hrPanel-workflow" aria-pressed="false">
                                     <span class="hr-menu-order">5</span>
                                     <span class="hr-menu-icon"><i class="bi bi-diagram-3-fill"></i></span>
-                                    <span class="hr-menu-text">Workflow de aprobacion</span>
+                                    <span class="hr-menu-copy"><span class="hr-menu-text">Workflow de aprobacion</span><small>Etapas y responsables</small></span>
                                 </button>
-                                <button type="button" class="list-group-item list-group-item-action hr-menu-btn tone-docs" data-target="docs">
+                                <button id="hrAdminTab-docs" type="button" class="list-group-item list-group-item-action hr-menu-btn tone-docs" data-target="docs" aria-controls="hrPanel-docs" aria-pressed="false">
                                     <span class="hr-menu-order">6</span>
                                     <span class="hr-menu-icon"><i class="bi bi-file-earmark-text-fill"></i></span>
-                                    <span class="hr-menu-text">Tipos de documentos</span>
+                                    <span class="hr-menu-copy"><span class="hr-menu-text">Tipos de documentos</span><small>Requisitos de evaluación</small></span>
                                 </button>
                             </div>
                         </div>
-                        <div class="col-lg-9">
-                            <div id="hrPanel-subject" class="hr-admin-panel">
-                                <h5 class="mb-3">Alta de empleado a evaluar</h5>
+                        <div class="col-lg-9 hr-admin-content">
+                            <div id="hrPanel-subject" class="hr-admin-panel" role="region" aria-labelledby="hrAdminTab-subject">
+                                <h5 class="hr-admin-panel-title mb-3"><span class="hr-panel-mark"><i class="bi bi-person-plus-fill"></i></span><span>Alta de empleado a evaluar<small>Captura los datos para iniciar el seguimiento.</small></span></h5>
                                 <form method="post" autocomplete="off" action="/Hr/AddSubject">
                                     
 
@@ -164,8 +165,8 @@
                                 <input name="__RequestVerificationToken" type="hidden" value="CfDJ8FxKLwEcLytBr27yERBCuWJA9NNoZHon7x0cIywlHhqKwAvAGPQ4vSEKmO1dpQPvpS8WS5HRZe1UTDi7iAeZ97ZU5KN3HYawiZozZy8acv_tPDvCXTuQKsSQoEkdYr0Xh2WfMpXmcbLtBYy9OFVhYVuEGy2pWpRqjMQYIYjOrIDqPapo5ZIhDyfFzasE-WRywQ"></form>
                             </div>
 
-                            <div id="hrPanel-subjects" class="hr-admin-panel d-none">
-                                <h5 class="mb-3">Empleados registrados</h5>
+                            <div id="hrPanel-subjects" class="hr-admin-panel d-none" role="region" aria-labelledby="hrAdminTab-subjects">
+                                <h5 class="hr-admin-panel-title mb-3"><span class="hr-panel-mark"><i class="bi bi-people-fill"></i></span><span>Empleados registrados<small>Consulta las evaluaciones y el estado de cada empleado.</small></span></h5>
                                 <div class="table-responsive">
                                     <table class="table table-hover align-middle mb-0">
                                         <thead class="table-light">
@@ -189,8 +190,8 @@
                                 </div>
                             </div>
 
-                            <div id="hrPanel-categories" class="hr-admin-panel d-none">
-                                <h5 class="mb-3">Catálogo de categorías</h5>
+                            <div id="hrPanel-categories" class="hr-admin-panel d-none" role="region" aria-labelledby="hrAdminTab-categories">
+                                <h5 class="hr-admin-panel-title mb-3"><span class="hr-panel-mark"><i class="bi bi-tags-fill"></i></span><span>Catálogo de categorías<small>Administra los niveles disponibles para evaluación.</small></span></h5>
                                 <form method="post" class="row g-2 align-items-end" action="/Hr/AddCategory">
                         
                         <div class="col-md-10">
@@ -362,8 +363,8 @@
                     </div>
                             </div>
 
-                            <div id="hrPanel-rules" class="hr-admin-panel d-none">
-                                <h5 class="mb-3">Reglas de fechas</h5>
+                            <div id="hrPanel-rules" class="hr-admin-panel d-none" role="region" aria-labelledby="hrAdminTab-rules">
+                                <h5 class="hr-admin-panel-title mb-3"><span class="hr-panel-mark"><i class="bi bi-calendar2-check-fill"></i></span><span>Reglas de fechas<small>Configura periodos y criterios de vencimiento.</small></span></h5>
                                 <form method="post" class="row g-2 align-items-end" action="/Hr/AddRule">
                         
                         <div class="col-md-2">
@@ -524,8 +525,8 @@
                     </div>
                             </div>
 
-                            <div id="hrPanel-workflow" class="hr-admin-panel d-none">
-                                <h5 class="mb-3">Workflow de aprobacion</h5>
+                            <div id="hrPanel-workflow" class="hr-admin-panel d-none" role="region" aria-labelledby="hrAdminTab-workflow">
+                                <h5 class="hr-admin-panel-title mb-3"><span class="hr-panel-mark"><i class="bi bi-diagram-3-fill"></i></span><span>Workflow de aprobacion<small>Define las etapas y quién debe atenderlas.</small></span></h5>
                                 <form method="post" class="row g-3" action="/Hr/AddWorkflowStep">
                         
                         <div class="col-12 col-lg-2">
@@ -594,8 +595,8 @@
                     </div>
                             </div>
 
-                            <div id="hrPanel-docs" class="hr-admin-panel d-none">
-                                <h5 class="mb-3">Tipos de documentos de evaluación</h5>
+                            <div id="hrPanel-docs" class="hr-admin-panel d-none" role="region" aria-labelledby="hrAdminTab-docs">
+                                <h5 class="hr-admin-panel-title mb-3"><span class="hr-panel-mark"><i class="bi bi-file-earmark-text-fill"></i></span><span>Tipos de documentos de evaluación<small>Gestiona los requisitos de documentación.</small></span></h5>
                                 <form method="post" class="row g-2 align-items-end" action="/Hr/AddDocumentType">
                         
                         <div class="col-md-4">
@@ -696,74 +697,289 @@
 </div>
 
 <style>
-    #hrAdminSectionMenu .list-group-item {
-        border: 1px solid rgba(0, 0, 0, 0.125);
-        font-weight: 600;
+    .hr-admin-page {
+        max-width: 1680px;
+        margin: 0 auto;
+    }
+
+    .hr-admin-heading {
+        position: relative;
+        isolation: isolate;
+        overflow: hidden;
+        align-items: center !important;
+        gap: 1rem;
+        padding: clamp(1.4rem, 3.5vw, 2.4rem);
+        border: 1px solid rgba(147, 197, 253, 0.22);
+        border-radius: 1.35rem;
+        background:
+            radial-gradient(circle at 85% 15%, rgba(66, 31, 210, 0.24), transparent 18rem),
+            linear-gradient(120deg, #10213f, #302f82 70%, #302686);
+        box-shadow: 0 1.2rem 2.7rem rgba(35, 48, 100, 0.2);
+    }
+
+    .hr-admin-heading::after {
+        position: absolute;
+        z-index: -1;
+        right: -3rem;
+        bottom: -7rem;
+        width: 18rem;
+        height: 18rem;
+        border: 1px solid rgba(255, 255, 255, 0.14);
+        border-radius: 50%;
+        box-shadow: 0 0 0 1.5rem rgba(255, 255, 255, 0.025), 0 0 0 3rem rgba(255, 255, 255, 0.02);
+        content: "";
+        pointer-events: none;
+    }
+
+    .hr-admin-kicker {
+        display: inline-block;
+        margin-bottom: 0.4rem;
+        color: #c4b5fd;
+        font-size: 0.7rem;
+        font-weight: 750;
+        letter-spacing: 0.15em;
+    }
+
+    .hr-admin-heading h2 {
+        color: #fff !important;
+        font-size: clamp(1.55rem, 3vw, 2.2rem);
+        letter-spacing: -0.035em;
+    }
+
+    .hr-admin-heading p {
+        color: #dbeafe !important;
+    }
+
+    .hr-admin-heading .btn {
+        position: relative;
+        z-index: 1;
+        border-color: rgba(255, 255, 255, 0.34);
+        background: rgba(255, 255, 255, 0.1);
+        color: #fff !important;
+        backdrop-filter: blur(8px);
+    }
+
+    .hr-admin-heading .btn:hover {
+        border-color: rgba(255, 255, 255, 0.65);
+        background: rgba(255, 255, 255, 0.2);
+    }
+
+    .hr-admin-shell {
+        overflow: visible;
+        border: 0 !important;
+        background: transparent !important;
+        box-shadow: none !important;
+    }
+
+    .hr-admin-shell > .card-body {
+        padding: 0;
+    }
+
+    .hr-admin-sections {
+        --bs-gutter-x: 1.25rem;
+        --bs-gutter-y: 1.25rem;
+    }
+
+    .hr-admin-section-menu {
+        position: sticky;
+        top: 1rem;
+        display: flex;
+        flex-direction: column;
+        gap: 0.4rem;
+        padding: 0.8rem;
+        border: 1px solid rgba(255, 255, 255, 0.12);
+        border-radius: 1.25rem;
+        background: linear-gradient(155deg, #10213f, #302f82);
+        box-shadow: 0 1.1rem 2.5rem rgba(16, 33, 63, 0.2);
+    }
+
+    .hr-admin-section-menu::before {
+        margin: 0.15rem 0.55rem 0.35rem;
+        color: #c7c9ff;
+        content: "MÓDULOS DE RH";
+        font-size: 0.68rem;
+        font-weight: 750;
+        letter-spacing: 0.14em;
     }
 
     #hrAdminSectionMenu .hr-menu-btn {
-        display: flex;
+        display: grid;
+        grid-template-columns: 1.55rem 2.55rem minmax(0, 1fr);
         align-items: center;
-        gap: 0.65rem;
-        border-left-width: 4px;
-        border-radius: 0.5rem;
-        transition: background-color 0.15s ease, border-color 0.15s ease, transform 0.15s ease;
+        gap: 0.6rem;
+        min-height: 4.65rem;
+        border: 1px solid transparent;
+        border-left: 3px solid transparent;
+        border-radius: 0.9rem;
+        background: transparent;
+        color: #e8eaff;
+        padding: 0.65rem;
+        text-align: left;
+        transition: background-color 0.18s ease, border-color 0.18s ease, transform 0.18s ease, color 0.18s ease;
     }
 
     #hrAdminSectionMenu .hr-menu-btn:hover {
-        transform: translateY(-1px);
+        transform: translateX(3px);
+        background: rgba(255, 255, 255, 0.09);
+        color: #fff;
+    }
+
+    #hrAdminSectionMenu .hr-menu-btn:focus-visible {
+        outline: 3px solid rgba(196, 181, 253, 0.75);
+        outline-offset: 2px;
+    }
+
+    #hrAdminSectionMenu .hr-menu-btn.active {
+        border-color: rgba(255, 255, 255, 0.16);
+        border-left-color: var(--hr-accent);
+        background: rgba(255, 255, 255, 0.14);
+        color: #fff;
+        font-weight: 700;
     }
 
     #hrAdminSectionMenu .hr-menu-order {
-        min-width: 1.35rem;
-        height: 1.35rem;
-        display: inline-flex;
-        align-items: center;
-        justify-content: center;
-        border-radius: 999px;
-        font-size: 0.75rem;
-        font-weight: 700;
-        background-color: rgba(13, 110, 253, 0.1);
-        color: #0d6efd;
+        display: inline-grid;
+        width: 1.45rem;
+        height: 1.45rem;
+        place-items: center;
+        border-radius: 50%;
+        background: rgba(255, 255, 255, 0.1);
+        color: #d8d8ff;
+        font-size: 0.7rem;
+        font-weight: 750;
     }
 
     #hrAdminSectionMenu .hr-menu-icon {
-        font-size: 1rem;
-        line-height: 1;
+        display: inline-grid;
+        width: 2.55rem;
+        height: 2.55rem;
+        place-items: center;
+        border-radius: 0.8rem;
+        background: rgba(196, 181, 253, 0.14);
+        color: #c4b5fd;
+        font-size: 1.1rem;
+    }
+
+    #hrAdminSectionMenu .hr-menu-copy {
+        display: flex;
+        min-width: 0;
+        flex-direction: column;
+        gap: 0.15rem;
+        line-height: 1.2;
     }
 
     #hrAdminSectionMenu .hr-menu-text {
-        font-size: 0.94rem;
+        font-size: 0.9rem;
+        font-weight: 650;
     }
 
-    #hrAdminSectionMenu .tone-subject { border-left-color: #198754; }
-    #hrAdminSectionMenu .tone-subjects { border-left-color: #0d6efd; }
-    #hrAdminSectionMenu .tone-categories { border-left-color: #6f42c1; }
-    #hrAdminSectionMenu .tone-rules { border-left-color: #fd7e14; }
-    #hrAdminSectionMenu .tone-workflow { border-left-color: #0dcaf0; }
-    #hrAdminSectionMenu .tone-docs { border-left-color: #dc3545; }
-
-    #hrAdminSectionMenu .list-group-item + .list-group-item {
-        margin-top: 0.5rem;
+    #hrAdminSectionMenu .hr-menu-copy small {
+        color: #c4c9e8;
+        font-size: 0.7rem;
+        font-weight: 450;
+        line-height: 1.3;
     }
 
-    #hrAdminSectionMenu .list-group-item.active {
-        background-color: #eef4ff;
-        color: #0d47a1;
-        border-color: #9ec2ff;
-    }
+    #hrAdminSectionMenu .tone-subject,
+    #hrPanel-subject { --hr-accent: #34d399; --hr-soft: #e8f7ef; }
+    #hrAdminSectionMenu .tone-subjects,
+    #hrPanel-subjects { --hr-accent: #60a5fa; --hr-soft: #e9f5ff; }
+    #hrAdminSectionMenu .tone-categories,
+    #hrPanel-categories { --hr-accent: #c4b5fd; --hr-soft: #f3ecff; }
+    #hrAdminSectionMenu .tone-rules,
+    #hrPanel-rules { --hr-accent: #fdba74; --hr-soft: #fff4e6; }
+    #hrAdminSectionMenu .tone-workflow,
+    #hrPanel-workflow { --hr-accent: #5eead4; --hr-soft: #e6fcfb; }
+    #hrAdminSectionMenu .tone-docs,
+    #hrPanel-docs { --hr-accent: #fda4af; --hr-soft: #fff1f2; }
+
+    #hrAdminSectionMenu .tone-subject .hr-menu-icon { background: rgba(52, 211, 153, 0.15); color: #86efac; }
+    #hrAdminSectionMenu .tone-subjects .hr-menu-icon { background: rgba(96, 165, 250, 0.16); color: #93c5fd; }
+    #hrAdminSectionMenu .tone-categories .hr-menu-icon { background: rgba(196, 181, 253, 0.16); color: #c4b5fd; }
+    #hrAdminSectionMenu .tone-rules .hr-menu-icon { background: rgba(253, 186, 116, 0.16); color: #fdba74; }
+    #hrAdminSectionMenu .tone-workflow .hr-menu-icon { background: rgba(94, 234, 212, 0.15); color: #5eead4; }
+    #hrAdminSectionMenu .tone-docs .hr-menu-icon { background: rgba(253, 164, 175, 0.16); color: #fda4af; }
 
     .hr-admin-panel {
-        border: 1px solid rgba(0, 0, 0, 0.125);
-        border-radius: 0.5rem;
-        padding: 1rem;
-        box-shadow: 0 0.125rem 0.25rem rgba(0, 0, 0, 0.06);
-        background-color: #fff;
+        min-height: 100%;
+        border: 1px solid rgba(148, 163, 184, 0.22);
+        border-top: 4px solid var(--hr-accent);
+        border-radius: 1.25rem;
+        background:
+            radial-gradient(circle at 100% 0, var(--hr-soft), transparent 18rem),
+            #fff;
+        padding: clamp(1rem, 2.3vw, 1.6rem);
+        box-shadow: 0 0.9rem 2.2rem rgba(35, 48, 100, 0.08);
+    }
+
+    .hr-admin-panel:not(.d-none) {
+        animation: hr-admin-panel-enter 0.22s ease-out both;
+    }
+
+    .hr-admin-panel-title {
+        display: flex;
+        align-items: center;
+        gap: 0.85rem;
+        color: #20294b;
+        font-size: 1.15rem;
+        font-weight: 750;
+        letter-spacing: -0.025em;
+    }
+
+    .hr-admin-panel-title > span:last-child {
+        display: flex;
+        flex-direction: column;
+        gap: 0.3rem;
+    }
+
+    .hr-admin-panel-title small {
+        color: #64748b;
+        font-size: 0.82rem;
+        font-weight: 450;
+        letter-spacing: 0;
+    }
+
+    .hr-panel-mark {
+        display: inline-grid;
+        width: 3rem;
+        height: 3rem;
+        flex: 0 0 3rem;
+        place-items: center;
+        border: 1px solid rgba(148, 163, 184, 0.16);
+        border-radius: 0.95rem;
+        background: var(--hr-soft);
+        color: var(--hr-accent);
+        font-size: 1.25rem;
+    }
+
+    @@keyframes hr-admin-panel-enter {
+        from { opacity: 0; transform: translateY(0.45rem); }
+        to { opacity: 1; transform: translateY(0); }
     }
 
     @@media (max-width: 991.98px) {
-        .hr-admin-panel {
-            margin-top: 0.5rem;
+        .hr-admin-section-menu {
+            position: static;
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+
+        .hr-admin-section-menu::before {
+            grid-column: 1 / -1;
+        }
+    }
+
+    @@media (max-width: 575.98px) {
+        .hr-admin-heading {
+            align-items: flex-start !important;
+        }
+
+        .hr-admin-heading > a {
+            width: 100%;
+        }
+
+        .hr-admin-section-menu {
+            grid-template-columns: 1fr;
         }
     }
 </style>
@@ -791,7 +1007,9 @@
 
         function showHrAdminPanel(target) {
             sectionButtons.forEach((button) => {
-                button.classList.toggle("active", button.dataset.target === target);
+                const isActive = button.dataset.target === target;
+                button.classList.toggle("active", isActive);
+                button.setAttribute("aria-pressed", String(isActive));
             });
 
             sectionPanels.forEach((panel) => {

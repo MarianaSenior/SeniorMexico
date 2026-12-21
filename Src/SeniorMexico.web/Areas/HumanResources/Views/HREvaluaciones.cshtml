@@ -11,12 +11,195 @@
             display: flex;
             flex-direction: column;
             min-height: 100vh;
+            background: #f3f6fb;
         }
         main {
             flex: 1;
         }
         footer {
             margin-top: auto;
+        }
+        .hr-evaluations-page {
+            max-width: 1440px;
+            padding: 1.5rem clamp(1rem, 3vw, 2.5rem) 2.5rem;
+        }
+        .hr-evaluations-hero {
+            position: relative;
+            overflow: hidden;
+            padding: clamp(1.5rem, 4vw, 2.75rem);
+            border-radius: 1.25rem;
+            color: #fff;
+            background: linear-gradient(120deg, #17365d 0%, #205f91 100%);
+            box-shadow: 0 1rem 2.5rem rgba(23, 54, 93, .16);
+        }
+        .hr-evaluations-hero::after {
+            position: absolute;
+            top: -7rem;
+            right: -3rem;
+            width: 21rem;
+            height: 21rem;
+            border: 1px solid rgba(255, 255, 255, .12);
+            border-radius: 50%;
+            box-shadow: 0 0 0 2.5rem rgba(255, 255, 255, .035), 0 0 0 5rem rgba(255, 255, 255, .025);
+            content: "";
+            pointer-events: none;
+        }
+        .hr-evaluations-hero-content {
+            position: relative;
+            z-index: 1;
+        }
+        .hr-evaluations-kicker {
+            display: inline-flex;
+            align-items: center;
+            gap: .5rem;
+            margin-bottom: .85rem;
+            color: #c9e6ff;
+            font-size: .75rem;
+            font-weight: 700;
+            letter-spacing: .12em;
+            text-transform: uppercase;
+        }
+        .hr-evaluations-hero h1 {
+            font-size: clamp(1.75rem, 3vw, 2.4rem);
+            letter-spacing: -.035em;
+        }
+        .hr-evaluations-hero p {
+            max-width: 42rem;
+            color: rgba(255, 255, 255, .78) !important;
+            line-height: 1.65;
+        }
+        .hr-evaluations-back {
+            border: 1px solid rgba(255, 255, 255, .35);
+            border-radius: .75rem;
+            color: #fff;
+            background: rgba(255, 255, 255, .1);
+            white-space: nowrap;
+            transition: background-color .2s ease, transform .2s ease;
+        }
+        .hr-evaluations-back:hover,
+        .hr-evaluations-back:focus {
+            border-color: rgba(255, 255, 255, .55);
+            color: #fff;
+            background: rgba(255, 255, 255, .2);
+            transform: translateY(-1px);
+        }
+        .hr-evaluations-link {
+            display: block;
+            height: 100%;
+            color: inherit;
+            text-decoration: none;
+        }
+        .hr-evaluations-action {
+            position: relative;
+            height: 100%;
+            min-height: 132px;
+            border: 1px solid #e7edf5;
+            border-radius: 1rem;
+            background: #fff;
+            box-shadow: 0 .35rem 1rem rgba(30, 55, 90, .045);
+            transition: border-color .2s ease, box-shadow .2s ease, transform .2s ease;
+        }
+        .hr-evaluations-link:hover .hr-evaluations-action,
+        .hr-evaluations-link:focus-visible .hr-evaluations-action {
+            border-color: #b7d5f1;
+            box-shadow: 0 .8rem 1.8rem rgba(30, 75, 120, .12);
+            transform: translateY(-3px);
+        }
+        .hr-evaluations-action-icon {
+            display: grid;
+            width: 3.25rem;
+            height: 3.25rem;
+            flex: 0 0 3.25rem;
+            place-items: center;
+            border-radius: 1rem;
+            color: #1c5b91;
+            background: #eaf3fc;
+            font-size: 1.45rem;
+        }
+        .hr-evaluations-action h2 {
+            color: #20344d;
+            font-size: 1.05rem;
+            font-weight: 700;
+        }
+        .hr-evaluations-action p {
+            color: #738196 !important;
+            font-size: .9rem;
+            line-height: 1.5;
+        }
+        .hr-evaluations-action-arrow {
+            margin-left: auto;
+            color: #8da0b5;
+            transition: color .2s ease, transform .2s ease;
+        }
+        .hr-evaluations-link:hover .hr-evaluations-action-arrow {
+            color: #1c5b91;
+            transform: translateX(3px);
+        }
+        .hr-evaluations-table-card {
+            overflow: hidden;
+            border: 1px solid #e7edf5;
+            border-radius: 1rem;
+            background: #fff;
+            box-shadow: 0 .45rem 1.5rem rgba(30, 55, 90, .06);
+        }
+        .hr-evaluations-table-heading {
+            padding: 1.25rem 1.5rem;
+            border-bottom: 1px solid #edf1f6;
+        }
+        .hr-evaluations-table-heading h2 {
+            color: #20344d;
+            font-size: 1.05rem;
+            font-weight: 700;
+        }
+        .hr-evaluations-table-heading p {
+            color: #8491a3 !important;
+            font-size: .875rem;
+        }
+        .hr-evaluations-count {
+            padding: .5rem .75rem;
+            border: 1px solid #d5e8f8;
+            border-radius: 999px;
+            color: #1c5b91;
+            background: #eff7fd;
+            font-size: .8rem;
+            font-weight: 700;
+        }
+        .hr-evaluations-table {
+            min-width: 1050px;
+        }
+        .hr-evaluations-table thead th {
+            padding: .9rem 1rem;
+            border-bottom: 1px solid #e8edf4;
+            color: #68788d;
+            background: #f7f9fc;
+            font-size: .72rem;
+            font-weight: 700;
+            letter-spacing: .045em;
+            text-transform: uppercase;
+            white-space: nowrap;
+        }
+        .hr-evaluations-table tbody td {
+            padding: .9rem 1rem;
+            border-color: #eff2f6;
+            color: #35475d;
+        }
+        @@media (max-width: 575.98px) {
+            .hr-evaluations-page {
+                padding-top: 1rem;
+            }
+            .hr-evaluations-hero {
+                border-radius: 1rem;
+            }
+            .hr-evaluations-heading {
+                align-items: flex-start !important;
+                flex-direction: column;
+            }
+            .hr-evaluations-back {
+                align-self: flex-start;
+            }
+            .hr-evaluations-table-heading {
+                padding: 1rem;
+            }
         }
     </style>
 
@@ -39,13 +222,14 @@
         <main b-h41dwzzbbm="" role="main" class="pb-3">
             
 
-<div class="container-fluid py-4">
-    <div class="d-flex justify-content-between align-items-center gap-3 mb-4">
-        <div>
-            <h2 class="text-primary fw-bold mb-1">HR Evaluaciones</h2>
-            <p class="text-muted mb-0">Seguimiento de evaluaciones y autorizaciones por etapa.</p>
+<div class="container-fluid hr-evaluations-page">
+    <div class="hr-evaluations-hero d-flex justify-content-between align-items-center gap-4 mb-4 hr-evaluations-heading">
+        <div class="hr-evaluations-hero-content">
+            <span class="hr-evaluations-kicker"><i class="bi bi-people-fill"></i> Recursos humanos</span>
+            <h1 class="fw-bold mb-2">Evaluaciones</h1>
+            <p class="mb-0">Seguimiento de evaluaciones y autorizaciones por etapa. Administra el proceso y consulta el avance del personal desde un solo lugar.</p>
         </div>
-        <a href="/Frontend/Pages/Admi/AdminLogin.html" class="btn btn-primary">
+        <a href="/Frontend/Pages/Admi/AdminLogin.html" class="btn hr-evaluations-back">
             <i class="bi bi-arrow-left"></i> Regresar
         </a>
     </div>
@@ -53,43 +237,48 @@
 
     <div class="row g-3 mb-4">
             <div class="col-md-6 col-xl-4">
-                <a class="text-decoration-none" href="/frontend/Pages/Admi/HR/HREvaMod/HRAdmiVista.html">
-                    <div class="card border-0 shadow-sm h-100">
-                        <div class="card-body d-flex align-items-center gap-3">
-                            <div class="display-6 text-primary"><i class="bi bi-gear"></i></div>
+                <a class="hr-evaluations-link" href="/frontend/Pages/Admi/HR/HREvaMod/HRAdmiVista.html">
+                    <div class="card hr-evaluations-action">
+                        <div class="card-body d-flex align-items-center gap-3 p-4">
+                            <span class="hr-evaluations-action-icon"><i class="bi bi-gear-fill"></i></span>
                             <div>
-                                <h5 class="mb-1">Administrador</h5>
-                                <p class="text-muted mb-0">Alta de empleados, reglas y workflow.</p>
+                                <h2 class="mb-1">Administrador</h2>
+                                <p class="mb-0">Alta de empleados, reglas y workflow.</p>
                             </div>
+                            <i class="bi bi-arrow-up-right hr-evaluations-action-arrow"></i>
                         </div>
                     </div>
                 </a>
             </div>
 
             <div class="col-md-6 col-xl-4">
-                <a class="text-decoration-none" href="/frontend/Pages/Admi/HR/HREvaMod/EvaluacionModAdm.html">
-                    <div class="card border-0 shadow-sm h-100">
-                        <div class="card-body d-flex align-items-center gap-3">
-                            <div class="display-6 text-primary"><i class="bi bi-star-half"></i></div>
+                <a class="hr-evaluations-link" href="/frontend/Pages/Admi/HR/HREvaMod/EvaluacionModAdm.html">
+                    <div class="card hr-evaluations-action">
+                        <div class="card-body d-flex align-items-center gap-3 p-4">
+                            <span class="hr-evaluations-action-icon"><i class="bi bi-clipboard2-check-fill"></i></span>
                             <div>
-                                <h5 class="mb-1">Evaluaciones</h5>
-                                <p class="text-muted mb-0">Flujo: documentos primero, comentarios y calificación al final.</p>
+                                <h2 class="mb-1">Evaluaciones</h2>
+                                <p class="mb-0">Documentos primero; comentarios y calificación al final.</p>
                             </div>
+                            <i class="bi bi-arrow-up-right hr-evaluations-action-arrow"></i>
                         </div>
                     </div>
                 </a>
             </div>
     </div>
 
-    <div class="card border-0 shadow-sm">
-        <div class="card-header bg-white d-flex justify-content-between align-items-center">
-            <h5 class="mb-0">Estatus de empleados</h5>
-            <span class="badge bg-primary">10 registros</span>
+    <div class="card hr-evaluations-table-card">
+        <div class="card-header bg-white d-flex justify-content-between align-items-center gap-3 hr-evaluations-table-heading">
+            <div>
+                <h2 class="mb-1"><i class="bi bi-list-check me-2 text-primary"></i>Estatus de empleados</h2>
+                <p class="mb-0">Consulta el avance y las autorizaciones de cada evaluación.</p>
+            </div>
+            <span class="hr-evaluations-count"><i class="bi bi-person-lines-fill me-1"></i>10 registros</span>
         </div>
         <div class="card-body p-0">
             <div class="table-responsive">
-                <table class="table table-hover align-middle mb-0">
-                    <thead class="table-light">
+                <table class="table table-hover align-middle mb-0 hr-evaluations-table">
+                    <thead>
                         <tr>
                             <th>Empleado</th>
                             <th>Num.</th>

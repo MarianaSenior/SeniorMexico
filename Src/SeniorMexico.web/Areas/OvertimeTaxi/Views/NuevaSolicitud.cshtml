@@ -22,9 +22,10 @@
 
     
     <link href="/css/modern-ui.css" rel="stylesheet" />
+    <link href="/css/overtime-taxi.css" rel="stylesheet" />
 </head>
 
-<body>
+<body class="overtime-module">
     <header b-h41dwzzbbm="">
         <nav b-h41dwzzbbm="" class="navbar navbar-expand-sm navbar-toggleable-sm navbar-light bg-white border-bottom box-shadow mb-3">
             <div b-h41dwzzbbm="" class="container-fluid">
@@ -35,22 +36,37 @@
         </nav>
     </header>
 
-    <div b-h41dwzzbbm="" class="container flex-grow-1">
+    <div b-h41dwzzbbm="" class="container-fluid flex-grow-1">
         <main b-h41dwzzbbm="" role="main" class="pb-3">
             
 
 
-<div class="w-100 p-2" style="max-width: 100vw; margin: 0;">    
+<div class="container-fluid overtime-page overtime-form-page">
+    <section class="overtime-page-hero d-flex justify-content-between align-items-center gap-4 mb-4">
+        <div class="overtime-hero-content">
+            <span class="overtime-page-kicker">Gestión de tiempo extra y taxi</span>
+            <h1 class="fw-bold">Nueva solicitud</h1>
+            <p>Completa la información general, agrega al personal y revisa las firmas requeridas antes de guardar.</p>
+        </div>
+        <a href="/Frontend/Pages/Admi/Extratime_Taxi/Approbals.html" class="btn overtime-back-button">
+            <i class="bi bi-arrow-left me-1" aria-hidden="true"></i>Volver a solicitudes
+        </a>
+    </section>
 
-    <div class="card shadow-lg border-0">
+    <div class="card overtime-form-card">
         <div class="card-body">
-            <h2 class="card-title text-primary mb-4">
+            <div class="overtime-form-heading mb-4">
+                <h2 class="card-title mb-2">
                 <i class="bi bi-file-earmark-plus"></i> Formato para autorización de tiempo extra &amp; tiempo x tiempo &amp; servicio de taxi
-            </h2>
+                </h2>
+                <p class="mb-0">Los campos marcados son necesarios para completar y enviar la solicitud.</p>
+            </div>
 
             <form method="post" class="needs-validation" novalidate="" action="/Overtime/Create">
                 <!-- Información General -->
-                <div class="row g-3 mb-3">
+                <section class="overtime-request-section">
+                    <h3 class="overtime-section-heading"><i class="bi bi-card-list"></i>Información general</h3>
+                    <div class="row g-3 mb-3">
                     <div class="col-md-2">
                         <label class="form-label fw-bold">Semana</label>
                         <input class="form-control" value="51" readonly="" type="number" data-val="true" data-val-required="The Week field is required." id="Week" name="Week"><input name="__Invariant" type="hidden" value="Week">
@@ -91,34 +107,51 @@
                         <input type="text" class="form-control" value="Administrador" readonly="">
                         <input type="hidden" value="1" data-val="true" data-val-required="El campo Supervisor es obligatorio." id="Supervisor_ID" name="Supervisor_ID">
                     </div>
-                </div>
+                    </div>
+                </section>
 
                 <!-- Tipo de registro -->
-                <div class="row mb-3">
-                    <div class="col-md-4">
-                        <label class="form-label fw-bold">Tipo de registro</label>
-                        <select id="type-global" class="form-select" required="" data-val="true" data-val-length="The field Type must be a string with a maximum length of 20." data-val-length-max="20" data-val-required="The Type field is required." name="Type">
-                            <option value="" selected="selected">-- Selecciona --</option>
-                            <option value="Tiempo x Tiempo">Tiempo x Tiempo</option>
-                            <option value="Tiempo Extra">Tiempo Extra</option>
-                        </select>
-                        <div class="invalid-feedback">Seleccione un tipo de registro</div>
+                <section class="overtime-request-section overtime-type-section">
+                    <h3 class="overtime-section-heading"><i class="bi bi-clock-history"></i>Tipo de registro</h3>
+                    <div class="row mb-3">
+                        <div class="col-md-5 col-lg-4">
+                            <label class="form-label fw-bold">Tipo de registro</label>
+                            <select id="type-global" class="form-select" required="" data-val="true" data-val-length="The field Type must be a string with a maximum length of 20." data-val-length-max="20" data-val-required="The Type field is required." name="Type">
+                                <option value="" selected="selected">-- Selecciona --</option>
+                                <option value="Tiempo x Tiempo">Tiempo x Tiempo</option>
+                                <option value="Tiempo Extra">Tiempo Extra</option>
+                            </select>
+                            <div class="invalid-feedback">Seleccione un tipo de registro</div>
+                        </div>
                     </div>
-                </div>
+                </section>
 
                 <hr class="my-4">
 
                 <!-- Mensajes de compromiso -->
-                <div class="alert alert-info p-3 mb-3" style="font-size: 0.9rem; line-height: 1.4;">
-                    <p><strong>Compromiso del empleado:</strong> Me comprometo a realizar todas las actividades que la Empresa, Gerente, B.Unit Leader, Supervisor y/o Líder me asignen, en caso de <strong>NO cumplir</strong> con el compromiso adquirido seré acreedor a la medida disciplinaria que la empresa considere.</p>
-                    <p><strong>Nota 1:</strong> En caso de no asistir por causa justificada, presentaré mi justificante al día siguiente a mi supervisor y/o RH.</p>
-                    <p><strong>Nota 2:</strong> En caso de tener algún compromiso personal, debo notificar a mi supervisor mínimo un día antes de la fecha comprometida.</p>
+                <div class="alert alert-info p-3 mb-3 overtime-commitment">
+                    <div class="d-flex align-items-start gap-3">
+                        <i class="bi bi-info-circle-fill overtime-commitment-icon" aria-hidden="true"></i>
+                        <div>
+                            <p><strong>Compromiso del empleado:</strong> Me comprometo a realizar todas las actividades que la Empresa, Gerente, B.Unit Leader, Supervisor y/o Líder me asignen, en caso de <strong>NO cumplir</strong> con el compromiso adquirido seré acreedor a la medida disciplinaria que la empresa considere.</p>
+                            <p><strong>Nota 1:</strong> En caso de no asistir por causa justificada, presentaré mi justificante al día siguiente a mi supervisor y/o RH.</p>
+                            <p><strong>Nota 2:</strong> En caso de tener algún compromiso personal, debo notificar a mi supervisor mínimo un día antes de la fecha comprometida.</p>
+                        </div>
+                    </div>
                 </div>
 
                 <!-- Tabla de Empleados -->
-                <h4 class="text-secondary mb-3">Empleados</h4>
-                <div class="table-responsive">
-                    <table class="table table-striped table-bordered align-middle text-center" id="empleados-table" style="font-size: 0.9rem; min-width: 1500px;">
+                <div class="overtime-section-toolbar">
+                    <div>
+                        <h3 class="overtime-section-heading"><i class="bi bi-people"></i>Empleados</h3>
+                        <p class="overtime-section-description">Agrega a cada persona y completa su horario, transporte y justificación.</p>
+                    </div>
+                    <button type="button" class="btn btn-outline-primary overtime-add-employee" id="add-employee">
+                        <i class="bi bi-person-plus me-1" aria-hidden="true"></i>Agregar empleado
+                    </button>
+                </div>
+                <div class="table-responsive overtime-table-wrap">
+                    <table class="table table-striped table-bordered align-middle text-center overtime-employees-table" id="empleados-table">
                         <thead class="table-primary">
                             <tr>
                                 <th rowspan="2">#</th>
@@ -153,16 +186,17 @@
                         <tbody></tbody>
                     </table>
                 </div>
-                <button type="button" class="btn btn-outline-primary mt-2" id="add-employee">
-                    <i class="bi bi-person-plus"></i> Agregar empleado
-                </button>
-
                 <!-- Firmas de Aprobación -->
                 <hr class="my-4">
-                <h4 class="text-secondary mb-3">Firmas de Aprobación</h4>
+                <div class="overtime-section-toolbar">
+                    <div>
+                        <h3 class="overtime-section-heading"><i class="bi bi-pen"></i>Firmas de aprobación</h3>
+                        <p class="overtime-section-description">Revisa la ruta de autorización asignada a esta solicitud.</p>
+                    </div>
+                </div>
                 <div class="row g-3">
                         <div class="col-md-6">
-                            <div class="card shadow-sm border-0">
+                            <div class="card overtime-signature-card">
                                 <div class="card-body text-center">
                                     <h6 class="card-title text-primary">Supervisor y/o Jefe del Area</h6>
 
@@ -172,7 +206,7 @@
                             </div>
                         </div>
                         <div class="col-md-6">
-                            <div class="card shadow-sm border-0">
+                            <div class="card overtime-signature-card">
                                 <div class="card-body text-center">
                                     <h6 class="card-title text-primary">Business Unit Leader</h6>
 
@@ -181,7 +215,7 @@
                             </div>
                         </div>
                         <div class="col-md-6">
-                            <div class="card shadow-sm border-0">
+                            <div class="card overtime-signature-card">
                                 <div class="card-body text-center">
                                     <h6 class="card-title text-primary">Gerente de Finanzas</h6>
 
@@ -190,7 +224,7 @@
                             </div>
                         </div>
                         <div class="col-md-6">
-                            <div class="card shadow-sm border-0">
+                            <div class="card overtime-signature-card">
                                 <div class="card-body text-center">
                                     <h6 class="card-title text-primary">Gerente de Operaciones</h6>
 
@@ -199,7 +233,7 @@
                             </div>
                         </div>
                         <div class="col-md-6">
-                            <div class="card shadow-sm border-0">
+                            <div class="card overtime-signature-card">
                                 <div class="card-body text-center">
                                     <h6 class="card-title text-primary">Site Director</h6>
 
@@ -209,7 +243,7 @@
                         </div>
                 </div>
 
-                <div class="mt-4 text-end">
+                <div class="mt-4 overtime-form-actions">
                     <a class="btn btn-secondary btn-lg shadow me-2" href="/frontend/Pages/Admi/Extratime_Taxi/Approbals.html">
                         <i class="bi bi-arrow-left-circle"></i> Regresar
                     </a>

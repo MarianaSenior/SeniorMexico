@@ -7,30 +7,39 @@
     <link rel="stylesheet" href="css/bootstrap.min.css">
     <link rel="stylesheet" href="css/app.css">
     <link rel="icon" type="image/png" href="favicon.png">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css">
 
     <!--!--><!--!--><!--!--><title>Inventory Management</title><!--!--><!--!--><!--!-->
     <link href="/css/modern-ui.css" rel="stylesheet" />
+    <link href="/css/app-mro.css" rel="stylesheet" />
 </head>
-<body>
+<body class="mro-module">
     <app>
         <!--!--><!--!--><!--!--><!--!--><!--!--><!--!--><div class="main-layout" b-cv8b3ffl90=""><div class="content px-4" b-cv8b3ffl90=""><!--!--><!--!--><!--!--><!--!-->
 
-<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css">
-
-<!--!--><style>
-    body { background: #f3f6fa; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; }
-    .table-danger { background-color: #f8d7da !important; }
-    .table-warning { background-color: #fff3cd !important; }
-</style>
-
-<div class="container my-5" style="max-width: 1200px;"><div class="d-flex justify-content-between align-items-center px-4 py-3 rounded-top-4 shadow-sm" style="background: linear-gradient(90deg, #0d6efd, #0b5ed7); color:white;"><!--!--><h2 class="m-0 fw-bold"><i class="bi bi-archive me-2"></i>APP MRO</h2>
-        <span class="badge rounded-pill bg-white text-primary me-3"><!--!--><i class="bi bi-person-circle me-1"></i>
-            Administrador</span><!--!--><a href="/Frontend/Pages/Admi/AdminLogin.html" class="btn btn-outline-light btn-sm"><i class="bi bi-arrow-left-circle me-1"></i> Regresar
-            </a></div><!--!-->
+<main class="mro-page">
+    <header class="mro-hero">
+        <div class="mro-hero-copy">
+            <span class="mro-kicker">Warehouse · Inventory management</span>
+            <h1><i class="bi bi-box-seam me-2" aria-hidden="true"></i>APP MRO</h1>
+            <p>Manage material records, stock levels and warehouse activity in one place.</p>
+        </div>
+        <div class="mro-hero-actions">
+            <span class="mro-user"><i class="bi bi-person-circle" aria-hidden="true"></i>Administrador</span>
+            <a href="/Frontend/Pages/Admi/AdminLogin.html" class="btn mro-back-button">
+                <i class="bi bi-arrow-left me-1" aria-hidden="true"></i>Regresar
+            </a>
+        </div>
+    </header>
 
     
-    <div class="bg-white shadow-sm rounded-4 p-3" style="position: sticky; top: 0; z-index: 105;"><div class="d-flex flex-wrap gap-2 mb-3"><button class="btn btn-primary flex-grow-1 flex-md-auto"><!--!--><i class="bi bi-plus-circle me-2"></i>Register Entry
+    <section class="mro-panel mro-controls">
+        <div class="mro-section-heading">
+            <div><span class="mro-eyebrow">WORKSPACE</span><h2>Inventory actions</h2></div>
+            <p>Quick access to stock movements and material records.</p>
+        </div>
+        <div class="mro-action-grid"><button class="btn btn-primary flex-grow-1 flex-md-auto"><!--!--><i class="bi bi-plus-circle me-2"></i>Register Entry
             </button><!--!-->
             <button class="btn btn-warning flex-grow-1 flex-md-auto"><!--!--><i class="bi bi-dash-circle me-2"></i>Register Exit
             </button><!--!-->
@@ -45,13 +54,20 @@
             <button class="btn btn-outline-primary flex-grow-1 flex-md-auto"><!--!--><i class="bi bi-file-earmark-excel me-2"></i>Export Excel
             </button><!--!-->
             <button class="btn btn-outline-secondary flex-grow-1 flex-md-auto"><!--!--><i class="bi bi-upload me-2"></i>Upload Excel
-            </button></div><!--!-->
+            </button></div>
 
         
-        <div class="row g-2"><div class="col-md-3"><input type="text" class="form-control form-control-sm rounded-pill" placeholder="Filter by Code"></div><!--!-->
-            <div class="col-md-3"><input type="text" class="form-control form-control-sm rounded-pill" placeholder="Filter by Item"></div><!--!-->
-            <div class="col-md-3"><input type="text" class="form-control form-control-sm rounded-pill" placeholder="Filter by Building"></div><!--!-->
-            <div class="col-md-3"><input type="text" class="form-control form-control-sm rounded-pill" placeholder="Filter by U/M"></div></div></div><div class="table-responsive shadow-sm rounded-4 border border-light p-2 mt-3"><table class="table table-hover align-middle mb-0"><!--!--><thead class="table-dark text-uppercase fw-semibold"><tr><th>Code</th>
+        <div class="mro-filter-heading"><i class="bi bi-funnel" aria-hidden="true"></i><h3>Filter inventory</h3></div>
+        <div class="mro-filter-grid">
+            <label><span>Code</span><input type="text" class="form-control" placeholder="Filter by Code" aria-label="Filter by code"></label>
+            <label><span>Item</span><input type="text" class="form-control" placeholder="Filter by Item" aria-label="Filter by item"></label>
+            <label><span>Building</span><input type="text" class="form-control" placeholder="Filter by Building" aria-label="Filter by building"></label>
+            <label><span>Unit of measure</span><input type="text" class="form-control" placeholder="Filter by U/M" aria-label="Filter by unit of measure"></label>
+        </div>
+    </section>
+    <section class="mro-table-section">
+        <div class="mro-table-heading"><div><span class="mro-eyebrow">STOCK OVERVIEW</span><h2>Materials inventory</h2></div></div>
+        <div class="table-responsive mro-table-wrap"><table class="table table-hover align-middle mb-0"><!--!--><thead class="text-uppercase fw-semibold"><tr><th>Code</th>
                     <th>Item</th>
                     <th>Stock Status</th>
                     <th>Building</th>
@@ -68,6 +84,12 @@
                     <th>Business Unit</th>
                     <th>Purchasing System</th>
                     <th>User</th></tr></thead>
+                <tbody>
+                    <tr><td colspan="17" class="mro-empty-state"><i class="bi bi-inboxes" aria-hidden="true"></i><span>No inventory records to display.</span></td></tr>
+                </tbody>
+            </table></div>
+        </section>
+    </main>
      
 
     <script src="js/site.js"></script>
@@ -102,4 +124,6 @@
         © 2027 - Sistema Integral de Gestión
     </footer>
 
+</div></div>
+</app>
 </body></html>

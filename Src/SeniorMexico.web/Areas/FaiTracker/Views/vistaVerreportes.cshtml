@@ -22,9 +22,10 @@
 
     
     <link href="/css/modern-ui.css" rel="stylesheet" />
+    <link href="/css/fai-tracker.css" rel="stylesheet" />
 </head>
 
-<body>
+<body class="fai-module">
     <header b-h41dwzzbbm="">
         <nav b-h41dwzzbbm="" class="navbar navbar-expand-sm navbar-toggleable-sm navbar-light bg-white border-bottom box-shadow mb-3">
             <div b-h41dwzzbbm="" class="container-fluid">
@@ -35,20 +36,24 @@
         </nav>
     </header>
 
-    <div b-h41dwzzbbm="" class="container flex-grow-1">
-        <main b-h41dwzzbbm="" role="main" class="pb-3">
+    <div b-h41dwzzbbm="" class="container-fluid flex-grow-1">
+        <main b-h41dwzzbbm="" role="main" class="pb-3 fai-page fai-detail-page">
             
 
-<h2 class="mb-4">Detalles del Proyecto</h2>
+<section class="fai-page-hero">
+    <div class="fai-page-hero-content">
+        <span class="fai-page-kicker">First Article Inspection</span>
+        <h1>Detalles del proyecto</h1>
+        <p>Revisa las fechas, la duración y el porcentaje completado en cada fase.</p>
+    </div>
+    <div class="fai-page-actions">
+        <a class="btn btn-outline-light" href="/frontend/Pages/Admi/FAI/VerReportes.html">
+            <i class="bi bi-arrow-left me-1" aria-hidden="true"></i>Volver a proyectos
+        </a>
+    </div>
+</section>
 
-<!-- Botón para regresar a la selección de proyectos -->
-<div class="mb-4">
-    <a class="btn btn-success" href="/frontend/Pages/Admi/FAI/VerReportes.html">
-        Regresar a Selección de Proyecto
-    </a>
-</div>
-
-    <div class="card mb-4 shadow-sm">
+    <div class="card mb-4 fai-report-card">
         <div class="card-header bg-primary text-white d-flex justify-content-between align-items-center">
             <div>
                 <strong>Project:</strong> 1 |
