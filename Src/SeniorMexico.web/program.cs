@@ -123,6 +123,10 @@ app.MapControllerRoute(
     name: "default",
     pattern: "{controller=Home}/{action=Index}/{id?}");
 
+app.MapGet("/favicon.ico", () => Results.File(
+    Path.Combine(app.Environment.WebRootPath, "images", "user-192.png"),
+    "image/png"));
+
 app.MapPost("/{**path}", () => Results.Problem(
     title: "Acción pendiente",
     detail: "No se guardó ningún cambio. Esta operación se habilitará al conectar la base SQL Server.",
