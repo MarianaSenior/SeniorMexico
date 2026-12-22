@@ -247,6 +247,7 @@
 }
 
 @media (max-width: 900px) {
+
     .mro-action-grid,
     .mro-filter-grid {
         grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -259,6 +260,7 @@
 }
 
 @media (max-width: 560px) {
+
     .mro-action-grid,
     .mro-filter-grid {
         grid-template-columns: 1fr;

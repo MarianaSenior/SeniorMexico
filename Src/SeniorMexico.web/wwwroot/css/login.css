@@ -47,7 +47,7 @@
     font-size: 1.15rem;
 }
 
-.login-brand > span:last-child {
+.login-brand>span:last-child {
     display: grid;
     gap: 0.08rem;
 }
@@ -187,7 +187,7 @@
     text-align: center;
 }
 
-.login-brand-panel > p {
+.login-brand-panel>p {
     max-width: 24rem;
     margin: 0;
     color: #dcecf9 !important;
@@ -264,12 +264,12 @@
     color: #355a78;
 }
 
-.login-notice > i {
+.login-notice>i {
     margin-top: 0.1rem;
     color: var(--login-blue);
 }
 
-.login-notice > div {
+.login-notice>div {
     display: grid;
     gap: 0.2rem;
 }
@@ -296,7 +296,7 @@
     position: relative;
 }
 
-.login-input-wrap > i {
+.login-input-wrap>i {
     position: absolute;
     z-index: 1;
     top: 50%;
@@ -401,6 +401,7 @@
 }
 
 @media (max-width: 767.98px) {
+
     .login-topbar,
     .login-main {
         width: min(100% - 2rem, 35rem);
@@ -439,7 +440,7 @@
         font-size: 1.9rem;
     }
 
-    .login-brand-panel > p {
+    .login-brand-panel>p {
         max-width: 25rem;
         font-size: 0.9rem;
     }

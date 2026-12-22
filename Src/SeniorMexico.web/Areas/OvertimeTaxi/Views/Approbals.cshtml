@@ -1,4 +1,6 @@
-<html lang="en"><head>
+<html lang="en">
+
+<head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Lista de Solicitudes</title>
@@ -13,16 +15,20 @@
             min-height: 100vh;
             background: #f3f6fb;
         }
+
         main {
             flex: 1;
         }
+
         footer {
             margin-top: auto;
         }
+
         .approvals-page {
             max-width: 1440px;
             padding: 1.5rem clamp(1rem, 3vw, 2.5rem) 2.5rem;
         }
+
         .approvals-hero {
             position: relative;
             overflow: hidden;
@@ -32,6 +38,7 @@
             background: linear-gradient(120deg, #17365d 0%, #205f91 100%);
             box-shadow: 0 1rem 2.5rem rgba(23, 54, 93, .16);
         }
+
         .approvals-hero::after {
             position: absolute;
             top: -8rem;
@@ -44,10 +51,12 @@
             content: "";
             pointer-events: none;
         }
+
         .approvals-hero-content {
             position: relative;
             z-index: 1;
         }
+
         .approvals-session {
             display: inline-flex;
             align-items: center;
@@ -60,6 +69,7 @@
             background: rgba(255, 255, 255, .1);
             font-size: .82rem;
         }
+
         .approvals-kicker {
             display: block;
             margin-bottom: .5rem;
@@ -69,15 +79,18 @@
             letter-spacing: .12em;
             text-transform: uppercase;
         }
+
         .approvals-hero h1 {
             font-size: clamp(1.75rem, 3vw, 2.35rem);
             letter-spacing: -.035em;
         }
+
         .approvals-hero p {
             max-width: 42rem;
             color: rgba(255, 255, 255, .78) !important;
             line-height: 1.6;
         }
+
         .approvals-back {
             border: 1px solid rgba(255, 255, 255, .35);
             border-radius: .75rem;
@@ -86,6 +99,7 @@
             white-space: nowrap;
             transition: background-color .2s ease, transform .2s ease;
         }
+
         .approvals-back:hover,
         .approvals-back:focus {
             border-color: rgba(255, 255, 255, .55);
@@ -93,6 +107,7 @@
             background: rgba(255, 255, 255, .2);
             transform: translateY(-1px);
         }
+
         .approvals-table-card {
             overflow: hidden;
             border: 1px solid #e7edf5;
@@ -100,27 +115,33 @@
             background: #fff;
             box-shadow: 0 .45rem 1.5rem rgba(30, 55, 90, .06);
         }
+
         .approvals-table-toolbar {
             padding: 1.25rem 1.5rem;
             border-bottom: 1px solid #edf1f6;
         }
+
         .approvals-table-toolbar h2 {
             color: #20344d;
             font-size: 1.05rem;
             font-weight: 700;
         }
+
         .approvals-table-toolbar p {
             color: #8491a3 !important;
             font-size: .875rem;
         }
+
         .approvals-new-request {
             border-radius: .7rem;
             box-shadow: 0 .3rem .8rem rgba(25, 135, 84, .16);
             white-space: nowrap;
         }
+
         .approvals-table {
             min-width: 720px;
         }
+
         .approvals-table thead th {
             padding: .9rem 1rem;
             border-bottom: 1px solid #e8edf4;
@@ -132,18 +153,22 @@
             text-transform: uppercase;
             white-space: nowrap;
         }
+
         .approvals-table tbody td {
             padding: 1rem;
             border-color: #eff2f6;
             color: #35475d;
             vertical-align: middle;
         }
+
         .approvals-table tbody tr {
             transition: background-color .15s ease;
         }
+
         .approvals-table tbody tr:hover {
             background: #f8fbff;
         }
+
         .approvals-id {
             display: inline-grid;
             min-width: 2rem;
@@ -155,6 +180,7 @@
             background: #eaf3fc;
             font-weight: 700;
         }
+
         .approvals-type,
         .approvals-area {
             display: inline-flex;
@@ -166,33 +192,41 @@
             font-weight: 600;
             white-space: nowrap;
         }
+
         .approvals-type {
             color: #5d4a9a;
             background: #f1edfc;
         }
+
         .approvals-area {
             color: #456179;
             background: #edf3f7;
         }
+
         .approvals-details {
             border-radius: .65rem;
             font-weight: 600;
             white-space: nowrap;
         }
+
         @@media (max-width: 575.98px) {
             .approvals-page {
                 padding-top: 1rem;
             }
+
             .approvals-hero {
                 border-radius: 1rem;
             }
+
             .approvals-hero-heading {
                 align-items: flex-start !important;
                 flex-direction: column;
             }
+
             .approvals-back {
                 align-self: flex-start;
             }
+
             .approvals-table-toolbar {
                 align-items: flex-start !important;
                 flex-direction: column;
@@ -208,9 +242,12 @@
 
 <body class="overtime-module">
     <header b-h41dwzzbbm="">
-        <nav b-h41dwzzbbm="" class="navbar navbar-expand-sm navbar-toggleable-sm navbar-light bg-white border-bottom box-shadow mb-3">
+        <nav b-h41dwzzbbm=""
+             class="navbar navbar-expand-sm navbar-toggleable-sm navbar-light bg-white border-bottom box-shadow mb-3">
             <div b-h41dwzzbbm="" class="container-fluid">
-                <button b-h41dwzzbbm="" class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target=".navbar-collapse" aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation">
+                <button b-h41dwzzbbm="" class="navbar-toggler" type="button" data-bs-toggle="collapse"
+                        data-bs-target=".navbar-collapse" aria-controls="navbarSupportedContent" aria-expanded="false"
+                        aria-label="Toggle navigation">
                     <span b-h41dwzzbbm="" class="navbar-toggler-icon"></span>
                 </button>
             </div>
@@ -221,122 +258,140 @@
         <main b-h41dwzzbbm="" role="main" class="pb-3">
             
 
-<div class="container-fluid overtime-page approvals-page">
-    <section class="approvals-hero d-flex justify-content-between align-items-center gap-4 mb-4 approvals-hero-heading">
-        <div class="approvals-hero-content">
-            <div class="approvals-session">
-                <i class="bi bi-person-circle" aria-hidden="true"></i>
-                <span>Sesión iniciada como <strong>Administrador</strong></span>
-            </div>
-            <span class="approvals-kicker">Gestión de tiempo extra y taxi</span>
-            <h1 class="fw-bold mb-2">Lista de solicitudes</h1>
-            <p class="mb-0">Revisa las solicitudes registradas y abre sus detalles para consultar la información y las autorizaciones.</p>
-        </div>
-        <a href="/Frontend/Pages/Admi/AdminLogin.html" class="btn approvals-back">
-            <i class="bi bi-arrow-left me-1" aria-hidden="true"></i>Regresar
-        </a>
-    </section>
+            <div class="container-fluid overtime-page approvals-page">
+                <section
+                    class="approvals-hero d-flex justify-content-between align-items-center gap-4 mb-4 approvals-hero-heading">
+                    <div class="approvals-hero-content">
+                        <div class="approvals-session">
+                            <i class="bi bi-person-circle" aria-hidden="true"></i>
+                            <span>Sesión iniciada como <strong>Administrador</strong></span>
+                        </div>
+                        <span class="approvals-kicker">Gestión de tiempo extra y taxi</span>
+                        <h1 class="fw-bold mb-2">Lista de solicitudes</h1>
+                        <p class="mb-0">Revisa las solicitudes registradas y abre sus detalles para consultar la
+                            información y las autorizaciones.</p>
+                        </div>
+                        <a href="/Frontend/Pages/Admi/AdminLogin.html" class="btn approvals-back">
+                            <i class="bi bi-arrow-left me-1" aria-hidden="true"></i>Regresar
+                        </a>
+                    </section>
 
-    <section class="card approvals-table-card">
-        <div class="card-header bg-white d-flex justify-content-between align-items-center gap-3 approvals-table-toolbar">
-            <div>
-                <h2 class="mb-1"><i class="bi bi-inboxes me-2 text-primary" aria-hidden="true"></i>Solicitudes registradas</h2>
-                <p class="mb-0">Consulta semana, fecha, tipo de solicitud y área.</p>
-            </div>
-            <a class="btn btn-success approvals-new-request" href="/Frontend/Pages/Admi/Extratime_Taxi/NuevaSolicitud.html">
-                <i class="bi bi-plus-lg me-1" aria-hidden="true"></i>Nueva solicitud
-            </a>
-        </div>
-        <div class="card-body p-0">
-            <div class="table-responsive">
-                <table class="table table-hover align-middle mb-0 approvals-table">
-                    <thead>
-                        <tr>
-                            <th scope="col">ID</th>
-                            <th scope="col">Semana</th>
-                            <th scope="col">Fecha</th>
-                            <th scope="col">Tipo</th>
-                            <th scope="col">Área</th>
-                            <th scope="col">Acciones</th>
-                        </tr>
-                    </thead>
-                    <tbody>
-                        <tr>
-                            <td><span class="approvals-id">1</span></td>
-                            <td>43</td>
-                            <td><i class="bi bi-calendar3 me-2 text-secondary" aria-hidden="true"></i>2025-10-20</td>
-                            <td><span class="approvals-type"><i class="bi bi-arrow-left-right" aria-hidden="true"></i>Tiempo x Tiempo</span></td>
-                            <td><span class="approvals-area"><i class="bi bi-geo-alt" aria-hidden="true"></i>AERO</span></td>
-                            <td>
-                                <a href="/Frontend/Pages/Admi/Extratime_Taxi/DetallesSolHEAERO.html" class="btn btn-primary btn-sm approvals-details">
-                                    <i class="bi bi-eye me-1" aria-hidden="true"></i>Ver detalles
+                    <section class="card approvals-table-card">
+                        <div
+                            class="card-header bg-white d-flex justify-content-between align-items-center gap-3 approvals-table-toolbar">
+                            <div>
+                                <h2 class="mb-1"><i class="bi bi-inboxes me-2 text-primary"
+                                                        aria-hidden="true"></i>Solicitudes registradas</h2>
+                                    <p class="mb-0">Consulta semana, fecha, tipo de solicitud y área.</p>
+                                </div>
+                                <a class="btn btn-success approvals-new-request"
+                                   href="/Frontend/Pages/Admi/Extratime_Taxi/NuevaSolicitud.html">
+                                    <i class="bi bi-plus-lg me-1" aria-hidden="true"></i>Nueva solicitud
                                 </a>
-                            </td>
-                        </tr>
-                        <tr>
-                            <td><span class="approvals-id">2</span></td>
-                            <td>40</td>
-                            <td><i class="bi bi-calendar3 me-2 text-secondary" aria-hidden="true"></i>2026-09-29</td>
-                            <td><span class="approvals-type"><i class="bi bi-clock-history" aria-hidden="true"></i>Tiempo Extra</span></td>
-                            <td><span class="approvals-area"><i class="bi bi-geo-alt" aria-hidden="true"></i>CNC</span></td>
-                            <td>
-                                <a href="/Frontend/Pages/Admi/Extratime_Taxi/DetallesSolHECNC.html" class="btn btn-primary btn-sm approvals-details">
-                                    <i class="bi bi-eye me-1" aria-hidden="true"></i>Ver detalles
-                                </a>
-                            </td>
-                        </tr>
-                        <tr>
-                            <td><span class="approvals-id">5</span></td>
-                            <td>40</td>
-                            <td><i class="bi bi-calendar3 me-2 text-secondary" aria-hidden="true"></i>2026-10-01</td>
-                            <td><span class="approvals-type"><i class="bi bi-clock-history" aria-hidden="true"></i>Tiempo Extra</span></td>
-                            <td><span class="approvals-area"><i class="bi bi-geo-alt" aria-hidden="true"></i>INSULACION</span></td>
-                            <td>
-                                <a href="/Frontend/Pages/Admi/Extratime_Taxi/DetallesSolINSULACION.html" class="btn btn-primary btn-sm approvals-details">
-                                    <i class="bi bi-eye me-1" aria-hidden="true"></i>Ver detalles
-                                </a>
-                            </td>
-                        </tr>
-                    </tbody>
-                </table>
-            </div>
-        </div>
-    </section>
-</div>
+                            </div>
+                            <div class="card-body p-0">
+                                <div class="table-responsive">
+                                    <table class="table table-hover align-middle mb-0 approvals-table">
+                                        <thead>
+                                            <tr>
+                                                <th scope="col">ID</th>
+                                                <th scope="col">Semana</th>
+                                                <th scope="col">Fecha</th>
+                                                <th scope="col">Tipo</th>
+                                                <th scope="col">Área</th>
+                                                <th scope="col">Acciones</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody>
+                                            <tr>
+                                                <td><span class="approvals-id">1</span></td>
+                                                <td>43</td>
+                                                <td><i class="bi bi-calendar3 me-2 text-secondary"
+                                                           aria-hidden="true"></i>2025-10-20</td>
+                                                    <td><span class="approvals-type"><i class="bi bi-arrow-left-right"
+                                                                                            aria-hidden="true"></i>Tiempo x Tiempo</span></td>
+                                                        <td><span class="approvals-area"><i class="bi bi-geo-alt"
+                                                                                                aria-hidden="true"></i>AERO</span></td>
+                                                            <td>
+                                                                <a href="/Frontend/Pages/Admi/Extratime_Taxi/DetallesSolHEAERO.html"
+                                                                   class="btn btn-primary btn-sm approvals-details">
+                                                                    <i class="bi bi-eye me-1" aria-hidden="true"></i>Ver detalles
+                                                                </a>
+                                                            </td>
+                                                        </tr>
+                                                        <tr>
+                                                            <td><span class="approvals-id">2</span></td>
+                                                            <td>40</td>
+                                                            <td><i class="bi bi-calendar3 me-2 text-secondary"
+                                                                       aria-hidden="true"></i>2026-09-29</td>
+                                                                <td><span class="approvals-type"><i class="bi bi-clock-history"
+                                                                                                        aria-hidden="true"></i>Tiempo Extra</span></td>
+                                                                    <td><span class="approvals-area"><i class="bi bi-geo-alt"
+                                                                                                            aria-hidden="true"></i>CNC</span></td>
+                                                                        <td>
+                                                                            <a href="/Frontend/Pages/Admi/Extratime_Taxi/DetallesSolHECNC.html"
+                                                                               class="btn btn-primary btn-sm approvals-details">
+                                                                                <i class="bi bi-eye me-1" aria-hidden="true"></i>Ver detalles
+                                                                            </a>
+                                                                        </td>
+                                                                    </tr>
+                                                                    <tr>
+                                                                        <td><span class="approvals-id">5</span></td>
+                                                                        <td>40</td>
+                                                                        <td><i class="bi bi-calendar3 me-2 text-secondary"
+                                                                                   aria-hidden="true"></i>2026-10-01</td>
+                                                                            <td><span class="approvals-type"><i class="bi bi-clock-history"
+                                                                                                                    aria-hidden="true"></i>Tiempo Extra</span></td>
+                                                                                <td><span class="approvals-area"><i class="bi bi-geo-alt"
+                                                                                                                        aria-hidden="true"></i>INSULACION</span></td>
+                                                                                    <td>
+                                                                                        <a href="/Frontend/Pages/Admi/Extratime_Taxi/DetallesSolINSULACION.html"
+                                                                                           class="btn btn-primary btn-sm approvals-details">
+                                                                                            <i class="bi bi-eye me-1" aria-hidden="true"></i>Ver detalles
+                                                                                        </a>
+                                                                                    </td>
+                                                                                </tr>
+                                                                            </tbody>
+                                                                        </table>
+                                                                    </div>
+                                                                </div>
+                                                            </section>
+                                                        </div>
 
-        </main>
-    </div>
+                                                    </main>
+                                                </div>
 
-    <footer b-h41dwzzbbm="" class="footer bg-dark text-white text-center py-3">
-        © 2027 - Sistema Integral de Gestión
-    </footer>
+                                                <footer b-h41dwzzbbm="" class="footer bg-dark text-white text-center py-3">
+                                                    © 2027 - Sistema Integral de Gestión
+                                                </footer>
 
-    <script src="/_framework/blazor.server.js"></script>
+                                                <script src="/_framework/blazor.server.js"></script>
     
-    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+                                                <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
 
 
-    <script>
-        var sessionExpiresStr = null;
-        if (sessionExpiresStr) {
-            var sessionExpires = new Date(sessionExpiresStr);
+                                                <script>
+                                                    var sessionExpiresStr = null;
+                                                    if (sessionExpiresStr) {
+                                                        var sessionExpires = new Date(sessionExpiresStr);
 
-            function checkSession() {
-                var now = new Date();
-                var diff = (sessionExpires - now) / 1000;
+                                                        function checkSession() {
+                                                            var now = new Date();
+                                                            var diff = (sessionExpires - now) / 1000;
 
-                if (diff <= 300 && diff > 0) {
-                    alert("Tu sesión expirará en menos de 5 minutos. Haz clic para continuar.");
-                }
-                if (diff <= 0) {
-                    alert("La sesión ha expirado. Serás redirigido al login.");
-                    window.location.href = "/Account/Login";
-                }
-            }
+                                                            if (diff <= 300 && diff > 0) {
+                                                                alert("Tu sesión expirará en menos de 5 minutos. Haz clic para continuar.");
+                                                            }
+                                                            if (diff <= 0) {
+                                                                alert("La sesión ha expirado. Serás redirigido al login.");
+                                                                window.location.href = "/Account/Login";
+                                                            }
+                                                        }
 
-            setInterval(checkSession, 60 * 1000);
-        }
-    </script>
+                                                        setInterval(checkSession, 60 * 1000);
+                                                    }
+                                                </script>
 
 
-</body></html>
+                                            </body>
+                                        </html>

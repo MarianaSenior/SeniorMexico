@@ -39,26 +39,26 @@ body {
     font-family: "Segoe UI", Arial, sans-serif;
 }
 
-body > main,
-body > .flex-grow-1 {
+body>main,
+body>.flex-grow-1 {
     flex: 1 0 auto;
 }
 
-body > footer {
+body>footer {
     flex-shrink: 0;
     margin-top: auto;
 }
 
-body.site-layout > .site-layout-main {
+body.site-layout>.site-layout-main {
     flex: 1 0 auto;
 }
 
-body.site-layout > .site-layout-footer {
+body.site-layout>.site-layout-footer {
     flex-shrink: 0;
     margin-top: auto;
 }
 
-body > header:has(.navbar-toggler) {
+body>header:has(.navbar-toggler) {
     display: none !important;
 }
 
@@ -171,7 +171,7 @@ h5 {
     box-shadow: var(--bs-box-shadow-sm);
 }
 
-.table > :not(caption) > * > * {
+.table> :not(caption)>*>* {
     border-bottom-color: var(--app-border);
 }
 
@@ -181,7 +181,7 @@ h5 {
     font-weight: 700;
 }
 
-.table-hover > tbody > tr:hover > * {
+.table-hover>tbody>tr:hover>* {
     background-color: #f5f6ff;
 }
 
@@ -210,7 +210,7 @@ main .table tbody tr {
     transition: background-color 140ms ease;
 }
 
-main .table-hover > tbody > tr:hover > * {
+main .table-hover>tbody>tr:hover>* {
     background-color: #f0f2ff;
 }
 
@@ -230,6 +230,7 @@ a:not(.btn):focus-visible {
 }
 
 @media (prefers-reduced-motion: reduce) {
+
     *,
     *::before,
     *::after {

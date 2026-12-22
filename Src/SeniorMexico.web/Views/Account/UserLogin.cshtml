@@ -4,6 +4,7 @@
 }
 <!DOCTYPE html>
 <html lang="es">
+
 <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -14,6 +15,7 @@
     <link href="/css/modern-ui.css" rel="stylesheet" />
     <link href="/css/login.css" rel="stylesheet" />
 </head>
+
 <body class="login-page">
     <header class="login-topbar">
         <a class="login-brand" href="/" aria-label="SeniorMexico, inicio">
@@ -34,7 +36,8 @@
                 </div>
                 <h1>Todo tu trabajo,<br />en un solo lugar.</h1>
                 <p>Accede a las herramientas y módulos del sistema desde un espacio centralizado.</p>
-                <div class="login-brand-caption"><i class="bi bi-check-circle-fill"></i> Plataforma de gestión interna</div>
+                <div class="login-brand-caption"><i class="bi bi-check-circle-fill"></i> Plataforma de gestión interna
+                </div>
             </div>
 
             <div class="login-form-panel">
@@ -47,41 +50,47 @@
 
                 <div class="login-notice" role="status">
                     <i class="bi bi-info-circle-fill" aria-hidden="true"></i>
-                    <div><strong>Acceso temporalmente no disponible</strong><span>El inicio de sesión se habilitará cuando se configure la autenticación de la empresa.</span></div>
-                </div>
-
-                <form aria-label="Formulario de inicio de sesión">
-                    <div class="mb-3">
-                        <label class="form-label" for="employeeNumber">Número de empleado</label>
-                        <div class="login-input-wrap">
-                            <i class="bi bi-person-badge" aria-hidden="true"></i>
-                            <input id="employeeNumber" name="employeeNumber" type="number" class="form-control" placeholder="Ejemplo: 44052" min="1" disabled />
-                        </div>
+                    <div><strong>Acceso temporalmente no disponible</strong><span>El inicio de sesión se habilitará
+                        cuando se configure la autenticación de la empresa.</span></div>
                     </div>
 
-                    <div class="mb-4">
-                        <label class="form-label" for="password">Contraseña</label>
-                        <div class="login-input-wrap">
-                            <i class="bi bi-key" aria-hidden="true"></i>
-                            <input id="password" name="password" type="password" class="form-control" placeholder="Ingresa tu contraseña" disabled />
+                    <form aria-label="Formulario de inicio de sesión">
+                        <div class="mb-3">
+                            <label class="form-label" for="employeeNumber">Número de empleado</label>
+                            <div class="login-input-wrap">
+                                <i class="bi bi-person-badge" aria-hidden="true"></i>
+                                <input id="employeeNumber" name="employeeNumber" type="number" class="form-control"
+                                       placeholder="Ejemplo: 44052" min="1" disabled />
+                            </div>
                         </div>
-                    </div>
 
-                    <details class="login-recovery">
-                        <summary>¿Olvidaste tu contraseña?</summary>
-                        <p>La recuperación automática aún no está habilitada. Contacta al administrador del sistema para recibir ayuda.</p>
-                    </details>
+                        <div class="mb-4">
+                            <label class="form-label" for="password">Contraseña</label>
+                            <div class="login-input-wrap">
+                                <i class="bi bi-key" aria-hidden="true"></i>
+                                <input id="password" name="password" type="password" class="form-control"
+                                       placeholder="Ingresa tu contraseña" disabled />
+                            </div>
+                        </div>
 
-                    <button type="button" class="btn btn-primary login-submit" disabled>
-                        Iniciar sesión <i class="bi bi-arrow-right" aria-hidden="true"></i>
-                    </button>
-                </form>
+                        <details class="login-recovery">
+                            <summary>¿Olvidaste tu contraseña?</summary>
+                            <p>La recuperación automática aún no está habilitada. Contacta al administrador del sistema para
+                                recibir ayuda.</p>
+                            </details>
 
-                <p class="login-help"><i class="bi bi-lock-fill" aria-hidden="true"></i> Tus credenciales estarán protegidas por la autenticación de la empresa.</p>
-            </div>
-        </section>
-    </main>
+                            <button type="button" class="btn btn-primary login-submit" disabled>
+                                Iniciar sesión <i class="bi bi-arrow-right" aria-hidden="true"></i>
+                            </button>
+                        </form>
 
-    <footer class="login-footer">© 2027 - Sistema Integral de Gestión</footer>
-</body>
-</html>
+                        <p class="login-help"><i class="bi bi-lock-fill" aria-hidden="true"></i> Tus credenciales estarán
+                            protegidas por la autenticación de la empresa.</p>
+                        </div>
+                    </section>
+                </main>
+
+                <footer class="login-footer">© 2027 - Sistema Integral de Gestión</footer>
+            </body>
+
+        </html>

@@ -5,7 +5,7 @@
         #f3f6fb !important;
 }
 
-.workshop-module > .workshop-footer {
+.workshop-module>.workshop-footer {
     border: 0;
     background: linear-gradient(120deg, #17365d 0%, #205f91 100%) !important;
     box-shadow: 0 -0.35rem 1.2rem rgba(23, 54, 93, 0.12);
@@ -43,7 +43,7 @@
 }
 
 .workshop-module .workshop-heading-copy,
-.workshop-module .workshop-heading > .return-btn {
+.workshop-module .workshop-heading>.return-btn {
     position: relative;
     z-index: 1;
 }
@@ -89,12 +89,29 @@
     box-shadow: 0 0.85rem 1.8rem rgba(30, 55, 90, 0.12);
 }
 
-.workshop-module .summary-open { --summary-color: #dc3545; }
-.workshop-module .summary-completed { --summary-color: #198754; }
-.workshop-module .summary-closed { --summary-color: #64748b; }
-.workshop-module .summary-assigned { --summary-color: #2563eb; }
-.workshop-module .summary-unassigned { --summary-color: #d97706; }
-.workshop-module .summary-all { --summary-color: #0891b2; }
+.workshop-module .summary-open {
+    --summary-color: #dc3545;
+}
+
+.workshop-module .summary-completed {
+    --summary-color: #198754;
+}
+
+.workshop-module .summary-closed {
+    --summary-color: #64748b;
+}
+
+.workshop-module .summary-assigned {
+    --summary-color: #2563eb;
+}
+
+.workshop-module .summary-unassigned {
+    --summary-color: #d97706;
+}
+
+.workshop-module .summary-all {
+    --summary-color: #0891b2;
+}
 
 .workshop-module .summary-icon {
     border: 1px solid color-mix(in srgb, var(--summary-color) 16%, white);
@@ -221,7 +238,7 @@
     background-color: #fff;
 }
 
-.workshop-module #ticketsTable tbody tr:hover > * {
+.workshop-module #ticketsTable tbody tr:hover>* {
     background-color: #f2f7fc !important;
 }
 
@@ -240,7 +257,7 @@
         flex-direction: column;
     }
 
-    .workshop-module .workshop-heading > .return-btn {
+    .workshop-module .workshop-heading>.return-btn {
         align-self: flex-start;
     }
 

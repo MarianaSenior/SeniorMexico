@@ -345,7 +345,7 @@
     color: #38536d;
 }
 
-.operations-data-note > i {
+.operations-data-note>i {
     margin-top: 0.15rem;
     color: #286494;
     font-size: 1.1rem;
@@ -467,6 +467,7 @@
 }
 
 @media (max-width: 560px) {
+
     .operations-field-grid,
     .operations-form-actions {
         grid-template-columns: 1fr;
@@ -481,12 +482,12 @@
         gap: 0.55rem;
     }
 
-    .operations-search-group > .form-control {
+    .operations-search-group>.form-control {
         width: 100%;
         border-radius: 0.75rem !important;
     }
 
-    .operations-search-group > .btn {
+    .operations-search-group>.btn {
         width: 100%;
         border-radius: 0.75rem !important;
     }

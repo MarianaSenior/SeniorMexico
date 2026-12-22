@@ -1,4 +1,6 @@
-<html lang="en"><head>
+<html lang="en">
+
+<head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Detalle de Solicitud de Horas Extra</title>
@@ -12,9 +14,11 @@
             flex-direction: column;
             min-height: 100vh;
         }
+
         main {
             flex: 1;
         }
+
         footer {
             margin-top: auto;
         }
@@ -28,27 +32,36 @@
             table-layout: fixed;
             font-size: 12px;
         }
-        th, td {
+
+        th,
+        td {
             padding: 4px 6px;
             border: 1px solid #dee2e6;
             word-wrap: break-word;
             overflow-wrap: break-word;
             white-space: normal;
         }
+
         @@media print {
             @@page {
                 size: letter portrait;
                 margin: 10mm;
             }
+
             body {
                 font-family: Arial, sans-serif;
                 font-size: 10px;
                 color: #000;
             }
-            .btn, .no-print {
+
+            .btn,
+            .no-print {
                 display: none !important;
             }
-            table, th, td {
+
+            table,
+            th,
+            td {
                 font-size: 10px;
             }
         }
@@ -60,9 +73,12 @@
 
 <body class="overtime-module">
     <header b-h41dwzzbbm="">
-        <nav b-h41dwzzbbm="" class="navbar navbar-expand-sm navbar-toggleable-sm navbar-light bg-white border-bottom box-shadow mb-3">
+        <nav b-h41dwzzbbm=""
+             class="navbar navbar-expand-sm navbar-toggleable-sm navbar-light bg-white border-bottom box-shadow mb-3">
             <div b-h41dwzzbbm="" class="container-fluid">
-                <button b-h41dwzzbbm="" class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target=".navbar-collapse" aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation">
+                <button b-h41dwzzbbm="" class="navbar-toggler" type="button" data-bs-toggle="collapse"
+                        data-bs-target=".navbar-collapse" aria-controls="navbarSupportedContent" aria-expanded="false"
+                        aria-label="Toggle navigation">
                     <span b-h41dwzzbbm="" class="navbar-toggler-icon"></span>
                 </button>
             </div>
@@ -73,218 +89,223 @@
         <main b-h41dwzzbbm="" role="main" class="pb-3">
             
 
-<div class="container-fluid overtime-page overtime-detail-page">
-    <div class="overtime-page-hero d-flex justify-content-between align-items-center gap-4 mb-4">
-        <div class="overtime-hero-content">
-            <span class="overtime-page-kicker">Tiempo extra y taxi</span>
-            <h1 class="fw-bold">Detalle de solicitud</h1>
-            <p>Consulta la información del turno, el personal incluido y el avance de las autorizaciones.</p>
-        </div>
-        <button class="btn btn-success overtime-print-button" onclick="printOvertime()">
-            <i class="bi bi-printer"></i> Imprimir
-        </button>
-    </div>
+            <div class="container-fluid overtime-page overtime-detail-page">
+                <div class="overtime-page-hero d-flex justify-content-between align-items-center gap-4 mb-4">
+                    <div class="overtime-hero-content">
+                        <span class="overtime-page-kicker">Tiempo extra y taxi</span>
+                        <h1 class="fw-bold">Detalle de solicitud</h1>
+                        <p>Consulta la información del turno, el personal incluido y el avance de las autorizaciones.
+                        </p>
+                    </div>
+                    <button class="btn btn-success overtime-print-button" onclick="printOvertime()">
+                        <i class="bi bi-printer"></i> Imprimir
+                    </button>
+                </div>
 
-    <div id="printSection">
-        <!-- Información General -->
-        <div class="card mb-4 overtime-panel">
-            <div class="card-header overtime-panel-heading">
-                <h2><i class="bi bi-card-list me-2" aria-hidden="true"></i>Información general</h2>
-            </div>
-            <div class="card-body overtime-panel-body">
-                <dl class="row mb-0 overtime-metadata">
-                    <dt class="col-sm-2">Semana</dt>
-                    <dd class="col-sm-10">43</dd>
+                <div id="printSection">
+                    <!-- Información General -->
+                    <div class="card mb-4 overtime-panel">
+                        <div class="card-header overtime-panel-heading">
+                            <h2><i class="bi bi-card-list me-2" aria-hidden="true"></i>Información general</h2>
+                        </div>
+                        <div class="card-body overtime-panel-body">
+                            <dl class="row mb-0 overtime-metadata">
+                                <dt class="col-sm-2">Semana</dt>
+                                <dd class="col-sm-10">43</dd>
 
-                    <dt class="col-sm-2">Fecha</dt>
-                    <dd class="col-sm-10">2025-10-20</dd>
+                                <dt class="col-sm-2">Fecha</dt>
+                                <dd class="col-sm-10">2025-10-20</dd>
 
-                    <dt class="col-sm-2">Tipo</dt>
-                    <dd class="col-sm-10">Tiempo x Tiempo</dd>
+                                <dt class="col-sm-2">Tipo</dt>
+                                <dd class="col-sm-10">Tiempo x Tiempo</dd>
 
-                    <dt class="col-sm-2">Área</dt>
-                    <dd class="col-sm-10">AERO</dd>
+                                <dt class="col-sm-2">Área</dt>
+                                <dd class="col-sm-10">AERO</dd>
 
-                    <dt class="col-sm-2">Supervisor</dt>
-                    <dd class="col-sm-10">Administrador</dd>
-                </dl>
-            </div>
-        </div>
+                                <dt class="col-sm-2">Supervisor</dt>
+                                <dd class="col-sm-10">Administrador</dd>
+                            </dl>
+                        </div>
+                    </div>
 
-        <!-- Detalles de Empleados -->
-        <div class="card mb-4 overtime-panel">
-            <div class="card-header overtime-panel-heading">
-                <h2><i class="bi bi-people me-2" aria-hidden="true"></i>Empleados</h2>
-            </div>
-            <div class="card-body p-0">
-                <div class="table-responsive overtime-table-frame">
-                    <table class="table table-hover w-100 mb-0 align-middle text-center overtime-details-table">
-                        <thead class="table-light">
-                            <tr>
-                                <th rowspan="2" class="py-2 px-1">N°</th>
-                                <th rowspan="2" class="py-2 px-1">Día</th>
-                                <th rowspan="2" class="py-2 px-1">Nº Empleado</th>
-                                <th rowspan="2" class="py-2 px-1">Nombre</th>
-                                <th rowspan="2" class="py-2 px-1">Hrs. Req.</th>
-                                    <th class="py-2 px-1">Cant. Horas</th>
-                                <th class="py-2 px-1">Taxi SI</th>
-                                <th class="py-2 px-1">Taxi NO</th>
-                                <th rowspan="2" class="py-2 px-1">Justificación</th>
-                                <th rowspan="2" class="py-2 px-1">Costo Asignado</th>
-                                <th rowspan="2" class="py-2 px-1">Firma Empleado</th>
-                            </tr>
-                        </thead>
-                        <tbody>
-                                    <tr>
-                                        <td>1</td>
-                                        <td>20/10/2025</td>
-                                        <td>90002</td>
-                                        <td>TOOL ROOM </td>
-                                        <td>36</td>
+                    <!-- Detalles de Empleados -->
+                    <div class="card mb-4 overtime-panel">
+                        <div class="card-header overtime-panel-heading">
+                            <h2><i class="bi bi-people me-2" aria-hidden="true"></i>Empleados</h2>
+                        </div>
+                        <div class="card-body p-0">
+                            <div class="table-responsive overtime-table-frame">
+                                <table
+                                    class="table table-hover w-100 mb-0 align-middle text-center overtime-details-table">
+                                    <thead class="table-light">
+                                        <tr>
+                                            <th rowspan="2" class="py-2 px-1">N°</th>
+                                            <th rowspan="2" class="py-2 px-1">Día</th>
+                                            <th rowspan="2" class="py-2 px-1">Nº Empleado</th>
+                                            <th rowspan="2" class="py-2 px-1">Nombre</th>
+                                            <th rowspan="2" class="py-2 px-1">Hrs. Req.</th>
+                                            <th class="py-2 px-1">Cant. Horas</th>
+                                            <th class="py-2 px-1">Taxi SI</th>
+                                            <th class="py-2 px-1">Taxi NO</th>
+                                            <th rowspan="2" class="py-2 px-1">Justificación</th>
+                                            <th rowspan="2" class="py-2 px-1">Costo Asignado</th>
+                                            <th rowspan="2" class="py-2 px-1">Firma Empleado</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                            <td>1</td>
+                                            <td>20/10/2025</td>
+                                            <td>90002</td>
+                                            <td>TOOL ROOM </td>
+                                            <td>36</td>
                                             <td>41</td>
-                                        <td></td>
-                                        <td>✓</td>
-                                        <td>Se requiere para completar el horario de la semana</td>
-                                        <td>Taxi</td>
-                                        <td>
+                                            <td></td>
+                                            <td>✓</td>
+                                            <td>Se requiere para completar el horario de la semana</td>
+                                            <td>Taxi</td>
+                                            <td>
                                                 <span class="overtime-signature">Tecnico - 20/10/2025</span>
-                                        </td>
-                                    </tr>
-                        </tbody>
-                    </table>
-                </div>
-            </div>
-        </div>
+                                            </td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
 
-        <!-- Firmas de Autorización -->
-        <div class="card mb-4 overtime-panel">
-            <div class="card-header overtime-panel-heading">
-                <h2><i class="bi bi-pen me-2" aria-hidden="true"></i>Firmas de autorización</h2>
-            </div>
-            <div class="card-body p-0">
-                <div class="table-responsive overtime-table-frame">
-                    <table class="table w-100 mb-0 align-middle text-center overtime-details-table overtime-signature-table">
-                        <thead class="table-light">
-                            <tr>
-                                <th class="py-2 px-1">Etapa</th>
-                                <th class="py-2 px-1">Usuario</th>
-                                <th class="py-2 px-1">Estado</th>
-                                <th class="py-2 px-1">Fecha</th>
-                                <th class="py-2 px-1">Firma</th>
-                            </tr>
-                        </thead>
-                        <tbody>
-                                    <tr>
-                                        <td>Supervisor</td>
-                                        <td>Administrador</td>
-                                        <td><span class="overtime-status is-approved">Approved</span></td>
-                                        <td>
-20/10/2025 12:35                                        </td>
-                                        <td>
-                                                <span class="overtime-signature">Administrador - 20/10/2025</span>
-                                        </td>
-                                    </tr>
-                                    <tr>
-                                        <td>Business Unit Leader</td>
-                                        <td>Business Unit Leader</td>
-                                        <td><span class="overtime-status is-pending">Pending</span></td>
-                                        <td>
-20/10/2025 12:35                                        </td>
-                                        <td>
-                                                <span>Sin firma</span>
-                                        </td>
-                                    </tr>
-                                    <tr>
-                                        <td>Manager Finance</td>
-                                        <td>Adolfo Gustavo Felicio Marquez</td>
-                                        <td><span class="overtime-status is-pending">Pending</span></td>
-                                        <td>
-20/10/2025 12:35                                        </td>
-                                        <td>
-                                                <span>Sin firma</span>
-                                        </td>
-                                    </tr>
-                                    <tr>
-                                        <td>Manager Operations</td>
-                                        <td>Gerente de Operaciones</td>
-                                        <td><span class="overtime-status is-pending">Pending</span></td>
-                                        <td>
-20/10/2025 12:35                                        </td>
-                                        <td>
-                                                <span>Sin firma</span>
-                                        </td>
-                                    </tr>
-                                    <tr>
-                                        <td>Site Director</td>
-                                        <td>Site Director</td>
-                                        <td><span class="overtime-status is-pending">Pending</span></td>
-                                        <td>
-20/10/2025 12:35                                        </td>
-                                        <td>
-                                                <span>Sin firma</span>
-                                        </td>
-                                    </tr>
-                        </tbody>
-                    </table>
-                </div>
-            </div>
-        </div>
-    </div>
+                    <!-- Firmas de Autorización -->
+                    <div class="card mb-4 overtime-panel">
+                        <div class="card-header overtime-panel-heading">
+                            <h2><i class="bi bi-pen me-2" aria-hidden="true"></i>Firmas de autorización</h2>
+                        </div>
+                        <div class="card-body p-0">
+                            <div class="table-responsive overtime-table-frame">
+                                <table
+                                    class="table w-100 mb-0 align-middle text-center overtime-details-table overtime-signature-table">
+                                    <thead class="table-light">
+                                        <tr>
+                                            <th class="py-2 px-1">Etapa</th>
+                                            <th class="py-2 px-1">Usuario</th>
+                                            <th class="py-2 px-1">Estado</th>
+                                            <th class="py-2 px-1">Fecha</th>
+                                            <th class="py-2 px-1">Firma</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                            <td>Supervisor</td>
+                                            <td>Administrador</td>
+                                            <td><span class="overtime-status is-approved">Approved</span></td>
+                                            <td>
+                                                20/10/2025 12:35 </td>
+                                                <td>
+                                                    <span class="overtime-signature">Administrador - 20/10/2025</span>
+                                                </td>
+                                            </tr>
+                                            <tr>
+                                                <td>Business Unit Leader</td>
+                                                <td>Business Unit Leader</td>
+                                                <td><span class="overtime-status is-pending">Pending</span></td>
+                                                <td>
+                                                    20/10/2025 12:35 </td>
+                                                    <td>
+                                                        <span>Sin firma</span>
+                                                    </td>
+                                                </tr>
+                                                <tr>
+                                                    <td>Manager Finance</td>
+                                                    <td>Adolfo Gustavo Felicio Marquez</td>
+                                                    <td><span class="overtime-status is-pending">Pending</span></td>
+                                                    <td>
+                                                        20/10/2025 12:35 </td>
+                                                        <td>
+                                                            <span>Sin firma</span>
+                                                        </td>
+                                                    </tr>
+                                                    <tr>
+                                                        <td>Manager Operations</td>
+                                                        <td>Gerente de Operaciones</td>
+                                                        <td><span class="overtime-status is-pending">Pending</span></td>
+                                                        <td>
+                                                            20/10/2025 12:35 </td>
+                                                            <td>
+                                                                <span>Sin firma</span>
+                                                            </td>
+                                                        </tr>
+                                                        <tr>
+                                                            <td>Site Director</td>
+                                                            <td>Site Director</td>
+                                                            <td><span class="overtime-status is-pending">Pending</span></td>
+                                                            <td>
+                                                                20/10/2025 12:35 </td>
+                                                                <td>
+                                                                    <span>Sin firma</span>
+                                                                </td>
+                                                            </tr>
+                                                        </tbody>
+                                                    </table>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
 
-    <a class="btn btn-secondary btn-lg shadow-sm px-4 py-2 overtime-return-button" href="/Frontend/Pages/Admi/Extratime_Taxi/Approbals.html">
-        <i class="bi bi-arrow-left-circle"></i> Regresar a Solicitudes
-    </a>
-</div>
+                                    <a class="btn btn-secondary btn-lg shadow-sm px-4 py-2 overtime-return-button"
+                                       href="/Frontend/Pages/Admi/Extratime_Taxi/Approbals.html">
+                                        <i class="bi bi-arrow-left-circle"></i> Regresar a Solicitudes
+                                    </a>
+                                </div>
 
 
 
-        </main>
-    </div>
+                            </main>
+                        </div>
 
-    <footer b-h41dwzzbbm="" class="footer bg-dark text-white text-center py-3">
-        © 2027 - Sistema Integral de Gestión
-    </footer>
+                        <footer b-h41dwzzbbm="" class="footer bg-dark text-white text-center py-3">
+                            © 2027 - Sistema Integral de Gestión
+                        </footer>
 
-    <script src="/_framework/blazor.server.js"></script>
+                        <script src="/_framework/blazor.server.js"></script>
     
-    <script>
-        function printOvertime() {
-            var printContents = document.getElementById('printSection').innerHTML;
-            var originalContents = document.body.innerHTML;
+                        <script>
+                            function printOvertime() {
+                                var printContents = document.getElementById('printSection').innerHTML;
+                                var originalContents = document.body.innerHTML;
 
-            document.body.innerHTML = printContents;
-            window.print();
-            document.body.innerHTML = originalContents;
-            location.reload();
-        }
-    </script>
+                                document.body.innerHTML = printContents;
+                                window.print();
+                                document.body.innerHTML = originalContents;
+                                location.reload();
+                            }
+                        </script>
 
-    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+                        <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
 
 
-    <script>
-        var sessionExpiresStr = null;
-        if (sessionExpiresStr) {
-            var sessionExpires = new Date(sessionExpiresStr);
+                        <script>
+                            var sessionExpiresStr = null;
+                            if (sessionExpiresStr) {
+                                var sessionExpires = new Date(sessionExpiresStr);
 
-            function checkSession() {
-                var now = new Date();
-                var diff = (sessionExpires - now) / 1000;
+                                function checkSession() {
+                                    var now = new Date();
+                                    var diff = (sessionExpires - now) / 1000;
 
-                if (diff <= 300 && diff > 0) {
-                    alert("Tu sesión expirará en menos de 5 minutos. Haz clic para continuar.");
-                }
-                if (diff <= 0) {
-                    alert("La sesión ha expirado. Serás redirigido al login.");
-                    window.location.href = "/Account/Login";
-                }
-            }
+                                    if (diff <= 300 && diff > 0) {
+                                        alert("Tu sesión expirará en menos de 5 minutos. Haz clic para continuar.");
+                                    }
+                                    if (diff <= 0) {
+                                        alert("La sesión ha expirado. Serás redirigido al login.");
+                                        window.location.href = "/Account/Login";
+                                    }
+                                }
 
         
 
-            setInterval(checkSession, 60 * 1000);
-        }
-    </script>
+                                setInterval(checkSession, 60 * 1000);
+                            }
+                        </script>
 
 
-</body></html>
+                    </body>
+                </html>

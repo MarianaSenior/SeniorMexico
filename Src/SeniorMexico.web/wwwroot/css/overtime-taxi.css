@@ -178,9 +178,9 @@ body.overtime-module {
     transition: background-color .15s ease;
 }
 
-.approvals-table tbody tr:hover > *,
-.overtime-details-table tbody tr:hover > *,
-.overtime-employees-table tbody tr:hover > * {
+.approvals-table tbody tr:hover>*,
+.overtime-details-table tbody tr:hover>*,
+.overtime-employees-table tbody tr:hover>* {
     background: #f5f9fe !important;
 }
 
@@ -503,6 +503,7 @@ body.overtime-module {
 }
 
 @media (max-width: 767.98px) {
+
     .approvals-hero-heading,
     .overtime-page-hero {
         align-items: flex-start !important;

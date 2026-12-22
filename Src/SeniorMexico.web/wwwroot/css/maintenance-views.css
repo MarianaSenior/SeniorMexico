@@ -7,18 +7,18 @@
         #f3f6fb !important;
 }
 
-.maintenance-module > .container.flex-grow-1 {
+.maintenance-module>.container.flex-grow-1 {
     width: 100%;
     max-width: 100%;
     flex: 1 0 auto;
     padding: 0;
 }
 
-.maintenance-module > .container > main {
+.maintenance-module>.container>main {
     padding: 0 !important;
 }
 
-.maintenance-module > footer {
+.maintenance-module>footer {
     margin-top: auto;
     border: 0;
     background: linear-gradient(120deg, #17365d 0%, #205f91 100%) !important;
@@ -205,7 +205,7 @@
     flex: 0 1 19rem;
 }
 
-.maintenance-table-search > i {
+.maintenance-table-search>i {
     position: absolute;
     top: 50%;
     left: 0.85rem;
@@ -250,7 +250,7 @@
     vertical-align: middle;
 }
 
-.maintenance-table tbody tr:hover > * {
+.maintenance-table tbody tr:hover>* {
     background: #f4f8fd !important;
 }
 
@@ -314,7 +314,7 @@
     position: relative;
 }
 
-.maintenance-input-wrap > i {
+.maintenance-input-wrap>i {
     position: absolute;
     top: 50%;
     left: 0.9rem;
@@ -478,8 +478,8 @@
         width: 100%;
     }
 
-    .maintenance-hero-actions > .btn,
-    .maintenance-hero-actions > .maintenance-user {
+    .maintenance-hero-actions>.btn,
+    .maintenance-hero-actions>.maintenance-user {
         justify-content: center;
         flex: 1 1 auto;
     }
@@ -510,7 +510,7 @@
     white-space: nowrap;
 }
 
-.ticket-required-note > span,
+.ticket-required-note>span,
 .ticket-create-page .text-danger[aria-hidden="true"] {
     color: #c2414b !important;
 }
@@ -604,7 +604,7 @@
     position: relative;
 }
 
-.ticket-time-wrap > i {
+.ticket-time-wrap>i {
     position: absolute;
     z-index: 1;
     top: 0.82rem;
@@ -697,7 +697,7 @@
         flex-direction: column-reverse;
     }
 
-    .ticket-form-actions > .btn {
+    .ticket-form-actions>.btn {
         width: 100%;
     }
 }
@@ -715,20 +715,20 @@
     padding: 0.1rem 0.15rem 0.25rem;
 }
 
-.maintenance-form-body > form {
+.maintenance-form-body>form {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 1.05rem 1.25rem;
 }
 
-.maintenance-form-body > form > .mb-3,
-.maintenance-form-body > form > .mb-4 {
+.maintenance-form-body>form>.mb-3,
+.maintenance-form-body>form>.mb-4 {
     margin: 0 !important;
 }
 
-.maintenance-form-body > form > .maintenance-form-actions,
-.maintenance-form-body > form > .d-flex,
-.maintenance-form-body > form > .maintenance-form-full {
+.maintenance-form-body>form>.maintenance-form-actions,
+.maintenance-form-body>form>.d-flex,
+.maintenance-form-body>form>.maintenance-form-full {
     grid-column: 1 / -1;
 }
 
@@ -811,7 +811,7 @@
     max-width: 760px;
 }
 
-.technician-form-body > form > input[type="hidden"] {
+.technician-form-body>form>input[type="hidden"] {
     display: none;
 }
 
@@ -893,14 +893,14 @@
 }
 
 @media (max-width: 640px) {
-    .maintenance-form-body > form {
+    .maintenance-form-body>form {
         grid-template-columns: 1fr;
         gap: 0.95rem;
     }
 
-    .maintenance-form-body > form > .maintenance-form-actions,
-    .maintenance-form-body > form > .d-flex,
-    .maintenance-form-body > form > .maintenance-form-full {
+    .maintenance-form-body>form>.maintenance-form-actions,
+    .maintenance-form-body>form>.d-flex,
+    .maintenance-form-body>form>.maintenance-form-full {
         grid-column: 1;
     }
 
@@ -909,7 +909,7 @@
         flex-direction: column-reverse;
     }
 
-    .maintenance-form-actions > .btn {
+    .maintenance-form-actions>.btn {
         width: 100%;
     }
 

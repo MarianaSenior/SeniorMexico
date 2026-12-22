@@ -153,7 +153,7 @@ body.fai-module {
     margin-bottom: .35rem;
 }
 
-.fai-edit-form > .btn[type="submit"] {
+.fai-edit-form>.btn[type="submit"] {
     min-width: 10rem;
     margin-top: 1.25rem !important;
 }
@@ -179,7 +179,7 @@ body.fai-module {
 
 .fai-project-grid .card-header,
 .fai-summary-grid .card-header,
-.fai-report-card > .card-header {
+.fai-report-card>.card-header {
     padding: .9rem 1.1rem;
     border: 0 !important;
     border-radius: 0 !important;
@@ -256,24 +256,25 @@ body.fai-module {
     padding: clamp(1rem, 2.5vw, 1.75rem);
 }
 
-.fai-report-card .card-body > h5 {
+.fai-report-card .card-body>h5 {
     margin: 1.5rem 0 .65rem;
     color: #203f63 !important;
     font-size: 1rem;
     font-weight: 700;
 }
 
-.fai-report-card .card-body > h5:first-child {
+.fai-report-card .card-body>h5:first-child {
     margin-top: 0;
 }
 
-.fai-report-card .card-body > table {
+.fai-report-card .card-body>table {
     min-width: 760px;
     margin-bottom: 1.25rem;
     font-size: .82rem;
 }
 
 @media (max-width: 1100px) {
+
     .fai-phase-grid,
     .fai-summary-grid {
         grid-template-columns: repeat(2, minmax(0, 1fr));

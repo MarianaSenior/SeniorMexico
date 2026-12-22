@@ -76,7 +76,7 @@
     letter-spacing: -0.04em;
 }
 
-.register-user-intro > p {
+.register-user-intro>p {
     max-width: 24rem;
     margin: 0;
     color: #dcecf9 !important;
@@ -205,7 +205,7 @@
     position: relative;
 }
 
-.register-user-input > i {
+.register-user-input>i {
     position: absolute;
     z-index: 1;
     top: 50%;
