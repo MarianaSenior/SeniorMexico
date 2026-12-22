@@ -9,6 +9,7 @@ public sealed class LegacyPagesController : Controller
         {
             ["Login.html"] = "~/Views/Account/Login.cshtml",
             ["loginN.html"] = "~/Views/Account/Login.cshtml",
+            ["UserLogin.html"] = "~/Views/Account/UserLogin.cshtml",
             ["Users/UsersLogin.html"] = "~/Areas/Administration/Views/UsersLogin.cshtml",
             ["Admi/AdminLogin.html"] = "~/Areas/Administration/Views/Users/AdminLogin.cshtml",
             ["Admi/RegistrarUsuario.html"] = "~/Areas/Administration/Views/Users/RegistrarUsuario.cshtml",

@@ -4,7 +4,7 @@
     --register-ink: #1d2c40;
     --register-muted: #68798d;
     width: min(100%, 1120px);
-    margin: 0 auto;
+    margin: clamp(1rem, 2.5vh, 1.5rem) auto 0;
     padding: clamp(0.25rem, 2vw, 1.5rem);
 }
 

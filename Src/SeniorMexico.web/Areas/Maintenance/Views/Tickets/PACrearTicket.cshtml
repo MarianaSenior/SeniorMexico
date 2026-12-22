@@ -1,4 +1,4 @@
-<html lang="en"><head>
+<html lang="es"><head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Crear Ticket</title>
@@ -22,9 +22,10 @@
 
     
     <link href="/css/modern-ui.css" rel="stylesheet" />
+    <link href="/css/maintenance-views.css" rel="stylesheet" />
 </head>
 
-<body>
+<body class="maintenance-module">
     <header b-h41dwzzbbm="">
         <nav b-h41dwzzbbm="" class="navbar navbar-expand-sm navbar-toggleable-sm navbar-light bg-white border-bottom box-shadow mb-3">
             <div b-h41dwzzbbm="" class="container-fluid">
@@ -40,45 +41,73 @@
             
 
 
-<div class="container my-4">
-    <div class="card shadow-sm border-0 rounded-3 overflow-hidden">
+<div class="maintenance-page ticket-create-page">
+    <section class="maintenance-hero ticket-create-hero">
+        <div class="maintenance-hero-copy">
+            <span class="maintenance-kicker">MANTENIMIENTO · NUEVO REPORTE</span>
+            <h1><i class="bi bi-clipboard2-plus me-2" aria-hidden="true"></i>Crear ticket</h1>
+            <p>Registra la falla del equipo, agrega evidencia y asigna un técnico para darle seguimiento.</p>
+        </div>
+        <div class="maintenance-hero-actions">
+            <a href="/Frontend/Pages/Admi/Maintenance/PendingAssignments.html" class="btn maintenance-back-action">
+                <i class="bi bi-arrow-left me-1" aria-hidden="true"></i>Volver a tickets
+            </a>
+        </div>
+    </section>
 
-        <!-- Header -->
-        <div class="card-header text-white py-3 text-center" style="background: linear-gradient(90deg, #4facfe, #7366ff);">
-            <h3 class="mb-0 fw-bold">Registro de Ticket</h3>
+    <section class="maintenance-panel ticket-create-panel" aria-labelledby="createTicketFormTitle">
+        <div class="maintenance-panel-heading ticket-create-heading">
+            <div>
+                <span class="maintenance-eyebrow">FORMULARIO DE SERVICIO</span>
+                <h2 id="createTicketFormTitle">Información del ticket</h2>
+                <p>Completa los datos requeridos para registrar y asignar el reporte.</p>
+            </div>
+            <span class="ticket-required-note"><span aria-hidden="true">*</span> Campos obligatorios</span>
         </div>
 
-        <!-- Formulario -->
-        <div class="card-body p-4">
+        <div class="ticket-create-form">
             <form method="post" enctype="multipart/form-data" action="/Ticket/CreateSupervisor">
                 
 
                 <!-- Supervisor -->
-                <h6 class="fw-bold mb-2 text-secondary">Datos del Supervisor</h6>
+                <div class="ticket-form-section">
+                <h6 class="ticket-section-heading"><span class="ticket-section-icon"><i class="bi bi-person-vcard" aria-hidden="true"></i></span>Datos del supervisor</h6>
                 <div class="row g-3 mb-3">
                     <div class="col-md-6">
-                        <input type="text" class="form-control form-control-md rounded-2" value="Administrador" readonly="">
+                        <label class="form-label" for="supervisorName">Nombre</label>
+                        <input type="text" id="supervisorName" class="form-control form-control-md rounded-2" value="Administrador" readonly="" aria-label="Nombre del supervisor">
                     </div>
                     <div class="col-md-6">
-                        <input type="text" class="form-control form-control-md rounded-2" value="90001" readonly="">
+                        <label class="form-label" for="supervisorNumber">Número de empleado</label>
+                        <input type="text" id="supervisorNumber" class="form-control form-control-md rounded-2" value="90001" readonly="" aria-label="Número de empleado del supervisor">
                     </div>
+                </div>
                 </div>
 
                 <!-- Equipo -->
-                <h6 class="fw-bold mb-2 text-secondary">Información del Equipo</h6>
+                <div class="ticket-form-section">
+                <h6 class="ticket-section-heading"><span class="ticket-section-icon"><i class="bi bi-tools" aria-hidden="true"></i></span>Información del equipo</h6>
                 <div class="row g-3 mb-3 position-relative">
-                    <div class="col-md-6 position-relative">
+                    <div class="col-md-6 maintenance-autocomplete">
                         <input type="hidden" name="equipmentId" id="equipmentId" required="">
-                        <input type="text" id="equipmentSearch" class="form-control form-control-md rounded-2" placeholder="Buscar equipo por nombre o ID..." autocomplete="off">
-                        <ul id="equipmentResults" class="list-group position-absolute mt-1 shadow-sm w-100" style="display:none; z-index:1050; max-height:280px; overflow:auto;"></ul>
+                        <label class="form-label" for="equipmentSearch">Equipo <span class="text-danger" aria-hidden="true">*</span></label>
+                        <div class="maintenance-input-wrap">
+                            <i class="bi bi-search" aria-hidden="true"></i>
+                            <input type="text" id="equipmentSearch" class="form-control form-control-md rounded-2" placeholder="Buscar equipo por nombre o ID..." autocomplete="off" aria-label="Buscar equipo por nombre o ID">
+                        </div>
+                        <ul id="equipmentResults" class="list-group maintenance-search-results position-absolute mt-1 shadow-sm w-100" style="display:none; z-index:1050; max-height:280px; overflow:auto;"></ul>
                     </div>
                     <div class="col-md-6">
-                        <input type="text" id="areaField" class="form-control form-control-md rounded-2" placeholder="Área" readonly="">
+                        <label class="form-label" for="areaField">Área</label>
+                        <input type="text" id="areaField" class="form-control form-control-md rounded-2" placeholder="Se completa al seleccionar el equipo" readonly="">
                     </div>
+                </div>
                 </div>
 
                 <!-- Tipo de Servicio -->
-                <h6 class="fw-bold mb-2 text-secondary">Tipo de Servicio</h6>
+                <div class="ticket-form-section">
+                <h6 class="ticket-section-heading"><span class="ticket-section-icon"><i class="bi bi-wrench-adjustable" aria-hidden="true"></i></span>Tipo de servicio</h6>
+                <label class="form-label" for="serviceType">Servicio requerido <span class="text-danger" aria-hidden="true">*</span></label>
                 <select name="serviceType" id="serviceType" class="form-select form-select-md rounded-2 mb-3" required="">
                     <option value="">-- Selecciona el tipo de servicio --</option>
                     <option value="Mantenimiento Correctivo">Mantenimiento Correctivo</option>
@@ -88,21 +117,34 @@
                 </select>
 
                 <!-- Hora -->
-                <h6 class="fw-bold mb-2 text-secondary">Hora Actual</h6>
-                <input type="text" id="displayTime" class="form-control form-control-md rounded-2 mb-3" readonly="">
+                <label class="form-label" for="displayTime">Hora del reporte</label>
+                <div class="ticket-time-wrap">
+                    <i class="bi bi-clock-history" aria-hidden="true"></i>
+                    <input type="text" id="displayTime" class="form-control form-control-md rounded-2 mb-3" readonly="" aria-label="Hora actual del reporte">
+                    <span class="ticket-live-badge">En vivo</span>
+                </div>
                 <input type="hidden" id="Hora" name="Hora" value="11:27:21">
+                </div>
 
                 <!-- Descripción -->
-                <h6 class="fw-bold mb-2 text-secondary">Detalle de la Falla</h6>
-                <textarea class="form-control form-control-md rounded-2 mb-3" id="description" name="failureDescription" rows="4" placeholder="Describa el problema..." required=""></textarea>
+                <div class="ticket-form-section">
+                <h6 class="ticket-section-heading"><span class="ticket-section-icon"><i class="bi bi-chat-left-text" aria-hidden="true"></i></span>Detalle de la falla</h6>
+                <label class="form-label" for="description">Describe el problema <span class="text-danger" aria-hidden="true">*</span></label>
+                <textarea class="form-control form-control-md rounded-2 mb-2" id="description" name="failureDescription" rows="4" placeholder="Describe qué ocurre, desde cuándo y si afecta la operación..." required=""></textarea>
+                </div>
 
                 <!-- Fotos -->
-                <h6 class="fw-bold mb-2 text-secondary">Adjuntar Fotos</h6>
-                <input type="file" name="TicketPhotos" accept="image/*" multiple="" class="form-control mb-3 rounded-2">
-                <small class="text-muted">Puedes subir varias fotos (JPEG, PNG).</small>
+                <div class="ticket-form-section">
+                <h6 class="ticket-section-heading"><span class="ticket-section-icon"><i class="bi bi-camera" aria-hidden="true"></i></span>Evidencia fotográfica</h6>
+                <label class="form-label" for="ticketPhotos">Adjunta fotos del equipo o de la falla</label>
+                <input type="file" id="ticketPhotos" name="TicketPhotos" accept="image/*" multiple="" class="form-control mb-2 rounded-2">
+                <small class="ticket-field-help"><i class="bi bi-image me-1" aria-hidden="true"></i>Puedes seleccionar varias imágenes (JPEG, PNG u otros formatos de imagen).</small>
+                </div>
 
                 <!-- Técnico asignado -->
-                <h6 class="fw-bold mb-2 text-secondary">Asignar Técnico</h6>
+                <div class="ticket-form-section">
+                <h6 class="ticket-section-heading"><span class="ticket-section-icon"><i class="bi bi-person-gear" aria-hidden="true"></i></span>Asignación de técnico</h6>
+                <label class="form-label" for="technicianId">Técnico responsable <span class="text-danger" aria-hidden="true">*</span></label>
                 <div class="row g-3 mb-3">
                     <div class="col-md-6">
                         <select name="TechnicianId" id="technicianId" class="form-select form-select-md rounded-2" required="">
@@ -118,22 +160,23 @@
                         </select>
                     </div>
                 </div>
+                </div>
 
                 <!-- Validaciones -->
                 <div class="text-danger mb-3"></div>
 
                 <!-- Botones -->
-                <div class="d-flex justify-content-between">
-                    <a href="/Frontend/Pages/Admi/Maintenance/PendingAssignments.html" class="btn btn-outline-secondary btn-md rounded-2">
-                        Volver
+                <div class="ticket-form-actions">
+                    <a href="/Frontend/Pages/Admi/Maintenance/PendingAssignments.html" class="btn maintenance-back-form-action">
+                        <i class="bi bi-arrow-left me-1" aria-hidden="true"></i>Cancelar
                     </a>
-                    <button type="submit" class="btn btn-primary btn-md rounded-2 fw-bold">
-                        Enviar Ticket
+                    <button type="submit" class="btn btn-primary ticket-submit-action">
+                        <i class="bi bi-send-fill me-1" aria-hidden="true"></i>Enviar ticket
                     </button>
                 </div>
             <input name="__RequestVerificationToken" type="hidden" value="CfDJ8FxKLwEcLytBr27yERBCuWJEBY6K5PYRLdImGWGO6SsZ1NFlcQqfErU1uno7l-jOkaGY7XJaqP7rMfxC_SEHbr4WvGpiVTk4NsWMUCmGHrdSjTlG5dkj5imvuVAdCN6Xz2y_40-l-BIQeYpaBNdHR5rsr8DlIFo7nFPJd5mPPa7gdFxfrfgf5Ld3O2-LkQA5LA"></form>
-        </div>
     </div>
+    </section>
 </div>
 
 <!-- Modal Preventivo -->

@@ -29,12 +29,33 @@ html {
 
 body {
     min-height: 100vh;
+    display: flex;
+    flex-direction: column;
     color: #26304a !important;
     background:
         radial-gradient(ellipse at 8% 0%, rgba(97, 102, 197, 0.16), transparent 34rem),
         radial-gradient(ellipse at 92% 18%, rgba(33, 45, 148, 0.08), transparent 28rem),
         #f3f5fc !important;
     font-family: "Segoe UI", Arial, sans-serif;
+}
+
+body > main,
+body > .flex-grow-1 {
+    flex: 1 0 auto;
+}
+
+body > footer {
+    flex-shrink: 0;
+    margin-top: auto;
+}
+
+body.site-layout > .site-layout-main {
+    flex: 1 0 auto;
+}
+
+body.site-layout > .site-layout-footer {
+    flex-shrink: 0;
+    margin-top: auto;
 }
 
 body > header:has(.navbar-toggler) {

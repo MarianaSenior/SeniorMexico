@@ -1,4 +1,4 @@
-<html lang="en"><head>
+<html lang="es"><head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Buscar Equipo</title>
@@ -22,9 +22,10 @@
 
     
     <link href="/css/modern-ui.css" rel="stylesheet" />
+    <link href="/css/maintenance-views.css" rel="stylesheet" />
 </head>
 
-<body>
+<body class="maintenance-module">
     <header b-h41dwzzbbm="">
         <nav b-h41dwzzbbm="" class="navbar navbar-expand-sm navbar-toggleable-sm navbar-light bg-white border-bottom box-shadow mb-3">
             <div b-h41dwzzbbm="" class="container-fluid">
@@ -38,47 +39,58 @@
     <div b-h41dwzzbbm="" class="container flex-grow-1">
         <main b-h41dwzzbbm="" role="main" class="pb-3">
             
-<style>
-    .bg-gradient-primary {
-        background: linear-gradient(135deg, #1a73e8, #4285f4, #6fb1fc);
-    }
-</style>
-
-    <div class="position-absolute top-0 end-0 m-3">
-        <div class="d-flex align-items-center bg-light border rounded-3 shadow-sm px-3 py-2 gap-2">
-            <a class="btn btn-sm btn-outline-primary" href="/Frontend/Pages/Admi/Maintenance/Operations.html">
-                Regresar a Mis Tickets
+<div class="maintenance-page maintenance-equipment-lookup">
+    <section class="maintenance-hero">
+        <div class="maintenance-hero-copy">
+            <span class="maintenance-kicker">MANTENIMIENTO · CONSULTA DE EQUIPOS</span>
+            <h1><i class="bi bi-search me-2" aria-hidden="true"></i>Buscar equipo</h1>
+            <p>Encuentra el equipo por nombre o escanea su código QR para consultar su resumen.</p>
+        </div>
+        <div class="maintenance-hero-actions">
+            <a class="btn maintenance-back-action" href="/Frontend/Pages/Admi/Maintenance/Operations.html">
+                <i class="bi bi-arrow-left me-1" aria-hidden="true"></i>Regresar a mis tickets
             </a>
         </div>
-    </div>
+    </section>
 
-<div class="container mt-5" style="max-width: 480px;">
-    <!-- Búsqueda por Nombre -->
-    <div class="card shadow border-0 rounded-4 mb-5">
-        <div class="card-header text-white rounded-top-4" style="background: linear-gradient(90deg, #4facfe, #7366ff);">
-            <h4 class="mb-0 fw-bold">Buscar Equipo por Nombre</h4>
-        </div>
-        <div class="card-body">
-            <div class="mb-3">
-                <label for="equipoSearch" class="form-label fw-semibold">Nombre del Equipo</label>
-                <input type="text" id="equipoSearch" class="form-control form-control-lg rounded-3 shadow-sm" placeholder="Escribe el nombre del equipo..." autocomplete="off">
-                            <ul id="equipoResults" role="listbox" aria-label="Resultados de equipos" class="list-group mt-2 shadow-sm" style="display:none; position:absolute; z-index:1000; width:100%; max-height:320px; overflow:auto;"></ul>
+    <div class="maintenance-tool-grid lookup-tool-grid">
+        <section class="maintenance-panel maintenance-search-panel lookup-search-panel" aria-labelledby="equipmentSearchTitle">
+            <div class="lookup-panel-icon"><i class="bi bi-search" aria-hidden="true"></i></div>
+            <div class="maintenance-panel-heading lookup-panel-heading">
+                <div>
+                    <span class="maintenance-eyebrow">BÚSQUEDA DIRECTA</span>
+                    <h2 id="equipmentSearchTitle">Buscar por nombre o ID</h2>
+                    <p>Escribe al menos dos caracteres para ver coincidencias.</p>
+                </div>
             </div>
-        </div>
-    </div>
+            <div class="maintenance-autocomplete lookup-autocomplete">
+                <label for="equipoSearch" class="form-label">Equipo</label>
+                <div class="maintenance-input-wrap">
+                    <i class="bi bi-search" aria-hidden="true"></i>
+                    <input type="text" id="equipoSearch" class="form-control form-control-lg rounded-3 shadow-sm" placeholder="Ej. nombre del equipo o ID..." autocomplete="off" aria-autocomplete="list" aria-controls="equipoResults" aria-expanded="false">
+                </div>
+                <ul id="equipoResults" role="listbox" aria-label="Resultados de equipos" class="list-group maintenance-search-results lookup-search-results" style="display:none; max-height:320px; overflow:auto;"></ul>
+            </div>
+            <p class="maintenance-helper"><i class="bi bi-info-circle me-1" aria-hidden="true"></i>Selecciona un resultado para abrir el resumen del equipo.</p>
+        </section>
 
-    <div class="card shadow border-0 rounded-4">
-        <div class="card-header bg-gradient-primary text-white rounded-top-4 text-center">
-            <h4 class="mb-0 fw-bold">O Escanear QR del Equipo</h4>
-        </div>
-        <div class="card-body text-center">
-            <p class="mb-4 text-secondary">Haz clic en el botón de abajo y escanea el código QR del equipo.</p>
-            <button class="btn btn-success btn-lg mb-4 px-5" onclick="startScanner()">Iniciar Escaneo QR</button>
+        <section class="maintenance-panel maintenance-qr-panel lookup-qr-panel" aria-labelledby="equipmentQrTitle">
+            <div class="lookup-panel-icon"><i class="bi bi-qr-code-scan" aria-hidden="true"></i></div>
+            <div class="maintenance-panel-heading lookup-panel-heading">
+                <div>
+                    <span class="maintenance-eyebrow">ESCANEO CON CÁMARA</span>
+                    <h2 id="equipmentQrTitle">Buscar con código QR</h2>
+                    <p>Usa la cámara para leer el código del equipo.</p>
+                </div>
+            </div>
+            <button type="button" class="btn maintenance-scan-button mb-3" onclick="startScanner()">
+                <i class="bi bi-camera me-2" aria-hidden="true"></i>Iniciar escaneo QR
+            </button>
 
-            <div id="qr-reader" class="mx-auto" style="width: 100%; max-width: 360px; border-radius: 12px; overflow: hidden; box-shadow: 0 4px 15px rgb(0 0 0 / 0.1);"></div>
+            <div id="qr-reader" class="maintenance-qr-reader mx-auto" style="width: 100%; max-width: 360px; border-radius: 12px; overflow: hidden;"></div>
 
-            <div id="qr-message" class="text-muted mt-3 fst-italic"></div>
-        </div>
+            <div id="qr-message" class="maintenance-qr-message mt-3" role="status" aria-live="polite"></div>
+        </section>
     </div>
 </div>
 
@@ -144,6 +156,7 @@
         function clearResults() {
             resultsEl.innerHTML = '';
             resultsEl.style.display = 'none';
+            input.setAttribute('aria-expanded', 'false');
             items = [];
             activeIndex = -1;
         }
@@ -175,6 +188,7 @@
                 resultsEl.appendChild(li);
             }
             resultsEl.style.display = 'block';
+            input.setAttribute('aria-expanded', 'true');
         }
 
         function escapeHtml(text) {
