@@ -1,4 +1,6 @@
-<html lang="es"><head>
+<html lang="es">
+
+<head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Equipment List</title>
@@ -12,9 +14,11 @@
             flex-direction: column;
             min-height: 100vh;
         }
+
         main {
             flex: 1;
         }
+
         footer {
             margin-top: auto;
         }
@@ -28,9 +32,12 @@
 
 <body class="maintenance-module">
     <header b-h41dwzzbbm="">
-        <nav b-h41dwzzbbm="" class="navbar navbar-expand-sm navbar-toggleable-sm navbar-light bg-white border-bottom box-shadow mb-3">
+        <nav b-h41dwzzbbm=""
+             class="navbar navbar-expand-sm navbar-toggleable-sm navbar-light bg-white border-bottom box-shadow mb-3">
             <div b-h41dwzzbbm="" class="container-fluid">
-                <button b-h41dwzzbbm="" class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target=".navbar-collapse" aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation">
+                <button b-h41dwzzbbm="" class="navbar-toggler" type="button" data-bs-toggle="collapse"
+                        data-bs-target=".navbar-collapse" aria-controls="navbarSupportedContent" aria-expanded="false"
+                        aria-label="Toggle navigation">
                     <span b-h41dwzzbbm="" class="navbar-toggler-icon"></span>
                 </button>
             </div>
@@ -41,65 +48,69 @@
         <main b-h41dwzzbbm="" role="main" class="pb-3">
             
 
-<div class="maintenance-page">
-    <section class="maintenance-hero">
-        <div class="maintenance-hero-copy">
-            <span class="maintenance-kicker">MANTENIMIENTO · ACTIVOS</span>
-            <h1><i class="bi bi-pc-display-horizontal me-2" aria-hidden="true"></i>Equipos registrados</h1>
-            <p>Consulta la información de los equipos y administra el inventario de mantenimiento.</p>
-        </div>
-        <div class="maintenance-hero-actions">
-            <a href="/Frontend/Pages/Admi/Maintenance/ELAddnewEqui.html" class="btn maintenance-primary-action">
-                <i class="bi bi-plus-lg me-1" aria-hidden="true"></i>Agregar equipo
-            </a>
-            <a href="/Frontend/Pages/Admi/Maintenance/ELExportToExcel.html" class="btn maintenance-secondary-action">
-                <i class="bi bi-file-earmark-excel me-1" aria-hidden="true"></i>Exportar Excel
-            </a>
-            <a href="/Frontend/Pages/Admi/AdminLogin.html" class="btn maintenance-back-action">
-                <i class="bi bi-arrow-left me-1" aria-hidden="true"></i>Regresar
-            </a>
-        </div>
-    </section>
+            <div class="maintenance-page">
+                <section class="maintenance-hero">
+                    <div class="maintenance-hero-copy">
+                        <span class="maintenance-kicker">MANTENIMIENTO · ACTIVOS</span>
+                        <h1><i class="bi bi-pc-display-horizontal me-2" aria-hidden="true"></i>Equipos registrados</h1>
+                        <p>Consulta la información de los equipos y administra el inventario de mantenimiento.</p>
+                    </div>
+                    <div class="maintenance-hero-actions">
+                        <a href="/Frontend/Pages/Admi/Maintenance/ELAddnewEqui.html"
+                           class="btn maintenance-primary-action">
+                            <i class="bi bi-plus-lg me-1" aria-hidden="true"></i>Agregar equipo
+                        </a>
+                        <a href="/Frontend/Pages/Admi/Maintenance/ELExportToExcel.html"
+                           class="btn maintenance-secondary-action">
+                            <i class="bi bi-file-earmark-excel me-1" aria-hidden="true"></i>Exportar Excel
+                        </a>
+                        <a href="/Frontend/Pages/Admi/AdminLogin.html" class="btn maintenance-back-action">
+                            <i class="bi bi-arrow-left me-1" aria-hidden="true"></i>Regresar
+                        </a>
+                    </div>
+                </section>
 
-    <section class="maintenance-panel" aria-labelledby="equipment-table-title">
-        <div class="maintenance-panel-heading">
-            <div>
-                <span class="maintenance-eyebrow">INVENTARIO</span>
-                <h2 id="equipment-table-title">Lista de equipos</h2>
-                <p>Busca por ID, área, nombre, número de serie, modelo o marca.</p>
+                <section class="maintenance-panel" aria-labelledby="equipment-table-title">
+                    <div class="maintenance-panel-heading">
+                        <div>
+                            <span class="maintenance-eyebrow">INVENTARIO</span>
+                            <h2 id="equipment-table-title">Lista de equipos</h2>
+                            <p>Busca por ID, área, nombre, número de serie, modelo o marca.</p>
+                        </div>
+                        <label class="maintenance-table-search">
+                            <span class="visually-hidden">Buscar equipo</span>
+                            <i class="bi bi-search" aria-hidden="true"></i>
+                            <input type="search" class="form-control maintenance-filter"
+                                   data-table-filter="equipmentTable" placeholder="Buscar equipo..."
+                                   aria-label="Buscar equipo registrado" />
+                        </label>
+                    </div>
+                    <div class="table-responsive maintenance-table-wrap">
+                        <table id="equipmentTable" class="table table-hover align-middle mb-0 maintenance-table">
+                            <thead>
+                                <tr>
+                                    <th scope="col">ID</th>
+                                    <th scope="col">Área</th>
+                                    <th scope="col">Nombre</th>
+                                    <th scope="col">Número de serie</th>
+                                    <th scope="col">Número de modelo</th>
+                                    <th scope="col">Marca</th>
+                                    <th scope="col" class="text-center">Acciones</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr data-empty-state="true">
+                                    <td colspan="7" class="maintenance-empty-cell">
+                                        <i class="bi bi-pc-display" aria-hidden="true"></i>
+                                        <strong>No hay equipos registrados para mostrar</strong>
+                                        <span>Los equipos disponibles aparecerán aquí.</span>
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </section>
+                </div>
             </div>
-            <label class="maintenance-table-search">
-                <span class="visually-hidden">Buscar equipo</span>
-                <i class="bi bi-search" aria-hidden="true"></i>
-                <input type="search" class="form-control maintenance-filter" data-table-filter="equipmentTable" placeholder="Buscar equipo..." aria-label="Buscar equipo registrado" />
-            </label>
-        </div>
-        <div class="table-responsive maintenance-table-wrap">
-            <table id="equipmentTable" class="table table-hover align-middle mb-0 maintenance-table">
-                <thead>
-                    <tr>
-                        <th scope="col">ID</th>
-                        <th scope="col">Área</th>
-                        <th scope="col">Nombre</th>
-                        <th scope="col">Número de serie</th>
-                        <th scope="col">Número de modelo</th>
-                        <th scope="col">Marca</th>
-                        <th scope="col" class="text-center">Acciones</th>
-                    </tr>
-                </thead>
-                <tbody>
-                    <tr data-empty-state="true">
-                        <td colspan="7" class="maintenance-empty-cell">
-                            <i class="bi bi-pc-display" aria-hidden="true"></i>
-                            <strong>No hay equipos registrados para mostrar</strong>
-                            <span>Los equipos disponibles aparecerán aquí.</span>
-                        </td>
-                    </tr>
-                </tbody>
-            </table>
-        </section>
-    </div>
-</div>
 
         </main>
     </div>
@@ -136,4 +147,5 @@
     </script>
 
 
-</body></html>
+</body>
+</html>

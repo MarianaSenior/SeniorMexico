@@ -84,121 +84,126 @@
 
                             <!-- ÁREA -->
                             <div class="mb-3">
-                                <label class="form-label" for="AreaId">Área <span class="text-danger" aria-hidden="true">*</span></label>
-                                <select class="form-select" required="" data-val="true"
-                                        data-val-required="Area is required." id="AreaId" name="AreaId">
-                                    <option value="">-- Selecciona un Área --</option>
-                                    <option value="1">AERO</option>
-                                    <option value="2">AERO WELDING</option>
-                                    <option value="3">CNC</option>
-                                    <option value="4">INDUSTRIAL</option>
-                                    <option value="5">INSULACION</option>
-                                    <option value="7">Nave 4</option>
-                                    <option value="8">Nave 5</option>
-                                    <option value="9">Nave 6</option>
-                                    <option value="6">Varios</option>
-                                </select>
-                                <span class="text-danger field-validation-valid" data-valmsg-for="AreaId"
-                                      data-valmsg-replace="true"></span>
+                                <label class="form-label" for="AreaId">Área <span class="text-danger"
+                                                                                      aria-hidden="true">*</span></label>
+                                    <select class="form-select" required="" data-val="true"
+                                            data-val-required="Area is required." id="AreaId" name="AreaId">
+                                        <option value="">-- Selecciona un Área --</option>
+                                        <option value="1">AERO</option>
+                                        <option value="2">AERO WELDING</option>
+                                        <option value="3">CNC</option>
+                                        <option value="4">INDUSTRIAL</option>
+                                        <option value="5">INSULACION</option>
+                                        <option value="7">Nave 4</option>
+                                        <option value="8">Nave 5</option>
+                                        <option value="9">Nave 6</option>
+                                        <option value="6">Varios</option>
+                                    </select>
+                                    <span class="text-danger field-validation-valid" data-valmsg-for="AreaId"
+                                          data-valmsg-replace="true"></span>
+                                </div>
+
+                                <!-- DESCRIPCIÓN DE LA FALLA -->
+                                <div class="mb-3 maintenance-form-full">
+                                    <label class="form-label" for="FailureDescription">Descripción de la falla <span
+                                        class="text-danger" aria-hidden="true">*</span></label>
+                                        <textarea class="form-control" rows="3" placeholder="-- Describe la falla --"
+                                                  required="" data-val="true" data-val-required="Failure description is required."
+                                                  id="FailureDescription" name="FailureDescription"></textarea>
+                                        <span class="text-danger field-validation-valid" data-valmsg-for="FailureDescription"
+                                              data-valmsg-replace="true"></span>
+                                    </div>
+
+                                    <!-- TURNO -->
+                                    <div class="mb-3">
+                                        <label class="form-label" for="Shift">Turno <span class="text-danger"
+                                                                                              aria-hidden="true">*</span></label>
+                                            <select class="form-select" required="" data-val="true"
+                                                    data-val-required="Shift is required." id="Shift" name="Shift">
+                                                <option value="">-- Selecciona un Turno --</option>
+                                                <option value="Primer Turno">Primer Turno</option>
+                                                <option value="Segundo Turno">Segundo Turno</option>
+                                                <option value="Tercer Turno">Tercer Turno</option>
+                                            </select>
+                                            <span class="text-danger field-validation-valid" data-valmsg-for="Shift"
+                                                  data-valmsg-replace="true"></span>
+                                        </div>
+
+                                        <div class="maintenance-form-actions">
+                                            <a class="btn maintenance-form-cancel"
+                                               href="/Frontend/Pages/Admi/Maintenance/Operations.html">Cancelar</a>
+                                            <button type="submit" class="btn btn-primary maintenance-form-submit"><i
+                                                class="bi bi-send-fill me-1" aria-hidden="true"></i>Crear ticket</button>
+                                            </div>
+                                            <input name="__RequestVerificationToken" type="hidden"
+                                                   value="CfDJ8FxKLwEcLytBr27yERBCuWLBtIgfrVtqAE6xXzVHxQYqByyv48X4Q8C9_zTrtd23kGBovt3EuuctyCdpOYe6n3sioGx7oieXrpEEh0GRxFheeLOBh1sDb6e4kaq2BZi4zztq7A-8pL89Mk9XXfJp2GKe-xh-YT7In_FvwqtuvrhGKpKM4fh7b0EXUFjYfnyYug">
+                                        </form>
+                                    </div>
+                                </section>
                             </div>
 
-                            <!-- DESCRIPCIÓN DE LA FALLA -->
-                            <div class="mb-3 maintenance-form-full">
-                                <label class="form-label" for="FailureDescription">Descripción de la falla <span class="text-danger" aria-hidden="true">*</span></label>
-                                <textarea class="form-control" rows="3" placeholder="-- Describe la falla --"
-                                          required="" data-val="true" data-val-required="Failure description is required."
-                                          id="FailureDescription" name="FailureDescription"></textarea>
-                                <span class="text-danger field-validation-valid" data-valmsg-for="FailureDescription"
-                                      data-valmsg-replace="true"></span>
-                            </div>
 
-                            <!-- TURNO -->
-                            <div class="mb-3">
-                                <label class="form-label" for="Shift">Turno <span class="text-danger" aria-hidden="true">*</span></label>
-                                <select class="form-select" required="" data-val="true"
-                                        data-val-required="Shift is required." id="Shift" name="Shift">
-                                    <option value="">-- Selecciona un Turno --</option>
-                                    <option value="Primer Turno">Primer Turno</option>
-                                    <option value="Segundo Turno">Segundo Turno</option>
-                                    <option value="Tercer Turno">Tercer Turno</option>
-                                </select>
-                                <span class="text-danger field-validation-valid" data-valmsg-for="Shift"
-                                      data-valmsg-replace="true"></span>
-                            </div>
-
-                            <div class="maintenance-form-actions">
-                                <a class="btn maintenance-form-cancel"
-                                   href="/Frontend/Pages/Admi/Maintenance/Operations.html">Cancelar</a>
-                                <button type="submit" class="btn btn-primary maintenance-form-submit"><i class="bi bi-send-fill me-1" aria-hidden="true"></i>Crear ticket</button>
-                            </div>
-                            <input name="__RequestVerificationToken" type="hidden"
-                                   value="CfDJ8FxKLwEcLytBr27yERBCuWLBtIgfrVtqAE6xXzVHxQYqByyv48X4Q8C9_zTrtd23kGBovt3EuuctyCdpOYe6n3sioGx7oieXrpEEh0GRxFheeLOBh1sDb6e4kaq2BZi4zztq7A-8pL89Mk9XXfJp2GKe-xh-YT7In_FvwqtuvrhGKpKM4fh7b0EXUFjYfnyYug">
-                        </form>
+                        </main>
                     </div>
-                </section>
-            </div>
 
+                    <footer b-h41dwzzbbm="" class="footer bg-dark text-white text-center py-3">
+                        © 2027 - Sistema Integral de Gestión
+                    </footer>
 
-        </main>
-    </div>
-
-    <footer b-h41dwzzbbm="" class="footer bg-dark text-white text-center py-3">
-        © 2027 - Sistema Integral de Gestión
-    </footer>
-
-    <script src="/_framework/blazor.server.js"></script>
+                    <script src="/_framework/blazor.server.js"></script>
     
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery-validate/1.19.5/jquery.validate.min.js"></script>
-    <script
-    src="https://cdnjs.cloudflare.com/ajax/libs/jquery-validate-unobtrusive/3.2.12/jquery.validate.unobtrusive.min.js"></script>
+                    <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery-validate/1.19.5/jquery.validate.min.js"></script>
+                    <script
+                    src="https://cdnjs.cloudflare.com/ajax/libs/jquery-validate-unobtrusive/3.2.12/jquery.validate.unobtrusive.min.js"></script>
 
 
-    <script>
-        function updateDateTime() {
-            const now = new Date();
-            const year = now.getFullYear();
-            const month = String(now.getMonth() + 1).padStart(2, '0');
-            const day = String(now.getDate()).padStart(2, '0');
-            const hours = String(now.getHours()).padStart(2, '0');
-            const minutes = String(now.getMinutes()).padStart(2, '0');
-            const seconds = String(now.getSeconds()).padStart(2, '0');
-            const formatted = `${year}-${month}-${day} ${hours}:${minutes}:${seconds}`;
+                    <script>
+                        function updateDateTime() {
+                            const now = new Date();
+                            const year = now.getFullYear();
+                            const month = String(now.getMonth() + 1).padStart(2, '0');
+                            const day = String(now.getDate()).padStart(2, '0');
+                            const hours = String(now.getHours()).padStart(2, '0');
+                            const minutes = String(now.getMinutes()).padStart(2, '0');
+                            const seconds = String(now.getSeconds()).padStart(2, '0');
+                            const formatted = `${year}-${month}-${day} ${hours}:${minutes}:${seconds}`;
 
-            document.getElementById('currentDateTimeDisplay').value = formatted;
-            document.getElementById('CreateTime').value = formatted;
-        }
+                            document.getElementById('currentDateTimeDisplay').value = formatted;
+                            document.getElementById('CreateTime').value = formatted;
+                        }
 
-        document.addEventListener("DOMContentLoaded", function () {
-            updateDateTime();
-            setInterval(updateDateTime, 1000);
-        });
-    </script>
+                        document.addEventListener("DOMContentLoaded", function () {
+                            updateDateTime();
+                            setInterval(updateDateTime, 1000);
+                        });
+                    </script>
 
-    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
-
-
-    <script>
-        var sessionExpiresStr = null;
-        if (sessionExpiresStr) {
-            var sessionExpires = new Date(sessionExpiresStr);
-
-            function checkSession() {
-                var now = new Date();
-                var diff = (sessionExpires - now) / 1000;
-
-                if (diff <= 300 && diff > 0) {
-                    alert("Tu sesión expirará en menos de 5 minutos. Haz clic para continuar.");
-                }
-                if (diff <= 0) {
-                    alert("La sesión ha expirado. Serás redirigido al login.");
-                    window.location.href = "/Account/Login";
-                }
-            }
-
-            setInterval(checkSession, 60 * 1000);
-        }
-    </script>
+                    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
 
 
-</body>
-</html>
+                    <script>
+                        var sessionExpiresStr = null;
+                        if (sessionExpiresStr) {
+                            var sessionExpires = new Date(sessionExpiresStr);
+
+                            function checkSession() {
+                                var now = new Date();
+                                var diff = (sessionExpires - now) / 1000;
+
+                                if (diff <= 300 && diff > 0) {
+                                    alert("Tu sesión expirará en menos de 5 minutos. Haz clic para continuar.");
+                                }
+                                if (diff <= 0) {
+                                    alert("La sesión ha expirado. Serás redirigido al login.");
+                                    window.location.href = "/Account/Login";
+                                }
+                            }
+
+                            setInterval(checkSession, 60 * 1000);
+                        }
+                    </script>
+
+
+                </body>
+
+            </html>

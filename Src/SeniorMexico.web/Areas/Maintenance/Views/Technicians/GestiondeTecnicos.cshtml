@@ -1,4 +1,6 @@
-<html lang="es"><head>
+<html lang="es">
+
+<head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Gestión de Técnicos</title>
@@ -12,9 +14,11 @@
             flex-direction: column;
             min-height: 100vh;
         }
+
         main {
             flex: 1;
         }
+
         footer {
             margin-top: auto;
         }
@@ -28,9 +32,12 @@
 
 <body class="maintenance-module">
     <header b-h41dwzzbbm="">
-        <nav b-h41dwzzbbm="" class="navbar navbar-expand-sm navbar-toggleable-sm navbar-light bg-white border-bottom box-shadow mb-3">
+        <nav b-h41dwzzbbm=""
+             class="navbar navbar-expand-sm navbar-toggleable-sm navbar-light bg-white border-bottom box-shadow mb-3">
             <div b-h41dwzzbbm="" class="container-fluid">
-                <button b-h41dwzzbbm="" class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target=".navbar-collapse" aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation">
+                <button b-h41dwzzbbm="" class="navbar-toggler" type="button" data-bs-toggle="collapse"
+                        data-bs-target=".navbar-collapse" aria-controls="navbarSupportedContent" aria-expanded="false"
+                        aria-label="Toggle navigation">
                     <span b-h41dwzzbbm="" class="navbar-toggler-icon"></span>
                 </button>
             </div>
@@ -41,59 +48,62 @@
         <main b-h41dwzzbbm="" role="main" class="pb-3">
             
 
-<div class="maintenance-page">
-    <section class="maintenance-hero">
-        <div class="maintenance-hero-copy">
-            <span class="maintenance-kicker">MANTENIMIENTO · PERSONAL</span>
-            <h1><i class="bi bi-people me-2" aria-hidden="true"></i>Gestión de técnicos</h1>
-            <p>Administra el personal técnico y consulta su estado de disponibilidad.</p>
-        </div>
-        <div class="maintenance-hero-actions">
-            <a href="/Frontend/Pages/Admi/Maintenance/HRAgregarTecnico.html" class="btn maintenance-primary-action">
-                <i class="bi bi-person-plus me-1" aria-hidden="true"></i>Agregar técnico
-            </a>
-            <a href="/Frontend/Pages/Admi/AdminLogin.html" class="btn maintenance-back-action">
-                <i class="bi bi-arrow-left me-1" aria-hidden="true"></i>Regresar
-            </a>
-        </div>
-    </section>
+            <div class="maintenance-page">
+                <section class="maintenance-hero">
+                    <div class="maintenance-hero-copy">
+                        <span class="maintenance-kicker">MANTENIMIENTO · PERSONAL</span>
+                        <h1><i class="bi bi-people me-2" aria-hidden="true"></i>Gestión de técnicos</h1>
+                        <p>Administra el personal técnico y consulta su estado de disponibilidad.</p>
+                    </div>
+                    <div class="maintenance-hero-actions">
+                        <a href="/Frontend/Pages/Admi/Maintenance/HRAgregarTecnico.html"
+                           class="btn maintenance-primary-action">
+                            <i class="bi bi-person-plus me-1" aria-hidden="true"></i>Agregar técnico
+                        </a>
+                        <a href="/Frontend/Pages/Admi/AdminLogin.html" class="btn maintenance-back-action">
+                            <i class="bi bi-arrow-left me-1" aria-hidden="true"></i>Regresar
+                        </a>
+                    </div>
+                </section>
 
-    <section class="maintenance-panel" aria-labelledby="technicians-table-title">
-        <div class="maintenance-panel-heading">
-            <div>
-                <span class="maintenance-eyebrow">DIRECTORIO</span>
-                <h2 id="technicians-table-title">Personal técnico</h2>
-                <p>Filtra el directorio por nombre, número de empleado o estado.</p>
+                <section class="maintenance-panel" aria-labelledby="technicians-table-title">
+                    <div class="maintenance-panel-heading">
+                        <div>
+                            <span class="maintenance-eyebrow">DIRECTORIO</span>
+                            <h2 id="technicians-table-title">Personal técnico</h2>
+                            <p>Filtra el directorio por nombre, número de empleado o estado.</p>
+                        </div>
+                        <label class="maintenance-table-search">
+                            <span class="visually-hidden">Buscar técnico</span>
+                            <i class="bi bi-search" aria-hidden="true"></i>
+                            <input type="search" class="form-control maintenance-filter"
+                                   data-table-filter="techniciansTable" placeholder="Buscar técnico..."
+                                   aria-label="Buscar técnico" />
+                        </label>
+                    </div>
+                    <div class="table-responsive maintenance-table-wrap">
+                        <table id="techniciansTable" class="table table-hover align-middle mb-0 maintenance-table">
+                            <thead>
+                                <tr>
+                                    <th scope="col">Nombre</th>
+                                    <th scope="col">N.º de empleado</th>
+                                    <th scope="col">Estado</th>
+                                    <th scope="col" class="text-center">Acciones</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr data-empty-state="true">
+                                    <td colspan="4" class="maintenance-empty-cell">
+                                        <i class="bi bi-person-lines-fill" aria-hidden="true"></i>
+                                        <strong>No hay técnicos registrados para mostrar</strong>
+                                        <span>El personal técnico aparecerá aquí cuando esté registrado.</span>
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </section>
             </div>
-            <label class="maintenance-table-search">
-                <span class="visually-hidden">Buscar técnico</span>
-                <i class="bi bi-search" aria-hidden="true"></i>
-                <input type="search" class="form-control maintenance-filter" data-table-filter="techniciansTable" placeholder="Buscar técnico..." aria-label="Buscar técnico" />
-            </label>
-        </div>
-        <div class="table-responsive maintenance-table-wrap">
-            <table id="techniciansTable" class="table table-hover align-middle mb-0 maintenance-table">
-                <thead>
-                    <tr>
-                        <th scope="col">Nombre</th>
-                        <th scope="col">N.º de empleado</th>
-                        <th scope="col">Estado</th>
-                        <th scope="col" class="text-center">Acciones</th>
-                    </tr>
-                </thead>
-                <tbody>
-                    <tr data-empty-state="true">
-                        <td colspan="4" class="maintenance-empty-cell">
-                            <i class="bi bi-person-lines-fill" aria-hidden="true"></i>
-                            <strong>No hay técnicos registrados para mostrar</strong>
-                            <span>El personal técnico aparecerá aquí cuando esté registrado.</span>
-                        </td>
-                    </tr>
-                </tbody>
-            </table>
-        </div>
-    </section>
-</div>
 
         </main>
     </div>
@@ -130,4 +140,5 @@
     </script>
 
 
-</body></html>
+</body>
+</html>

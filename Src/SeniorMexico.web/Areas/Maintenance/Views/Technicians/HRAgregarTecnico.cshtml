@@ -1,4 +1,6 @@
-<html lang="es"><head>
+<html lang="es">
+
+<head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Agregar Técnico</title>
@@ -12,9 +14,11 @@
             flex-direction: column;
             min-height: 100vh;
         }
+
         main {
             flex: 1;
         }
+
         footer {
             margin-top: auto;
         }
@@ -27,9 +31,12 @@
 
 <body class="maintenance-module">
     <header b-h41dwzzbbm="">
-        <nav b-h41dwzzbbm="" class="navbar navbar-expand-sm navbar-toggleable-sm navbar-light bg-white border-bottom box-shadow mb-3">
+        <nav b-h41dwzzbbm=""
+             class="navbar navbar-expand-sm navbar-toggleable-sm navbar-light bg-white border-bottom box-shadow mb-3">
             <div b-h41dwzzbbm="" class="container-fluid">
-                <button b-h41dwzzbbm="" class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target=".navbar-collapse" aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation">
+                <button b-h41dwzzbbm="" class="navbar-toggler" type="button" data-bs-toggle="collapse"
+                        data-bs-target=".navbar-collapse" aria-controls="navbarSupportedContent" aria-expanded="false"
+                        aria-label="Toggle navigation">
                     <span b-h41dwzzbbm="" class="navbar-toggler-icon"></span>
                 </button>
             </div>
@@ -40,93 +47,110 @@
         <main b-h41dwzzbbm="" role="main" class="pb-3">
             
 
-<div class="maintenance-page maintenance-form-page">
-    <section class="maintenance-hero">
-        <div class="maintenance-hero-copy">
-            <span class="maintenance-kicker">MANTENIMIENTO · PERSONAL TÉCNICO</span>
-            <h1><i class="bi bi-person-gear me-2" aria-hidden="true"></i>Agregar técnico</h1>
-            <p>Registra un integrante del equipo técnico para habilitar su asignación a tickets.</p>
-        </div>
-        <div class="maintenance-hero-actions">
-            <a href="/Frontend/Pages/Admi/Maintenance/GestiondeTecnicos.html" class="btn maintenance-back-action">
-                <i class="bi bi-arrow-left me-1" aria-hidden="true"></i>Volver a técnicos
-            </a>
-        </div>
-    </section>
+            <div class="maintenance-page maintenance-form-page">
+                <section class="maintenance-hero">
+                    <div class="maintenance-hero-copy">
+                        <span class="maintenance-kicker">MANTENIMIENTO · PERSONAL TÉCNICO</span>
+                        <h1><i class="bi bi-person-gear me-2" aria-hidden="true"></i>Agregar técnico</h1>
+                        <p>Registra un integrante del equipo técnico para habilitar su asignación a tickets.</p>
+                    </div>
+                    <div class="maintenance-hero-actions">
+                        <a href="/Frontend/Pages/Admi/Maintenance/GestiondeTecnicos.html"
+                           class="btn maintenance-back-action">
+                            <i class="bi bi-arrow-left me-1" aria-hidden="true"></i>Volver a técnicos
+                        </a>
+                    </div>
+                </section>
 
-    <section class="maintenance-panel maintenance-form-card technician-form-card" aria-labelledby="technicianFormTitle">
-        <div class="maintenance-panel-heading">
-            <div>
-                <span class="maintenance-eyebrow">NUEVO REGISTRO</span>
-                <h2 id="technicianFormTitle">Datos del técnico</h2>
-                <p>Ingresa el número de empleado y el nombre completo.</p>
-            </div>
-        </div>
-        <div class="maintenance-form-body technician-form-body">
-                    <form method="post" action="/Technician/Create">
+                <section class="maintenance-panel maintenance-form-card technician-form-card"
+                         aria-labelledby="technicianFormTitle">
+                    <div class="maintenance-panel-heading">
+                        <div>
+                            <span class="maintenance-eyebrow">NUEVO REGISTRO</span>
+                            <h2 id="technicianFormTitle">Datos del técnico</h2>
+                            <p>Ingresa el número de empleado y el nombre completo.</p>
+                        </div>
+                    </div>
+                    <div class="maintenance-form-body technician-form-body">
+                        <form method="post" action="/Technician/Create">
                         
-                        <input type="hidden" name="Status" value="Active">
+                            <input type="hidden" name="Status" value="Active">
 
 
-                        <div class="mb-3">
-                            <label for="EmployeeNumber" class="form-label">Número de empleado <span class="text-danger" aria-hidden="true">*</span></label>
-                            <input type="number" class="form-control " id="EmployeeNumber" name="EmployeeNumber" required="" data-val="true" data-val-required="The EmployeeNumber field is required." value=""><input name="__Invariant" type="hidden" value="EmployeeNumber">
-                            <div class="form-text">La contraseña inicial será el mismo número de empleado.</div>
-                            <span class="text-danger small field-validation-valid" data-valmsg-for="EmployeeNumber" data-valmsg-replace="true"></span>
-                        </div>
+                            <div class="mb-3">
+                                <label for="EmployeeNumber" class="form-label">Número de empleado <span
+                                    class="text-danger" aria-hidden="true">*</span></label>
+                                    <input type="number" class="form-control " id="EmployeeNumber" name="EmployeeNumber"
+                                           required="" data-val="true"
+                                           data-val-required="The EmployeeNumber field is required." value=""><input
+                                    name="__Invariant" type="hidden" value="EmployeeNumber">
+                                    <div class="form-text">La contraseña inicial será el mismo número de empleado.</div>
+                                    <span class="text-danger small field-validation-valid" data-valmsg-for="EmployeeNumber"
+                                          data-valmsg-replace="true"></span>
+                                </div>
 
-                        <div class="mb-3">
-                            <label for="Name" class="form-label">Nombre completo <span class="text-danger" aria-hidden="true">*</span></label>
-                            <input type="text" class="form-control " id="Name" name="Name" required="" data-val="true" data-val-length="The field Name must be a string with a maximum length of 150." data-val-length-max="150" data-val-required="The Name field is required." maxlength="150" value="">
-                            <span class="text-danger small field-validation-valid" data-valmsg-for="Name" data-valmsg-replace="true"></span>
-                        </div>
+                                <div class="mb-3">
+                                    <label for="Name" class="form-label">Nombre completo <span class="text-danger"
+                                                                                                   aria-hidden="true">*</span></label>
+                                        <input type="text" class="form-control " id="Name" name="Name" required=""
+                                               data-val="true"
+                                               data-val-length="The field Name must be a string with a maximum length of 150."
+                                               data-val-length-max="150" data-val-required="The Name field is required."
+                                               maxlength="150" value="">
+                                        <span class="text-danger small field-validation-valid" data-valmsg-for="Name"
+                                              data-valmsg-replace="true"></span>
+                                    </div>
 
-                        <div class="maintenance-form-actions">
-                            <a href="/Frontend/Pages/Admi/Maintenance/GestiondeTecnicos.html" class="btn maintenance-form-cancel">
-                                Cancelar
-                            </a>
-                            <button type="submit" class="btn btn-primary maintenance-form-submit">
-                                <i class="bi bi-person-check-fill me-1" aria-hidden="true"></i>Guardar técnico
-                            </button>
-                        </div>
-                    <input name="__RequestVerificationToken" type="hidden" value="CfDJ8FxKLwEcLytBr27yERBCuWKuVk4d-ocBkWEDvQ8W0_n3VEuqcbi2m32inb9wJB39SjThh6HFlAwN5g37WYDuy5M54K14ItHDQknFryqPoRECyrzUQkDjTJrM9AGuTSWAnt05GMLgiCuOLNsqKcDbNJdkmxjyQ4D3JyEdxvyS4Idk5axp-n5PXAWdh68GMWaLCA"></form>
-        </div>
-    </section>
-</div>
+                                    <div class="maintenance-form-actions">
+                                        <a href="/Frontend/Pages/Admi/Maintenance/GestiondeTecnicos.html"
+                                           class="btn maintenance-form-cancel">
+                                            Cancelar
+                                        </a>
+                                        <button type="submit" class="btn btn-primary maintenance-form-submit">
+                                            <i class="bi bi-person-check-fill me-1" aria-hidden="true"></i>Guardar técnico
+                                        </button>
+                                    </div>
+                                    <input name="__RequestVerificationToken" type="hidden"
+                                           value="CfDJ8FxKLwEcLytBr27yERBCuWKuVk4d-ocBkWEDvQ8W0_n3VEuqcbi2m32inb9wJB39SjThh6HFlAwN5g37WYDuy5M54K14ItHDQknFryqPoRECyrzUQkDjTJrM9AGuTSWAnt05GMLgiCuOLNsqKcDbNJdkmxjyQ4D3JyEdxvyS4Idk5axp-n5PXAWdh68GMWaLCA">
+                                </form>
+                            </div>
+                        </section>
+                    </div>
 
-        </main>
-    </div>
+                </main>
+            </div>
 
-    <footer b-h41dwzzbbm="" class="footer bg-dark text-white text-center py-3">
-        © 2027 - Sistema Integral de Gestión
-    </footer>
+            <footer b-h41dwzzbbm="" class="footer bg-dark text-white text-center py-3">
+                © 2027 - Sistema Integral de Gestión
+            </footer>
 
-    <script src="/_framework/blazor.server.js"></script>
+            <script src="/_framework/blazor.server.js"></script>
     
-    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+            <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
 
 
-    <script>
-        var sessionExpiresStr = null;
-        if (sessionExpiresStr) {
-            var sessionExpires = new Date(sessionExpiresStr);
+            <script>
+                var sessionExpiresStr = null;
+                if (sessionExpiresStr) {
+                    var sessionExpires = new Date(sessionExpiresStr);
 
-            function checkSession() {
-                var now = new Date();
-                var diff = (sessionExpires - now) / 1000;
+                    function checkSession() {
+                        var now = new Date();
+                        var diff = (sessionExpires - now) / 1000;
 
-                if (diff <= 300 && diff > 0) {
-                    alert("Tu sesión expirará en menos de 5 minutos. Haz clic para continuar.");
+                        if (diff <= 300 && diff > 0) {
+                            alert("Tu sesión expirará en menos de 5 minutos. Haz clic para continuar.");
+                        }
+                        if (diff <= 0) {
+                            alert("La sesión ha expirado. Serás redirigido al login.");
+                            window.location.href = "/Account/Login";
+                        }
+                    }
+
+                    setInterval(checkSession, 60 * 1000);
                 }
-                if (diff <= 0) {
-                    alert("La sesión ha expirado. Serás redirigido al login.");
-                    window.location.href = "/Account/Login";
-                }
-            }
-
-            setInterval(checkSession, 60 * 1000);
-        }
-    </script>
+            </script>
 
 
-</body></html>
+        </body>
+    </html>
